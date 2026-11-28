@@ -135,6 +135,9 @@ def main() -> int:
             )
         reglages = {
             "modele": variante.modele,
+            # La mesure compare des modèles : l'empreinte attendue du modèle retenu
+            # ne s'applique pas ici ; chaque empreinte est relevée dans le rapport.
+            "empreinte_attendue": None,
             "reflexion": variante.reflexion_ollama,
             "num_gpu": variante.num_gpu,
         }

@@ -9,7 +9,7 @@ Répond en langage naturel à des questions sur un corpus de documentation techn
 | Ingestion : import, extraction par page, nettoyage, doublons | EF01–EF05 | ✅ |
 | Découpage en passages : sections, taille fixe ou par titres | EF06, EF07 | ✅ |
 | Embeddings, index FAISS et recherche | EF08, EF09, EF11 | ✅ |
-| Génération, citations, abstention | EF15–EF18, EF20, EF21 | en cours (4a livré) |
+| Génération, citations, abstention | EF15–EF18, EF20, EF21 | en cours (4a livré, modèle choisi : D22) |
 | Évaluation | EF22, EF23, EF26 | à faire |
 | Journalisation | EF27, EF28 | à faire |
 

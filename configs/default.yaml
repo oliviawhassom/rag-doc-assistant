@@ -61,9 +61,10 @@ recherche:
 generation:
   fournisseur: ollama            # « api » : prévu au module d'évaluation (juge), non branché
   mode_local: true               # ENF11 : refuse tout envoi hors de cette machine
-  # Modèle PROVISOIRE : le choix définitif suivra la mesure sur ce poste
-  # (scripts/mesurer_llm.py), puis son empreinte sera relevée.
-  modele: gemma3:4b
+  # Choisi après les séries 2a et 2b (D22) ; l'empreinte des poids mesurés est
+  # vérifiée à chaque génération : un modèle retéléchargé différent est refusé.
+  modele: qwen3.5:4b
+  empreinte_attendue: sha256:d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04
   url: http://localhost:11434
   # Fixés explicitement : la valeur par défaut d'Ollama dépend de sa version, et un
   # prompt plus long que num_ctx est tronqué en silence (D13).
@@ -74,8 +75,9 @@ generation:
   seed: 42
   num_gpu: 0                     # ENF04 : calcul sur processeur seul
   num_thread: null               # null = choix d'Ollama
-  reflexion: null                # « think » ; false pour les modèles à réflexion (qwen3.5…)
+  reflexion: false               # « think » désactivé : activé par défaut chez qwen3.5, il
+                                 # consomme num_predict et la réponse reste vide (D21)
   delai_s: 120                   # au-delà : erreur claire, aucune réponse (ENF14)
   keep_alive: 30m                # Ollama garde le modèle en mémoire entre deux questions
-  version_prompt: p1             # prompts/p1/ (EF21)
+  version_prompt: p2             # prompts/p2/ (EF21, D21)
   langue_defaut: fr              # si la langue de la question est incertaine (EF20)

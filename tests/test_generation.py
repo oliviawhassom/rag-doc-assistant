@@ -259,6 +259,17 @@ def test_empreinte_avec_etiquette_latest(ollama: FauxOllama) -> None:
     assert OllamaGenerateur(_cfg(ollama, modele="mistral")).empreinte_modele() == "sha256:abc"
 
 
+def test_empreinte_attendue(ollama: FauxOllama) -> None:
+    """Un modèle dont les poids ont changé depuis la mesure est refusé (D22)."""
+    ollama.modeles = [{"name": "qwen3.5:4b", "digest": "d8b0f5e9760c"}]
+    bonne = _cfg(ollama, modele="qwen3.5:4b", empreinte_attendue="sha256:d8b0f5e9760c")
+    assert OllamaGenerateur(bonne).empreinte_modele() == "d8b0f5e9760c"
+    autre = _cfg(ollama, modele="qwen3.5:4b", empreinte_attendue="sha256:0000")
+    with pytest.raises(LLMIndisponible, match="inattendue"):
+        OllamaGenerateur(autre).generer(_prompt())
+    assert ollama.appels_chat() == []
+
+
 def test_modele_absent(ollama: FauxOllama) -> None:
     with pytest.raises(LLMIndisponible, match=r"ollama pull qwen3\.5:4b"):
         OllamaGenerateur(_cfg(ollama, modele="qwen3.5:4b")).generer(_prompt())

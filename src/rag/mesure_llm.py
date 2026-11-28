@@ -54,7 +54,7 @@ SEUIL_RECHARGEMENT_S = 0.5
 # Une réponse qui dit « ce n'est pas dans les passages » sans écrire le marqueur :
 # le module 4b ne la reconnaîtrait pas comme une abstention. Relevée pour le savoir.
 _ABSTENTION_IMPLICITE = re.compile(
-    r"passages?\W+(provided\W+)?(do(es)?\s+not|don't)\s+(contain|mention|provide|include)"
+    r"passages?\W+(provided\W+)?(do(es)?\s+not|don't)\s+(contain|mention|provide|include|specify|state)"
     r"|not\s+(mentioned|available|provided|found|included)\s+in\s+the\s+(provided\s+)?passages"
     r"|n['’](est|sont)\s+pas\s+(disponibles?|mentionnée?s?|fournie?s?|présente?s?|indiquée?s?)"
     r"\s+dans\s+les\s+(passages|documents)"

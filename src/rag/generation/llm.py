@@ -210,7 +210,18 @@ class OllamaGenerateur:
                             f"distant ({m.get('remote_host') or m.get('remote_model')}) ; "
                             "les passages quitteraient cette machine"
                         )
-                    self._empreinte = str(m.get("digest", ""))
+                    empreinte = str(m.get("digest", ""))
+                    attendue = self.cfg.empreinte_attendue
+                    if attendue and empreinte.removeprefix("sha256:") != attendue.removeprefix(
+                        "sha256:"
+                    ):
+                        raise LLMIndisponible(
+                            f"empreinte de « {self.modele} » inattendue : {empreinte[:19]}…, "
+                            f"la configuration attend {attendue[:19]}… Le modèle a changé "
+                            "depuis la mesure qui l'a choisi : mesurer de nouveau, puis "
+                            "mettre à jour generation.empreinte_attendue"
+                        )
+                    self._empreinte = empreinte
                     break
             else:
                 disponibles = ", ".join(sorted(str(m.get("name")) for m in modeles)) or "aucun"

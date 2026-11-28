@@ -139,6 +139,9 @@ class GenerationConfig(_StrictModel):
     # ENF11 : en mode local, tout appel hors de cette machine est refusé.
     mode_local: bool = True
     modele: str = "gemma3:4b"
+    # Empreinte (digest) attendue des poids : si Ollama en annonce une autre (modèle
+    # retéléchargé, mis à jour…), la génération est refusée. None = pas de contrôle.
+    empreinte_attendue: str | None = None
     url: str = "http://localhost:11434"
     num_ctx: int = Field(default=16384, ge=1024, description="fenêtre de contexte, en tokens")
     num_predict: int = Field(default=512, ge=16, description="tokens générés au maximum")

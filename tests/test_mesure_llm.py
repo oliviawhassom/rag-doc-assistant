@@ -13,6 +13,7 @@ from rag.evaluation import charger_jeu
 from rag.generation import LLMIndisponible, ReponseLLM, charger_version, construire_prompt
 from rag.generation.prompt import PromptConstruit
 from rag.mesure_llm import (
+    _ABSTENTION_IMPLICITE,
     QUESTIONS_MESURE,
     Plan,
     Variante,
@@ -384,3 +385,18 @@ def test_abstention_implicite_relevee() -> None:
     assert s["abstentions_implicites"] == 2, "…mais la réponse le dit : c'est relevé"
     md = rapport_markdown([r], {"date": "d", "num_ctx": 1, "index": "e5"})
     assert "**abstention sans marqueur**" in md
+
+
+@pytest.mark.parametrize(
+    ("texte", "attendu"),
+    [
+        ("The passages do not specify the maximum number of nodes [2].", True),
+        ("The provided passages do not contain information about Istio.", True),
+        ("L'information n'est pas disponible dans les passages fournis.", True),
+        ("Les passages fournis ne contiennent pas cette information.", True),
+        ("Si la ressource n'est pas présente, le Pod échoue [1].", False),
+        ("A Secret does not contain plain text by default [1].", False),
+    ],
+)
+def test_motif_abstention_implicite(texte: str, attendu: bool) -> None:
+    assert bool(_ABSTENTION_IMPLICITE.search(texte)) is attendu

@@ -322,3 +322,49 @@ Une empreinte limitée aux passages, comme je l'avais d'abord proposé, aurait r
 - **ENF01** : aucune configuration ne tient 10 s. La nouvelle cible sera fixée après la série 2b, justification écrite, comme convenu (D19).
 
 **Correctif.** Le temps du premier mot était arrondi au millième, pas la durée totale ; sur un faux serveur très rapide, il pouvait donc la dépasser (test instable). L'arrondi se fait désormais seulement à l'affichage.
+
+## D22 — Choix du modèle et révision d'ENF01
+
+*28 novembre 2026 · ENF01, EF17, EF18 · rapports `rapports/mesure-llm/20261128-155529-serie-2b/` (et `…-153350-serie-2b/`, où qwen a planté)*
+
+**Mesures de la série 2b** : prompt p2, k = 5, processeur seul, 38 questions (8 de mesure et 30 de calibration, dont 8 sans réponse).
+
+| | qwen3.5:4b | gemma3:4b |
+|---|---|---|
+| Latence médiane | 15,4 s | 13,2 s (13,6 s au 1er passage) |
+| **Latence p95** (37e sur 38) | **19,3 s** | 16,7 s (15,8 s) |
+| Premier mot (médiane) | 11,0 s | 9,3 s |
+| Bonne langue, phrases mélangées | 30/30, 0 | 30/30, 0 |
+| **Questions sans réponse où le modèle s'abstient** (marqueur, ou phrase explicite) | **8/8** (7 avec le marqueur, 1 sans) | **4/8** (2 avec, 2 sans) |
+| Prémisse fausse corrigée (cal-29, « le kubelet choisit le nœud ») | oui : « ce n'est pas le kubelet, c'est le kube-scheduler » | non : il recopie la prémisse (1er passage) ou la corrige en silence |
+
+**Défaut décisif de gemma : il invente au lieu de s'abstenir.** Sur 4 des 6 questions sans réponse du jeu de calibration, il répond avec des phrases sans rapport, citations à l'appui :
+- Helm : il parle de seuils d'éviction ;
+- Istio : de quotas ;
+- GitLab CI : `kubectl apply` ;
+- etcd : de sécurité.
+
+C'est exactement ce que le projet doit empêcher (EF17, EF18). qwen s'abstient partout, au prix d'environ 2 s de plus.
+
+Le rapport compte 1 abstention implicite pour gemma. La seconde (cal-26, « the passages do not specify ») échappait au motif de détection, qui a été élargi depuis à « specify » et « state ».
+
+**Décision 1 : modèle retenu = qwen3.5:4b**, réflexion désactivée, prompt p2, k = 5.
+- **Empreinte des poids figée** dans la configuration (`generation.empreinte_attendue`, `sha256:d8b0f5e9…`).
+- **Un modèle retéléchargé dont les poids diffèrent est refusé** avec une erreur claire. Le choix ne vaut que pour les poids mesurés.
+
+**Décision 2 : ENF01 révisé, de « p95 ≤ 10 s » à « p95 ≤ 20 s sur processeur seul »** (poste de référence : Ryzen AI 7 350, 31 Go, sans GPU utilisé). Justification :
+1. Aucune configuration mesurée ne tient 10 s, même k = 3 (maximum de 15 à 17 s), qui fait en outre passer le Recall sous sa cible (D21).
+2. Le GPU intégré n'est pas utilisé par Ollama, et ENF04 impose de toute façon la vérification sur processeur seul.
+3. Les 2 s qui séparent qwen de gemma achètent l'abstention : la qualité prime.
+4. Avec la réception en continu, le premier mot s'affiche en 11 s environ (médiane).
+
+**Limite assumée** : la marge est faible (19,3 s mesurés). La valeur est fixée **maintenant**, avant le jeu de test. Si le jeu de test la dépasse, le rapport final le dira tel quel : on ne relève pas la cible une seconde fois après avoir vu le résultat.
+
+**Leviers restants**, sans toucher au modèle :
+- limiter le nombre de passages d'une même section (D21), ce qui réduit le prompt et peut améliorer le Recall ;
+- borner `num_predict` près de la longueur utile (69 tokens en moyenne, 141 au plus en 2b).
+
+**Constats pour le module 4b.**
+- **Abstentions implicites.** qwen s'est abstenu deux fois par une phrase sans le marqueur : fr-hors et cal-30. Le module 4b les reconnaîtra. Une réponse sans aucune citation valide, qui dit que les passages ne contiennent pas l'information, sera traitée comme une abstention, puis remplacée par le message fixe.
+- **Stabilité d'Ollama.** Lors des deux premiers lancements de la série, qwen n'a pas pu se charger : manque de mémoire avec de nombreuses applications ouvertes, puis plantage du serveur d'Ollama (`0xc0000409`). Le troisième lancement a réussi. `rag ask` devra afficher une erreur claire dans ce cas (statut `erreur`, ENF14), sans réponse inventée.
+- **Réponse fausse par manque de passage** (cal-16) : la section « Jobs history limits » n'était pas parmi les passages retrouvés, et qwen en a déduit « aucun Job conservé ». La vérification des citations ne détecte pas ce cas ; l'évaluation du module 5 le mesurera.

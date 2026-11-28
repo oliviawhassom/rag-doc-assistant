@@ -104,6 +104,8 @@ Pour la **série 2b** (`configs/mesures/serie-2b.yaml`), la mesure a gagné troi
 - **p95** : la valeur au rang ⌈0,95 n⌉, comme ENF01. Avec 8 questions, c'est le maximum ; avec 38, c'est la 37e valeur.
 - **Abstentions implicites** : des réponses qui disent que l'information manque, sans écrire le marqueur. Le module 4b ne les reconnaîtrait pas comme des abstentions.
 
+**Résultat de la série 2b** (D22) : **qwen3.5:4b est retenu**, avec la réflexion désactivée, le prompt p2 et k = 5. Il s'abstient sur les 8 questions sans réponse, contre 3 pour gemma3:4b, qui invente sur 4 d'entre elles. Son p95 vaut 19,3 s, et ENF01 est révisé à 20 s sur processeur seul. L'empreinte de ses poids est vérifiée à chaque génération (`generation.empreinte_attendue`).
+
 ## Tests
 
 | Fichier | Ce qu'il vérifie |
