@@ -28,6 +28,14 @@ Garde-fous :
 - **Pannes (ENF14, D18).** Délai dépassé, Ollama arrêté, modèle absent, réponse
   vide : une erreur claire (``LLMIndisponible``), jamais une réponse inventée.
 
+Réception en continu (« streaming ») : Ollama envoie la réponse par morceaux,
+une ligne JSON par morceau, la dernière portant les comptes et les durées. On
+relève ainsi le temps jusqu'au premier mot visible, on sépare le texte de la
+réponse de celui d'une éventuelle réflexion (``message.thinking``), et on sait si
+la réponse a été coupée par ``num_predict`` (``done_reason`` = « length »). Le
+délai ``delai_s`` porte sur la réponse entière, pas seulement sur l'attente
+entre deux morceaux.
+
 HTTP : bibliothèque standard (urllib), pour n'ajouter aucune dépendance.
 """
 
@@ -37,6 +45,8 @@ import json
 import time
 import urllib.error
 import urllib.request
+from collections.abc import Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 from urllib.parse import urlparse
@@ -71,6 +81,17 @@ class ReponseLLM:
     duree_s: float
     # Durées internes d'Ollama, en secondes : chargement, lecture du prompt, génération.
     durees: dict[str, float] = field(default_factory=dict)
+    # Temps jusqu'au premier morceau de texte visible (hors réflexion), en secondes.
+    premier_mot_s: float | None = None
+    # Longueur de la réflexion produite par le modèle (0 : aucune), en caractères.
+    reflexion_caracteres: int = 0
+    # Raison de fin donnée par Ollama : « stop » (fin normale), « length » (coupée
+    # par num_predict).
+    fin: str = ""
+
+    @property
+    def tronquee(self) -> bool:
+        return self.fin == "length"
 
 
 class Generateur(Protocol):
@@ -132,36 +153,47 @@ class OllamaGenerateur:
 
     # --- HTTP ---------------------------------------------------------------------------
 
-    def _requete(self, chemin: str, corps: dict[str, Any] | None = None) -> dict[str, Any]:
-        donnees = json.dumps(corps).encode("utf-8") if corps is not None else None
-        requete = urllib.request.Request(
-            self._url + chemin,
-            data=donnees,
-            headers={"Content-Type": "application/json"},
-            method="POST" if donnees is not None else "GET",
-        )
+    def _delai_depasse(self) -> LLMIndisponible:
+        return LLMIndisponible(f"délai dépassé : pas de réponse d'Ollama en {self.cfg.delai_s:g} s")
+
+    @contextmanager
+    def _erreurs_http(self) -> Iterator[None]:
+        """Convertit toute panne de communication en LLMIndisponible au message clair."""
         try:
-            with urllib.request.urlopen(requete, timeout=self.cfg.delai_s) as reponse:
-                resultat: dict[str, Any] = json.loads(reponse.read().decode("utf-8"))
-                return resultat
+            yield
         except urllib.error.HTTPError as exc:
             detail = exc.read().decode("utf-8", errors="replace")[:300]
             raise LLMIndisponible(f"Ollama a répondu {exc.code} : {detail}") from exc
         except TimeoutError as exc:
-            raise LLMIndisponible(
-                f"délai dépassé : pas de réponse d'Ollama en {self.cfg.delai_s:g} s"
-            ) from exc
+            raise self._delai_depasse() from exc
         except urllib.error.URLError as exc:
             if isinstance(exc.reason, TimeoutError):
-                raise LLMIndisponible(
-                    f"délai dépassé : pas de réponse d'Ollama en {self.cfg.delai_s:g} s"
-                ) from exc
+                raise self._delai_depasse() from exc
             raise LLMIndisponible(
                 f"Ollama injoignable à {self._url} ({exc.reason}). "
                 "Est-il lancé ? (application Ollama, ou « ollama serve »)"
             ) from exc
         except json.JSONDecodeError as exc:
             raise LLMIndisponible(f"réponse d'Ollama illisible : {exc}") from exc
+
+    def _construire_requete(
+        self, chemin: str, corps: dict[str, Any] | None
+    ) -> urllib.request.Request:
+        donnees = json.dumps(corps).encode("utf-8") if corps is not None else None
+        return urllib.request.Request(
+            self._url + chemin,
+            data=donnees,
+            headers={"Content-Type": "application/json"},
+            method="POST" if donnees is not None else "GET",
+        )
+
+    def _requete(self, chemin: str, corps: dict[str, Any] | None = None) -> dict[str, Any]:
+        resultat: dict[str, Any] = {}
+        with self._erreurs_http():
+            requete = self._construire_requete(chemin, corps)
+            with urllib.request.urlopen(requete, timeout=self.cfg.delai_s) as reponse:
+                resultat = json.loads(reponse.read().decode("utf-8"))
+        return resultat
 
     # --- Modèle -------------------------------------------------------------------------
 
@@ -197,21 +229,48 @@ class OllamaGenerateur:
                 {"role": "system", "content": prompt.systeme},
                 {"role": "user", "content": prompt.message},
             ],
-            "stream": False,
+            "stream": True,
+            "keep_alive": self.cfg.keep_alive,
             "options": self.cfg.options_ollama(),
         }
         if self.cfg.reflexion is not None:
             corps["think"] = self.cfg.reflexion
 
+        morceaux: list[str] = []
+        reflexion = 0
+        premier_mot: float | None = None
+        final: dict[str, Any] = {}
         debut = time.perf_counter()
-        reponse = self._requete("/api/chat", corps)
+        with self._erreurs_http():
+            requete = self._construire_requete("/api/chat", corps)
+            with urllib.request.urlopen(requete, timeout=self.cfg.delai_s) as flux:
+                for ligne in flux:
+                    if time.perf_counter() - debut > self.cfg.delai_s:
+                        raise self._delai_depasse()
+                    if not ligne.strip():
+                        continue
+                    morceau = json.loads(ligne)
+                    if "error" in morceau:
+                        raise LLMIndisponible(f"erreur d'Ollama : {morceau['error']}")
+                    message = morceau.get("message", {})
+                    reflexion += len(message.get("thinking") or "")
+                    contenu = message.get("content") or ""
+                    if contenu:
+                        if premier_mot is None and contenu.strip():
+                            premier_mot = time.perf_counter() - debut
+                        morceaux.append(contenu)
+                    if morceau.get("done"):
+                        final = morceau
+                        break
         duree = time.perf_counter() - debut
+        if not final:
+            raise LLMIndisponible("réponse d'Ollama interrompue avant la fin")
 
-        texte = str(reponse.get("message", {}).get("content", "")).strip()
+        texte = "".join(morceaux).strip()
         if not texte:
             raise LLMIndisponible("le LLM a renvoyé une réponse vide")
-        tokens_prompt = int(reponse.get("prompt_eval_count", 0))
-        tokens_generes = int(reponse.get("eval_count", 0))
+        tokens_prompt = int(final.get("prompt_eval_count", 0))
+        tokens_generes = int(final.get("eval_count", 0))
         if tokens_prompt + tokens_generes >= SEUIL_ALERTE_CONTEXTE * self.cfg.num_ctx:
             raise LLMIndisponible(
                 f"contexte probablement saturé : {tokens_prompt} tokens de prompt + "
@@ -219,16 +278,26 @@ class OllamaGenerateur:
                 "réponse rejetée (troncature possible)"
             )
         durees = {
-            nom: round(int(reponse[cle]) / 1e9, 3)
+            nom: round(int(final[cle]) / 1e9, 3)
             for nom, cle in (
                 ("chargement", "load_duration"),
                 ("lecture_prompt", "prompt_eval_duration"),
                 ("generation", "eval_duration"),
             )
-            if cle in reponse
+            if cle in final
         }
         return ReponseLLM(
-            texte, self.modele, empreinte, tokens_prompt, tokens_generes, duree, durees
+            texte,
+            self.modele,
+            empreinte,
+            tokens_prompt,
+            tokens_generes,
+            duree,
+            durees,
+            # Pas d'arrondi ici : arrondi, le premier mot pourrait dépasser la durée totale.
+            premier_mot_s=premier_mot,
+            reflexion_caracteres=reflexion,
+            fin=str(final.get("done_reason", "")),
         )
 
     def modeles_charges(self) -> list[dict[str, Any]]:

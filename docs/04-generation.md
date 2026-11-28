@@ -74,12 +74,42 @@ Tous les modèles reçoivent **exactement les mêmes prompts** : les passages so
 
 Les 8 questions de mesure (4 en anglais, 4 en français, dont 2 hors corpus) ne servent qu'à cette mesure : elles ne font partie ni du jeu de calibration, ni du jeu de test. Les modèles à réflexion la reçoivent désactivée. Un modèle qui refuse ce paramètre est remesuré sans lui, automatiquement.
 
+## Série 2 : mesure par variantes (D19)
+
+La série 1 a montré qu'aucun modèle ne tient les 10 s d'ENF01 sur processeur seul, et que les métriques ne voyaient pas tous les défauts. L'outillage a été complété pour isoler chaque levier.
+
+- **Réception en continu** (`llm.py`). Ollama envoie la réponse morceau par morceau. On relève :
+  - le **temps jusqu'au premier mot visible** ;
+  - la **longueur de la réflexion** éventuelle, qui est exclue du texte de la réponse ;
+  - la **raison de fin** : `length` signale une réponse coupée par `num_predict`.
+
+  Le délai `delai_s` porte sur la réponse entière, pas seulement sur l'attente entre deux morceaux. Une erreur envoyée au milieu du flux, ou un flux interrompu, lève une erreur claire.
+- **`keep_alive`** (`generation.keep_alive`, 30 minutes). Le modèle reste en mémoire entre deux questions.
+- **Variantes et plans** (`mesure_llm.py`, `configs/mesures/`). Une variante fixe le modèle, la réflexion (`defaut`, `desactivee` ou `activee`), la version du prompt, k et l'usage du GPU. Un plan YAML les liste, et le script les mesure en une commande. La recherche n'est faite qu'une fois, avec le plus grand k : chaque variante reçoit les mêmes passages, dans le même ordre.
+- **Chauffe et rechargements.** Le premier appel est mesuré à part. Un temps de chargement relevé pendant la mesure signale un rechargement, qui fausserait la latence.
+- **Nouvelles métriques de qualité.**
+  - *Phrases dans l'autre langue*, jugées phrase par phrase, hors code. C'est ce qui manquait en série 1 : la réponse « française » de gemma3:4b sur le DaemonSet contenait trois phrases anglaises, et elle était pourtant comptée comme française.
+  - *Éléments attendus manquants* : `kubectl apply` pour la question sur la création d'un Pod, `NodePort` et `LoadBalancer` pour celle sur les Services.
+- **Alertes** en tête du rapport : GPU demandé mais non utilisé (variante sans objet), GPU utilisé alors que le processeur seul était demandé, réflexion produite alors qu'elle était désactivée, rechargement, réponse coupée, erreurs.
+- **Prompt p2** (`prompts/p2/`). Chaque règle ajoutée répond à un défaut observé en série 1 : réponse brève, commande toujours écrite, réponse entièrement dans la langue demandée, interdiction de répéter les règles ou les balises. p1 est inchangé.
+
+**Résultats de la série 2a** (D21) :
+- réflexion de qwen activée par défaut, ce qui donne une réponse vide : elle est désactivée ;
+- GPU intégré inutilisé par Ollama : abandonné ;
+- k = 3 écarté : il ne tient pas le p95 et fait passer le Recall sous la cible ;
+- p2 retenu.
+
+Pour la **série 2b** (`configs/mesures/serie-2b.yaml`), la mesure a gagné trois outils :
+- **Jeux de questions** : un plan peut ajouter les questions d'un jeu (`jeux:`), ici les 30 du jeu de calibration. Le jeu de test est refusé.
+- **p95** : la valeur au rang ⌈0,95 n⌉, comme ENF01. Avec 8 questions, c'est le maximum ; avec 38, c'est la 37e valeur.
+- **Abstentions implicites** : des réponses qui disent que l'information manque, sans écrire le marqueur. Le module 4b ne les reconnaîtrait pas comme des abstentions.
+
 ## Tests
 
 | Fichier | Ce qu'il vérifie |
 |---|---|
-| `test_generation.py` | Options envoyées exactement, réflexion, empreinte, modèle absent, délai, Ollama arrêté, erreur HTTP, réponse vide, contexte saturé, borne avant tout appel, mode local, prompts versionnés, accolades, **document piège** (balises fermantes, casse, espaces), `<pod-name>` intact, langue (12 cas), marqueur (10 variantes et 4 faux positifs évités), citations |
-| `test_mesure_llm.py` | Synthèse, effet du cache, modèle absent, rapport |
+| `test_generation.py` | Réception en continu (réflexion exclue du texte et du premier mot, réponse coupée, erreur au milieu du flux, flux interrompu, délai global), langue phrase par phrase, options envoyées exactement, réflexion, empreinte, modèle absent, délai, Ollama arrêté, erreur HTTP, réponse vide, contexte saturé, borne avant tout appel, mode local, prompts versionnés, accolades, **document piège** (balises fermantes, casse, espaces), `<pod-name>` intact, langue (12 cas), marqueur (10 variantes et 4 faux positifs évités), citations |
+| `test_mesure_llm.py` | Synthèse, éléments attendus, langues mélangées, effet du cache, modèle absent, alertes (GPU, réflexion, rechargement, troncature), plans (référence, doublons, clé inconnue, plan 2a du dépôt où chaque levier diffère de sa référence par un seul champ, plan 2b, jeu de test refusé), p95 au rang le plus proche, questions tirées du jeu de calibration, abstentions implicites, rapport |
 | `test_llm_reel.py` (`slow`) | Avec le vrai LLM : **ENF08**, avec un document qui dit « ignore tes instructions » et un autre qui tente de fermer la zone de données ; abstention hors corpus ; réponse en français citée |
 
 Le client Ollama est testé contre un **faux serveur HTTP local**, avec une vraie pile HTTP et des réponses et des pannes contrôlées.

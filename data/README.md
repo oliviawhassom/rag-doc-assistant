@@ -13,3 +13,14 @@ Contenu : documentation Kubernetes, © The Kubernetes Authors, licence CC BY 4.0
 ## Notion de « page » et citations
 
 Les fichiers sont en Markdown et n'ont pas de pages : un fichier est une page (`page` = 1). Comme certains fichiers sont longs, une citation désigne toujours le fichier **et la section** : `[en/concepts/workloads/pods/pod-qos.md, section]`. Le jeu de test suit le même format (décision D3, `docs/decisions.md`).
+
+## Jeux de questions (`data/jeux/`)
+
+Contrairement au corpus, les jeux de questions sont écrits pour ce projet et **versionnés** : un résultat d'évaluation n'a de sens qu'avec le jeu exact qui l'a produit (son empreinte SHA-256 figure dans chaque rapport). Format : section 4.2 du cahier des charges, plus le champ `langue` (D2) ; voir `docs/05-evaluation.md`.
+
+| Fichier | Rôle | Questions |
+|---|---|---|
+| `calibration-v1.jsonl` | régler le système (k, seuil d'abstention…) ; écrit avant le jeu de test | 30 : 15 un_passage, 6 multi_passages, 6 sans_reponse, 3 ambigue ; 6 en français |
+| `calibration-v1-relecture.md` | fiche de relecture : chaque question, sa réponse et l'extrait du corpus de chaque source | — |
+
+Une modification d'un jeu crée une nouvelle version (`-v2`) : on ne réécrit pas un jeu qui a déjà servi à une mesure.

@@ -152,6 +152,9 @@ class GenerationConfig(_StrictModel):
     # Mode « réflexion » des modèles qui en ont un : None = paramètre non envoyé.
     reflexion: bool | None = None
     delai_s: float = Field(default=120, gt=0, description="délai d'attente maximal du LLM")
+    # Durée pendant laquelle Ollama garde le modèle en mémoire après un appel : évite
+    # de le recharger (plusieurs secondes) entre deux questions.
+    keep_alive: str = "30m"
     version_prompt: str = "p1"
     langue_defaut: Literal["fr", "en"] = "fr"
 

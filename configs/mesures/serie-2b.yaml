@@ -1,0 +1,24 @@
+# Série 2b : la combinaison retenue après la série 2a, mesurée telle quelle (D21).
+# Prompt p2 et k = 5 pour les deux finalistes, processeur seul ; réflexion de qwen
+# désactivée. Les 30 questions de calibration s'ajoutent aux 8 questions de mesure :
+# le p95 d'ENF01 devient une vraie valeur, et 8 questions sans réponse testent l'abstention.
+nom: serie-2b
+description: >
+  Combinaison retenue après la série 2a : prompt p2, k = 5, processeur seul, sur
+  qwen3.5:4b (réflexion désactivée) et gemma3:4b. 38 questions : les 8 de mesure et
+  les 30 du jeu de calibration v1. Sert à choisir le modèle et à fixer ENF01.
+
+jeux:
+  - data/jeux/calibration-v1.jsonl
+
+reference:
+  version_prompt: p2
+  k: 5
+  gpu: false
+
+variantes:
+  - nom: qwen-p2-k5
+    modele: "qwen3.5:4b"
+    reflexion: desactivee
+  - nom: gemma-p2-k5
+    modele: "gemma3:4b"

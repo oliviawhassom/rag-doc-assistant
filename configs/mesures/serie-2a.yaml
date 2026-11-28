@@ -1,0 +1,56 @@
+# Série 2a : chaque levier mesuré SEUL, sur les deux finalistes de la série 1.
+# Décision du 14 novembre 2026 (docs/decisions.md, D19). Une combinaison ne sera
+# mesurée qu'en série 2b, telle quelle, après lecture de ces résultats.
+nom: serie-2a
+description: >
+  Leviers isolés sur qwen3.5:4b et gemma3:4b. Référence : prompt p1, k = 5,
+  processeur seul. 1) réflexion de qwen, mesurée en premier ; 2) prompt p2 (levier A) ;
+  3) k = 3 (levier B, dont le coût en rappel se mesure à part, sur le jeu de
+  calibration) ; 4) GPU intégré (levier C, pour information : ENF01 se vérifie sur
+  le processeur seul).
+
+# Valeurs communes, sauf mention contraire dans la variante.
+reference:
+  version_prompt: p1
+  k: 5
+  gpu: false
+
+variantes:
+  # 1. Réflexion de qwen3.5:4b, mesurée seule et en premier.
+  - nom: qwen-reflexion-defaut        # paramètre non envoyé : comportement par défaut du modèle
+    modele: "qwen3.5:4b"
+    reflexion: defaut
+  - nom: qwen-reference               # réflexion désactivée : référence de qwen pour la suite
+    modele: "qwen3.5:4b"
+    reflexion: desactivee
+
+  # Référence de gemma3:4b, dans la même session de mesure.
+  - nom: gemma-reference
+    modele: "gemma3:4b"
+
+  # 2. Levier A : prompt p2.
+  - nom: qwen-p2
+    modele: "qwen3.5:4b"
+    reflexion: desactivee
+    version_prompt: p2
+  - nom: gemma-p2
+    modele: "gemma3:4b"
+    version_prompt: p2
+
+  # 3. Levier B : k = 3.
+  - nom: qwen-k3
+    modele: "qwen3.5:4b"
+    reflexion: desactivee
+    k: 3
+  - nom: gemma-k3
+    modele: "gemma3:4b"
+    k: 3
+
+  # 4. Levier C : GPU intégré (Radeon 860M), pour information.
+  - nom: qwen-gpu
+    modele: "qwen3.5:4b"
+    reflexion: desactivee
+    gpu: true
+  - nom: gemma-gpu
+    modele: "gemma3:4b"
+    gpu: true

@@ -75,5 +75,6 @@ generation:
   num_thread: null               # null = choix d'Ollama
   reflexion: null                # « think » ; false pour les modèles à réflexion (qwen3.5…)
   delai_s: 120                   # au-delà : erreur claire, aucune réponse (ENF14)
+  keep_alive: 30m                # Ollama garde le modèle en mémoire entre deux questions
   version_prompt: p1             # prompts/p1/ (EF21)
   langue_defaut: fr              # si la langue de la question est incertaine (EF20)

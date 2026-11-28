@@ -12,3 +12,4 @@ Les instructions sont rédigées en anglais : les petits modèles les suivent pl
 | Version | Changement |
 |---|---|
 | p1 | Version initiale |
+| p2 | Réponse brève (4 phrases au plus, sans introduction ni commentaire), commande toujours écrite en bloc de code, réponse entièrement dans la langue demandée (traduire au lieu de recopier), interdiction de répéter les règles, les passages ou les balises. Gabarit identique à p1. Défauts corrigés, observés en série 1 (13 novembre 2026) : réponses longues (génération ≈ la moitié de la latence), commande annoncée mais absente (gemma3:4b), phrases anglaises dans une réponse française (gemma3:4b), prompt recopié dans la réponse (granite4.2:3b) |

@@ -19,6 +19,8 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from rag.generation.langue import detecter_langue
+
 MARQUEUR = "INTROUVABLE_DANS_LES_PASSAGES"
 
 _NON_ALPHANUM = re.compile(r"[^0-9A-Z]+")
@@ -46,3 +48,32 @@ def extraire_citations(texte: str, nb_passages: int) -> Citations:
             if numero not in cible:
                 cible.append(numero)
     return Citations(tuple(valides), tuple(invalides))
+
+
+# --- Langue phrase par phrase -------------------------------------------------------------------
+
+_BLOC_CODE = re.compile(r"```.*?(```|\Z)", re.DOTALL)
+_CODE_EN_LIGNE = re.compile(r"`[^`\n]*`")
+_FIN_DE_PHRASE = re.compile(r"(?<=[.!?:;])\s+|\n+")
+MOTS_MINIMUM_PHRASE = 5  # en dessous, la langue d'une phrase n'est pas jugée
+
+
+def phrases_hors_langue(texte: str, langue: str) -> list[str]:
+    """Phrases écrites dans l'autre langue que celle attendue.
+
+    Une réponse peut être « en français » dans l'ensemble et contenir des phrases
+    anglaises recopiées telles quelles d'un passage : la détection sur la réponse
+    entière ne le voit pas. On découpe donc en phrases, hors blocs de code et
+    code en ligne (une commande n'a pas de langue), et on juge chaque phrase d'au
+    moins ``MOTS_MINIMUM_PHRASE`` mots.
+    """
+    prose = _CODE_EN_LIGNE.sub(" ", _BLOC_CODE.sub(" ", texte))
+    phrases = [p.strip() for p in _FIN_DE_PHRASE.split(prose) if p and p.strip()]
+    hors = []
+    for phrase in phrases:
+        if len(phrase.split()) < MOTS_MINIMUM_PHRASE:
+            continue
+        detectee = detecter_langue(phrase)
+        if detectee is not None and detectee != langue:
+            hors.append(phrase)
+    return hors

@@ -71,10 +71,22 @@ Le LLM tourne en local avec [Ollama](https://ollama.com). Une fois Ollama instal
 ollama pull gemma3:4b
 ollama pull qwen3.5:4b
 ollama pull granite4.2:3b
-python scripts/mesurer_llm.py --modeles gemma3:4b qwen3.5:4b granite4.2:3b
+python scripts/mesurer_llm.py --modeles gemma3:4b qwen3.5:4b granite4.2:3b   # série 1
+python scripts/mesurer_llm.py --plan configs/mesures/serie-2a.yaml          # série 2a (D19)
+python scripts/mesurer_llm.py --plan configs/mesures/serie-2b.yaml          # série 2b (D21)
 ```
 
-Le rapport (latences, débit, langue, abstentions, citations, réponses complètes) est écrit dans `rapports/mesure-llm/`.
+Le rapport (alertes, latences, premier mot, débit, langue phrase par phrase, éléments manquants, abstentions, citations, réponses complètes) est écrit dans `rapports/mesure-llm/`.
+
+## Qualité de la recherche (en cours)
+
+Recall@k et MRR de la recherche seule, sans LLM, sur un jeu de questions (D20) :
+
+```bash
+python scripts/mesurer_rappel.py --jeu data/jeux/calibration-v1.jsonl --k 3 5
+```
+
+Le rapport (ensemble, par langue, par type, score du premier passage, questions manquées avec les passages retrouvés) est écrit dans `rapports/rappel/`. Le jeu de test, gelé, n'est mesuré qu'avec `--jeu-de-test`.
 
 ## Vérifications
 
@@ -91,7 +103,10 @@ mypy
 ```
 configs/default.yaml        tous les réglages (ENF15)
 data/README.md              sources et licences du corpus
+data/jeux/                  jeux de questions versionnés (calibration, puis test)
 scripts/download_corpus.py  téléchargement reproductible du corpus
+scripts/mesurer_llm.py      mesure des LLM candidats (D13, D19)
+scripts/mesurer_rappel.py   Recall@k et MRR de la recherche (D20)
 src/rag/
   config.py                 chargement et validation de la configuration
   models.py                 Document, Page, Passage
@@ -100,6 +115,7 @@ src/rag/
   chunking/                 sections, découpage, tokenizer, stockage des passages
   index/                    encodeur, index FAISS, indexation, recherche
   generation/               prompts, client Ollama, langue, citations, abstention
+  evaluation/               jeux de questions, Recall@k, MRR
 prompts/                    prompts versionnés (p1, …)
 rapports/                   mesures et rapports produits par les scripts
 tests/                      un test par critère d'acceptation

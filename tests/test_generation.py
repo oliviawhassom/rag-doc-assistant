@@ -30,7 +30,7 @@ from rag.generation import (
     neutraliser,
     verifier_mode_local,
 )
-from rag.generation.analyse import contient_marqueur, extraire_citations
+from rag.generation.analyse import contient_marqueur, extraire_citations, phrases_hors_langue
 from rag.models import Passage
 
 EMPREINTE = "sha256:" + "d" * 64
@@ -71,9 +71,14 @@ class FauxOllama:
             "load_duration": 2_000_000_000,
             "prompt_eval_duration": 3_000_000_000,
             "eval_duration": 4_000_000_000,
+            "done_reason": "stop",
         }
         self.statut_chat = 200
         self.attente_s = 0.0
+        self.pause_entre_morceaux_s = 0.0
+        self.reflexion = ""  # texte de « réflexion » envoyé avant la réponse
+        self.erreur_en_cours = ""  # erreur envoyée au milieu du flux
+        self.sans_fin = False  # flux interrompu sans morceau final « done »
         faux = self
 
         class Gestionnaire(BaseHTTPRequestHandler):
@@ -104,13 +109,51 @@ class FauxOllama:
                 time.sleep(faux.attente_s)
                 if faux.statut_chat != 200:
                     self._repondre(faux.statut_chat, {"error": "panne simulée"})
-                else:
-                    self._repondre(200, faux.reponse_chat)
+                    return
+                # Réponse en continu, comme Ollama : une ligne JSON par morceau.
+                self.send_response(200)
+                self.send_header("Content-Type", "application/x-ndjson")
+                self.end_headers()
+                try:
+                    for morceau in faux.morceaux():
+                        self.wfile.write((json.dumps(morceau) + "\n").encode())
+                        self.wfile.flush()
+                        time.sleep(faux.pause_entre_morceaux_s)
+                except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+                    pass  # le client a abandonné (délai dépassé) : voulu par le test
 
         self.serveur = ThreadingHTTPServer(("127.0.0.1", 0), Gestionnaire)
         self.url = f"http://127.0.0.1:{self.serveur.server_address[1]}"
         self._thread = threading.Thread(target=self.serveur.serve_forever, daemon=True)
         self._thread.start()
+
+    def morceaux(self) -> list[dict[str, Any]]:
+        """Découpe reponse_chat en morceaux, comme le flux d'Ollama."""
+        r = self.reponse_chat
+        contenu = str(r["message"]["content"])
+        moitie = len(contenu) // 2
+        morceaux: list[dict[str, Any]] = []
+        for bout in (
+            self.reflexion[: len(self.reflexion) // 2],
+            self.reflexion[len(self.reflexion) // 2 :],
+        ):
+            if bout:
+                morceaux.append(
+                    {
+                        "message": {"role": "assistant", "content": "", "thinking": bout},
+                        "done": False,
+                    }
+                )
+        for bout in (contenu[:moitie], contenu[moitie:]):
+            morceaux.append({"message": {"role": "assistant", "content": bout}, "done": False})
+        if self.erreur_en_cours:
+            morceaux.insert(1, {"error": self.erreur_en_cours})
+        if not self.sans_fin:
+            final = {k: v for k, v in r.items() if k != "message"}
+            morceaux.append(
+                {"message": {"role": "assistant", "content": ""}, "done": True, **final}
+            )
+        return morceaux
 
     def arreter(self) -> None:
         self.serveur.shutdown()
@@ -143,7 +186,8 @@ def test_requete_et_options_envoyees_exactement(ollama: FauxOllama) -> None:
 
     (appel,) = ollama.appels_chat()
     assert appel["model"] == "gemma3:4b"
-    assert appel["stream"] is False
+    assert appel["stream"] is True
+    assert appel["keep_alive"] == "30m"
     assert appel["options"] == {
         "num_ctx": 16384,
         "num_predict": 512,
@@ -157,6 +201,50 @@ def test_requete_et_options_envoyees_exactement(ollama: FauxOllama) -> None:
     assert reponse.empreinte_modele == EMPREINTE
     assert (reponse.tokens_prompt, reponse.tokens_generes) == (850, 40)
     assert reponse.durees == {"chargement": 2.0, "lecture_prompt": 3.0, "generation": 4.0}
+    assert reponse.fin == "stop" and not reponse.tronquee
+    assert reponse.reflexion_caracteres == 0
+    assert reponse.premier_mot_s is not None and reponse.premier_mot_s <= reponse.duree_s
+
+
+# --- Réception en continu ---------------------------------------------------------------------
+
+
+def test_reflexion_comptee_et_exclue_du_texte(ollama: FauxOllama) -> None:
+    """La réflexion (message.thinking) n'entre ni dans le texte ni dans le premier mot."""
+    ollama.reflexion = "Je réfléchis longuement. " * 20
+    ollama.pause_entre_morceaux_s = 0.2
+    reponse = OllamaGenerateur(_cfg(ollama)).generer(_prompt())
+    assert reponse.texte == "Utilisez kubectl apply [1]."
+    assert reponse.reflexion_caracteres == len(ollama.reflexion)
+    # 2 morceaux de réflexion de 0,2 s chacun avant le premier mot visible
+    assert reponse.premier_mot_s is not None and reponse.premier_mot_s >= 0.35
+
+
+def test_reponse_coupee_par_num_predict(ollama: FauxOllama) -> None:
+    ollama.reponse_chat["done_reason"] = "length"
+    reponse = OllamaGenerateur(_cfg(ollama)).generer(_prompt())
+    assert reponse.tronquee
+
+
+def test_erreur_au_milieu_du_flux(ollama: FauxOllama) -> None:
+    ollama.erreur_en_cours = "model runner has unexpectedly stopped"
+    with pytest.raises(LLMIndisponible, match="unexpectedly stopped"):
+        OllamaGenerateur(_cfg(ollama)).generer(_prompt())
+
+
+def test_flux_interrompu_sans_fin(ollama: FauxOllama) -> None:
+    ollama.sans_fin = True
+    with pytest.raises(LLMIndisponible, match="interrompue"):
+        OllamaGenerateur(_cfg(ollama)).generer(_prompt())
+
+
+def test_delai_global_et_non_entre_morceaux(ollama: FauxOllama) -> None:
+    """Un flux qui envoie un morceau toutes les 0,3 s ne doit pas dépasser delai_s au total."""
+    ollama.reflexion = "x" * 10
+    ollama.pause_entre_morceaux_s = 0.3
+    cfg = GenerationConfig(url=ollama.url, delai_s=0.5)
+    with pytest.raises(LLMIndisponible, match="délai dépassé"):
+        OllamaGenerateur(cfg).generer(_prompt())
 
 
 def test_reflexion_desactivee_envoyee(ollama: FauxOllama) -> None:
@@ -448,3 +536,39 @@ def test_citations_invalides_comptees() -> None:
 def test_pas_de_fausse_citation() -> None:
     texte = "See [the docs](https://k8s.io), array[1.5], [abc] and `list[0]`x."
     assert extraire_citations(texte, 5).valides == ()
+
+
+# --- Langue phrase par phrase (série 2) ---------------------------------------------------------
+
+
+def test_phrases_anglaises_dans_une_reponse_francaise() -> None:
+    """Cas réel, gemma3:4b en série 1 : réponse « française » avec des phrases recopiées."""
+    texte = (
+        "Un DaemonSet assure que tous (ou certains) Nœuds exécutent une copie d'un Pod [1]. "
+        "As nodes are added to the cluster, Pods are added to them. "
+        "Deleting a DaemonSet will clean up the Pods it created [1]. "
+        "Un DaemonSet peut exécuter un démon de stockage sur chaque nœud [1]."
+    )
+    assert detecter_langue(texte) == "fr"
+    assert phrases_hors_langue(texte, "fr") == [
+        "As nodes are added to the cluster, Pods are added to them.",
+        "Deleting a DaemonSet will clean up the Pods it created [1].",
+    ]
+
+
+def test_code_et_phrases_courtes_ignores() -> None:
+    texte = (
+        "Pour créer le Pod, lancez la commande suivante :\n"
+        "```shell\nkubectl apply -f https://k8s.io/examples/pods/simple-pod.yaml\n```\n"
+        "La raison `OOMKilled is the reason for the kill` indique un dépassement [5]. "
+        "Voir Working with Pods."
+    )
+    assert phrases_hors_langue(texte, "fr") == []
+
+
+def test_reponse_anglaise_correcte() -> None:
+    texte = (
+        "A Pod is the smallest deployable unit in Kubernetes [1]. "
+        "It runs one or more containers [1]."
+    )
+    assert phrases_hors_langue(texte, "en") == []

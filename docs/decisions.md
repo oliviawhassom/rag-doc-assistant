@@ -219,3 +219,106 @@ Une empreinte limitée aux passages, comme je l'avais d'abord proposé, aurait r
 - **Délai d'attente réglable** (`generation.delai_s`). Délai dépassé, Ollama arrêté, modèle absent ou réponse vide : erreur claire, aucune réponse inventée. En 4b, ces cas seront journalisés avec le statut `erreur`.
 - **Question limitée à 1 000 caractères** (ENF10), en 4b.
 - **Journal JSONL au format de la section 6.2**, en 4b. Il est minimal, et le module 6 le complétera.
+
+## D19 — Choix du LLM : protocole de la série 2
+
+*14 novembre 2026 · ENF01, ENF04, EF15, EF20 · statut : **outillage appliqué** (module 4a, série 2a) ; série 2b et choix final après mesure*
+
+**Constat de la série 1** (13 novembre 2026, `rapports/mesure-llm/20261113-172038/`) :
+
+- **Classement** :
+  - gemma3:4b est le plus rapide (12,1 s de médiane, 16,1 s au maximum) ;
+  - qwen3.5:4b donne les meilleures réponses (14,1 s, 20,5 s) ;
+  - granite4.2:3b est éliminé : il commente sa réponse, recopie les passages et le prompt, mélange les langues, et laisse une réponse sans citation.
+- **Aucun modèle ne tient les 10 s d'ENF01 sur processeur seul.**
+- **Le temps se partage à parts à peu près égales** entre la lecture du prompt (≈ 200 tokens/s, soit 5 à 7 s pour k = 5) et la génération (≈ 19 tokens/s).
+- **gemma3:4b a deux défauts** que les métriques de la série 1 ne voyaient pas : une commande annoncée mais absente (« run the following command: [1] »), et des phrases anglaises dans une réponse française.
+
+**Décision.** Une deuxième série, en deux temps.
+
+1. **Série 2a** (`configs/mesures/serie-2a.yaml`) : chaque levier est mesuré **seul**, sur les deux finalistes, par rapport à une référence (prompt p1, k = 5, processeur seul).
+   - **Réflexion de qwen, mesurée en premier**, avec le paramètre non envoyé (comportement par défaut du modèle) puis la réflexion désactivée. La longueur de la réflexion réellement produite est relevée. Si elle n'est pas nulle alors qu'elle a été désactivée, une alerte le signale. En série 1, le script envoyait déjà `think: false` : la série 2a vérifie que la consigne a bien été suivie.
+   - **Levier A** : prompt p2 (`prompts/p2/`), avec des réponses brèves, la commande toujours écrite et la réponse entièrement dans la langue demandée.
+   - **Levier B** : k = 3. Son coût en qualité se mesure à part : **Recall@3 contre Recall@5 sur le jeu de calibration**, sans appel au LLM. Le jeu de test reste gelé.
+   - **Levier C** : le GPU intégré (Radeon 860M), **pour information seulement**. Si Ollama ne l'utilise pas, la variante est déclarée sans objet, et c'est écrit dans le rapport.
+2. **Série 2b** : la combinaison retenue après lecture de 2a est mesurée **telle quelle**. On n'additionne pas les gains estimés.
+
+**Mesure.**
+
+- **Démarrage à froid à part** : une requête de chauffe, non comptée, puis le modèle reste chargé (`generation.keep_alive`, 30 minutes). Le chargement est rapporté à part, et tout rechargement en cours de mesure est signalé.
+- **Temps jusqu'au premier mot visible**, relevé grâce à la réception en continu. ENF01 reste défini sur le temps total.
+- **Nouvelles métriques de qualité**, qui couvrent les défauts vus en série 1 :
+  - les phrases écrites dans l'autre langue, détectées phrase par phrase ;
+  - les éléments attendus manquants, comme la commande `kubectl apply` ;
+  - les réponses coupées par `num_predict`.
+
+**Lecture d'ENF04.** Le système doit fonctionner sans carte graphique, et **l'objectif de latence se vérifie sur le processeur seul**. Le rapport donne les deux chiffres, processeur seul et puce intégrée.
+
+**Si aucune configuration raisonnable ne tient les 10 s**, les cibles du cahier des charges sont initiales et révisables (section 7), et ENF01 pourra être relevé, par exemple à 15 s sur processeur. Cette décision se prend **après** les mesures, avec une justification écrite dans le rapport, jamais avant pour se faciliter la tâche.
+
+## D20 — Recall@k sans LLM et jeu de calibration
+
+**Contexte.** La série 2 (D19) mesure k = 3 comme levier de latence. Son coût en qualité se mesure sur la recherche seule, sans LLM, et sur un jeu de calibration, puisque le jeu de test reste gelé. Le seuil d'abstention du module 4b se choisira sur ce même jeu.
+
+**Décision.**
+
+- **Jeu de calibration** `data/jeux/calibration-v1.jsonl`, au format de la section 4.2 (plus `langue`).
+  - 30 questions, avec la répartition du jeu de test (15/6/6/3) et 6 questions en français.
+  - Écrit avant le jeu de test.
+  - Chaque réponse est vérifiée dans le corpus nettoyé, et chaque absence (`sans_reponse`) par recherche dans tout le corpus.
+  - Relu à la main avant usage, avec la fiche `calibration-v1-relecture.md`.
+- **Correspondance** : même document, et titre de section égal à la référence ou sous-section de celle-ci (« référence > … ») ; ou page comprise dans le passage.
+- **Sens des sources** :
+  - pour une question `multi_passages`, chaque source est une partie de la réponse ;
+  - pour les autres types, les sources sont des alternatives.
+- **Métriques** : Recall@k et MRR@k (définitions du cahier des charges), plus la **couverture complète@k** des questions `multi_passages`. Les questions `sans_reponse` sont hors des moyennes, mais le score de leur premier passage est relevé, comme matière du seuil.
+- **Garde-fous** :
+  - une source couverte par aucun passage arrête la mesure ;
+  - un fichier nommé « test » n'est mesuré qu'avec `--jeu-de-test` ;
+  - l'empreinte SHA-256 du jeu figure dans chaque rapport ;
+  - un jeu qui a servi n'est plus modifié : une correction crée une nouvelle version, `-v2`.
+
+## D21 — Résultats de la série 2a et protocole de la série 2b
+
+**Mesures** (24 novembre 2026, rapports `rapports/mesure-llm/…-serie-2a/` et `rapports/rappel/…-calibration-v1/`). Avec 8 questions, le p95 d'ENF01 (« p95 ≤ 10 s sur le jeu de test ») est le maximum.
+
+| Variante | Médiane | Max | Qualité |
+|---|---|---|---|
+| qwen, p1, k = 5 | 13,9 s | 20,4 s | sans défaut |
+| gemma, p1, k = 5 | 11,5 s | 15,5 s | 1 commande manquante, 3 phrases en anglais |
+| qwen, p2, k = 5 | 13,7 s | 16,8 s | 1 abstention sans le marqueur |
+| gemma, p2, k = 5 | 13,2 s | 15,6 s | sans défaut |
+| qwen, p1, k = 3 | 9,1 s | 16,7 s | 1 abstention sans le marqueur |
+| gemma, p1, k = 3 | 9,9 s | 15,3 s | phrases en anglais |
+
+**Lecture, levier par levier.**
+
+- **Réflexion de qwen : activée par défaut.** Elle consomme toute la longueur de réponse permise (`num_predict` = 512) avant le premier mot visible : la réponse est vide. Elle est donc **désactivée** (`reflexion: desactivee`).
+- **GPU intégré (Radeon 860M) : abandonné.** Ollama ne l'utilise pas (mémoire GPU = 0).
+  - Ces variantes, identiques en pratique à leur référence, donnent une **mesure du bruit** : les médianes varient d'environ 1 s.
+  - Un écart plus petit n'est pas significatif.
+- **k = 3 : écarté.**
+  - Il fait gagner environ 4,5 s sur la médiane, mais pas sur le maximum (15 à 17 s), qui reste au-dessus de 10 s.
+  - Il fait descendre la recherche sous les cibles du cahier des charges :
+    - Recall@3 = 0,75, contre 0,83 à k = 5 (cible : 0,80) ;
+    - en français : 0,60 contre 0,80 ;
+    - couverture complète des questions `multi_passages` : 0 contre 0,33.
+- **Prompt p2 : retenu.**
+  - Pas de gain sur la médiane.
+  - Il réduit la longueur des réponses les plus longues (qwen : maximum 20,4 s → 16,8 s, 92 → 67 tokens générés en moyenne).
+  - Il supprime les défauts de gemma : commande manquante, phrases en anglais.
+- **qwen + p2 et gemma + p2 : à égalité.** Les écarts restent sous le bruit.
+
+**Deux constats pour le module 4b.**
+
+- **Le score de la recherche ne sépare pas les questions avec et sans réponse.** Premier passage : 0,858 à 0,935 avec réponse, 0,853 à 0,875 sans. L'abstention reposera d'abord sur le LLM ; un seuil de score ne serait qu'un filet de sécurité très bas.
+- **Le marqueur d'abstention manque parfois.** Le modèle écrit parfois « l'information n'est pas dans les passages » sans le marqueur. La série 2b compte ces **abstentions implicites**, pour décider comment le module 4b les traite.
+
+**Décision : série 2b** (`configs/mesures/serie-2b.yaml`).
+
+- **Combinaison mesurée telle quelle** : prompt p2, k = 5, processeur seul, qwen3.5:4b (réflexion désactivée) et gemma3:4b.
+- **38 questions** : les 8 de mesure et les 30 du jeu de calibration. Le p95 devient une vraie valeur (37e sur 38), et 8 questions sans réponse testent l'abstention. Le jeu de test reste gelé : un plan qui le cite est refusé.
+- **Le modèle sera choisi sur ce rapport.**
+- **ENF01** : aucune configuration ne tient 10 s. La nouvelle cible sera fixée après la série 2b, justification écrite, comme convenu (D19).
+
+**Correctif.** Le temps du premier mot était arrondi au millième, pas la durée totale ; sur un faux serveur très rapide, il pouvait donc la dépasser (test instable). L'arrondi se fait désormais seulement à l'affichage.
