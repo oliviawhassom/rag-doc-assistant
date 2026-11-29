@@ -4,9 +4,10 @@
     Importe les documents, découpe tout le corpus en passages, puis construit
     l'index (ou le recharge s'il est à jour).
 
-``rag ask "<question>" --config <fichier> [--k N]``
-    Pour l'instant : affiche les passages retrouvés et leurs scores (EF11). La
-    génération de la réponse, avec citations et abstention, arrive au module 4.
+``rag ask "<question>" --config <fichier> [--k N] [--json] [--passages]``
+    Répond à la question avec ses citations, ou s'abstient (module 4b, D23).
+    ``--json`` : format de la section 6.2 ; ``--passages`` : affiche aussi les
+    passages retrouvés et leurs scores. Chaque question est journalisée (EF27).
 
 ``eval`` et ``compare`` viendront avec leurs modules.
 
@@ -14,15 +15,18 @@ Codes de sortie :
     0  succès
     1  ingest : au moins un fichier rejeté (les autres sont importés et indexés)
     2  erreur d'utilisation : configuration invalide, chemin introuvable,
-       tokenizer ou modèle impossible à obtenir, index absent ou périmé
+       tokenizer ou modèle impossible à obtenir, index absent ou périmé,
+       question vide ou trop longue (ENF10)
+    3  ask : le LLM n'a pas pu répondre (statut « erreur », ENF14) ; aucune
+       réponse n'est affichée
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import sys
-import time
 from collections import Counter
 from pathlib import Path
 
@@ -32,10 +36,16 @@ from rag.chunking import (
     PassageStore,
     TokenizerIndisponible,
     charger_tokenizer,
-    chemin_affiche,
     decouper_corpus,
 )
 from rag.config import Config, load_config
+from rag.generation import (
+    LLMIndisponible,
+    ModeLocalViole,
+    OllamaGenerateur,
+    charger_version,
+)
+from rag.generation.chaine import Resultat, noms_affiches, repondre
 from rag.index import (
     IndexPerime,
     ModeleIndisponible,
@@ -46,6 +56,8 @@ from rag.index import (
     resoudre_revision,
 )
 from rag.ingestion import DocumentStore, ingest_path
+from rag.journal import entree, entree_refus, journaliser
+from rag.models import Passage
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -59,12 +71,14 @@ def _parser() -> argparse.ArgumentParser:
     ingest.add_argument("chemin", type=Path, help="dossier (ou fichier) à importer")
     ingest.add_argument("--config", type=Path, required=True, help="fichier de configuration YAML")
 
-    ask = sous.add_parser("ask", help="pose une question (pour l'instant : passages retrouvés)")
+    ask = sous.add_parser("ask", help="pose une question et affiche la réponse citée")
     ask.add_argument("question", help="la question, entre guillemets")
     ask.add_argument("--config", type=Path, required=True, help="fichier de configuration YAML")
     ask.add_argument(
         "--k", type=int, default=None, help="nombre de passages (défaut : recherche.k)"
     )
+    ask.add_argument("--json", action="store_true", help="sortie JSON (format de la section 6.2)")
+    ask.add_argument("--passages", action="store_true", help="affiche aussi les passages retrouvés")
     return parser
 
 
@@ -158,10 +172,26 @@ def _cmd_ingest(chemin: Path, chemin_config: Path, detaille: bool) -> int:
     return 1 if compte["rejete"] else 0
 
 
-def _cmd_ask(question: str, chemin_config: Path, k: int | None) -> int:
+def _cmd_ask(question: str, chemin_config: Path, k: int | None, options: argparse.Namespace) -> int:
     cfg = _charger_config(chemin_config)
     if cfg is None:
         return 2
+    if k is not None:
+        cfg = cfg.model_copy(update={"recherche": cfg.recherche.model_copy(update={"k": k})})
+
+    # ENF10 : une question refusée l'est avant tout chargement, et journalisée.
+    q = question.strip()
+    maximum = cfg.recherche.question_max_caracteres
+    if not q or len(q) > maximum:
+        motif = (
+            "question vide"
+            if not q
+            else (f"question trop longue : {len(q)} caractères, {maximum} au plus (ENF10)")
+        )
+        journaliser(entree_refus(question, motif, cfg), cfg)
+        print(f"Question refusée : {motif}", file=sys.stderr)
+        return 2
+
     store_passages = PassageStore(cfg.stockage.dossier, cfg.decoupage.identifiant)
     if not store_passages.existe():
         print("Aucun passage pour cette configuration : lancer « rag ingest »", file=sys.stderr)
@@ -169,33 +199,83 @@ def _cmd_ask(question: str, chemin_config: Path, k: int | None) -> int:
     passages = store_passages.lire_tous()
     e = cfg.embeddings
     try:
+        version = charger_version(cfg.generation.version_prompt)
+        generateur = OllamaGenerateur(cfg.generation)
         revision = resoudre_revision(e.modele, e.revision)
-        debut = time.perf_counter()
         index, _ = charger_index_a_jour(passages, cfg, revision)
-        duree_index = time.perf_counter() - debut
         encodeur = charger_encodeur(e, revision)
-    except (ModeleIndisponible, IndexPerime) as exc:
+    except (ModeleIndisponible, IndexPerime, FileNotFoundError, ValueError) as exc:
         print(f"Recherche impossible : {exc}", file=sys.stderr)
         return 2
+    except (LLMIndisponible, ModeLocalViole) as exc:
+        print(f"Génération impossible : {exc}", file=sys.stderr)
+        return 2
 
-    noms = {
-        doc.document_id: doc.nom_fichier
-        for doc in DocumentStore(cfg.stockage.dossier).list_documents()
-    }
+    documents = DocumentStore(cfg.stockage.dossier).list_documents()
+    noms = noms_affiches(documents)
     moteur = MoteurRecherche(index, passages, encodeur, e)
-    resultats = moteur.rechercher(question, k or cfg.recherche.k)
 
-    print(f"Question : {question}")
-    print(f"Index rechargé en {duree_index:.2f} s · {e.modele} (révision {revision[:10]})\n")
-    for r in resultats:
-        p = r.passage
-        lieu = chemin_affiche(p.titre_section) if p.titre_section else f"p. {p.page_debut}"
-        extrait = " ".join(p.texte.split())
-        extrait = extrait[:220] + ("…" if len(extrait) > 220 else "")
-        print(f"{r.rang}. {r.score:.4f}  {noms.get(p.document_id, p.document_id)} · {lieu}")
-        print(f"   {extrait}\n")
-    print("(Génération de la réponse avec citations : module 4.)")
-    return 0
+    def rechercher(texte: str, nombre: int) -> list[tuple[Passage, float]]:
+        return [(r.passage, r.score) for r in moteur.rechercher(texte, nombre)]
+
+    if not options.json:
+        print(
+            f"Recherche, puis rédaction avec {cfg.generation.modele} "
+            "(une vingtaine de secondes sur processeur)…",
+            file=sys.stderr,
+            flush=True,
+        )
+    resultat = repondre(q, cfg, rechercher, generateur, version, noms)
+    journaliser(entree(resultat, cfg, version), cfg)
+
+    if options.json:
+        print(json.dumps(resultat.format_api(), ensure_ascii=False, indent=2))
+    else:
+        _afficher(resultat, cfg, options.passages)
+    return 3 if resultat.statut == "erreur" else 0
+
+
+def _afficher(r: Resultat, cfg: Config, avec_passages: bool) -> None:
+    print(f"Question : {r.question}\n")
+    if r.statut == "erreur":
+        print(f"Erreur : {r.erreur}", file=sys.stderr)
+        print("Aucune réponse n'a été produite (ENF14).", file=sys.stderr)
+    else:
+        print(r.reponse)
+    raison = r.raison_abstention
+    if raison and raison["regle"] == "score":
+        score = "aucun passage" if raison["score"] is None else f"meilleur score {raison['score']}"
+        print(f"\n(Abstention : {score}, sous le seuil {raison['seuil']}.)")
+    elif raison:
+        print("\n(Abstention : le modèle juge les passages insuffisants.)")
+    if r.citations:
+        print("\nSources :")
+        for c in r.citations:
+            lieu = c["section"] if c["section"] else f"p. {c['page']}"
+            print(f"  · {c['nom_fichier']} › {lieu}")
+            print(f"    « {c['extrait']} »")
+    alertes = []
+    if r.controles.get("citations_invalides"):
+        invalides = ", ".join(str(n) for n in r.controles["citations_invalides"])
+        alertes.append(f"citation(s) invalide(s) retirée(s) : [{invalides}]")
+    if r.controles.get("phrases_sans_citation"):
+        alertes.append(f"{len(r.controles['phrases_sans_citation'])} phrase(s) sans citation")
+    if r.controles.get("tronquee"):
+        alertes.append("réponse coupée par generation.num_predict")
+    for alerte in alertes:
+        print(f"Attention : {alerte}")
+    if avec_passages:
+        print("\nPassages retrouvés :")
+        for p in r.passages_retrouves:
+            print(f"  {p['rang']}. {p['score']:.4f}  {p['source']}")
+    libelles = {"recherche": "recherche", "generation": "génération"}
+    durees = ", ".join(
+        f"{libelles.get(nom, nom)} {ms / 1000:.1f} s" for nom, ms in r.durees_ms.items()
+    )
+    print(
+        f"\n{cfg.generation.modele} · prompt {r.version_prompt} · "
+        f"{r.latence_ms / 1000:.1f} s ({durees})"
+    )
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -207,7 +287,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.commande == "ingest":
         return _cmd_ingest(args.chemin, args.config, args.verbose)
     if args.commande == "ask":
-        return _cmd_ask(args.question, args.config, args.k)
+        return _cmd_ask(args.question, args.config, args.k, args)
     return 2  # inaccessible : argparse exige une sous-commande
 
 

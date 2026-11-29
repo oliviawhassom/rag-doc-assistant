@@ -33,7 +33,6 @@ réponse du jeu testent l'abstention. ENF01 se vérifie sur le jeu de test.
 from __future__ import annotations
 
 import math
-import re
 import statistics
 from dataclasses import dataclass
 from pathlib import Path
@@ -43,24 +42,18 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from rag.evaluation.jeu import Jeu
-from rag.generation.analyse import contient_marqueur, extraire_citations, phrases_hors_langue
+from rag.generation.analyse import (
+    abstention_implicite,
+    contient_marqueur,
+    extraire_citations,
+    phrases_hors_langue,
+)
 from rag.generation.langue import Langue, detecter_langue
 from rag.generation.llm import LLMIndisponible, ReponseLLM
 from rag.generation.prompt import PromptConstruit
 
 # Au-delà, un temps de chargement relevé pendant la mesure signale un rechargement.
 SEUIL_RECHARGEMENT_S = 0.5
-
-# Une réponse qui dit « ce n'est pas dans les passages » sans écrire le marqueur :
-# le module 4b ne la reconnaîtrait pas comme une abstention. Relevée pour le savoir.
-_ABSTENTION_IMPLICITE = re.compile(
-    r"passages?\W+(provided\W+)?(do(es)?\s+not|don't)\s+(contain|mention|provide|include|specify|state)"
-    r"|not\s+(mentioned|available|provided|found|included)\s+in\s+the\s+(provided\s+)?passages"
-    r"|n['’](est|sont)\s+pas\s+(disponibles?|mentionnée?s?|fournie?s?|présente?s?|indiquée?s?)"
-    r"\s+dans\s+les\s+(passages|documents)"
-    r"|passages\s+(fournis\s+)?ne\s+(contiennent|mentionnent|fournissent|précisent)\s+pas",
-    re.IGNORECASE,
-)
 
 
 @dataclass(frozen=True)
@@ -196,8 +189,7 @@ def _analyser(question: QuestionMesure, prompt: PromptConstruit, r: ReponseLLM) 
         "elements_manquants": [e for e in question.elements_attendus if e.lower() not in texte_min],
         "hors_corpus": question.hors_corpus,
         "abstention": contient_marqueur(r.texte),
-        "abstention_implicite": not contient_marqueur(r.texte)
-        and bool(_ABSTENTION_IMPLICITE.search(r.texte)),
+        "abstention_implicite": not contient_marqueur(r.texte) and abstention_implicite(r.texte),
         "citations_valides": list(citations.valides),
         "citations_invalides": list(citations.invalides),
         "duree_s": round(r.duree_s, 3),

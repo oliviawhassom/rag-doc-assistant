@@ -63,7 +63,7 @@ class FauxOllama:
 
     def __init__(self) -> None:
         self.requetes: list[tuple[str, dict[str, Any] | None]] = []
-        self.modeles = [{"name": "gemma3:4b", "model": "gemma3:4b", "digest": EMPREINTE}]
+        self.modeles = [{"name": "qwen3.5:4b", "model": "qwen3.5:4b", "digest": EMPREINTE}]
         self.reponse_chat: dict[str, Any] = {
             "message": {"role": "assistant", "content": "Utilisez kubectl apply [1]."},
             "prompt_eval_count": 850,
@@ -98,7 +98,7 @@ class FauxOllama:
                 if self.path == "/api/tags":
                     self._repondre(200, {"models": faux.modeles})
                 elif self.path == "/api/ps":
-                    self._repondre(200, {"models": [{"name": "gemma3:4b", "size_vram": 0}]})
+                    self._repondre(200, {"models": [{"name": "qwen3.5:4b", "size_vram": 0}]})
                 else:
                     self._repondre(404, {"error": "not found"})
 
@@ -185,7 +185,7 @@ def test_requete_et_options_envoyees_exactement(ollama: FauxOllama) -> None:
     reponse = OllamaGenerateur(_cfg(ollama)).generer(_prompt())
 
     (appel,) = ollama.appels_chat()
-    assert appel["model"] == "gemma3:4b"
+    assert appel["model"] == "qwen3.5:4b"
     assert appel["stream"] is True
     assert appel["keep_alive"] == "30m"
     assert appel["options"] == {
@@ -195,7 +195,7 @@ def test_requete_et_options_envoyees_exactement(ollama: FauxOllama) -> None:
         "seed": 42,
         "num_gpu": 0,
     }
-    assert "think" not in appel
+    assert appel["think"] is False, "réflexion coupée par défaut (D21)"
     assert [m["role"] for m in appel["messages"]] == ["system", "user"]
     assert reponse.texte == "Utilisez kubectl apply [1]."
     assert reponse.empreinte_modele == EMPREINTE
@@ -247,10 +247,11 @@ def test_delai_global_et_non_entre_morceaux(ollama: FauxOllama) -> None:
         OllamaGenerateur(cfg).generer(_prompt())
 
 
-def test_reflexion_desactivee_envoyee(ollama: FauxOllama) -> None:
-    OllamaGenerateur(_cfg(ollama, reflexion=False, num_thread=8)).generer(_prompt())
+def test_reflexion_non_envoyee_si_none(ollama: FauxOllama) -> None:
+    """reflexion: null : le paramètre « think » n'est pas envoyé (modèles sans réflexion)."""
+    OllamaGenerateur(_cfg(ollama, reflexion=None, num_thread=8)).generer(_prompt())
     (appel,) = ollama.appels_chat()
-    assert appel["think"] is False
+    assert "think" not in appel
     assert appel["options"]["num_thread"] == 8
 
 
@@ -271,8 +272,8 @@ def test_empreinte_attendue(ollama: FauxOllama) -> None:
 
 
 def test_modele_absent(ollama: FauxOllama) -> None:
-    with pytest.raises(LLMIndisponible, match=r"ollama pull qwen3\.5:4b"):
-        OllamaGenerateur(_cfg(ollama, modele="qwen3.5:4b")).generer(_prompt())
+    with pytest.raises(LLMIndisponible, match=r"ollama pull gemma3:4b"):
+        OllamaGenerateur(_cfg(ollama, modele="gemma3:4b")).generer(_prompt())
     assert ollama.appels_chat() == []
 
 

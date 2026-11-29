@@ -9,9 +9,9 @@ Répond en langage naturel à des questions sur un corpus de documentation techn
 | Ingestion : import, extraction par page, nettoyage, doublons | EF01–EF05 | ✅ |
 | Découpage en passages : sections, taille fixe ou par titres | EF06, EF07 | ✅ |
 | Embeddings, index FAISS et recherche | EF08, EF09, EF11 | ✅ |
-| Génération, citations, abstention | EF15–EF18, EF20, EF21 | en cours (4a livré, modèle choisi : D22) |
+| Génération, citations, abstention | EF15–EF18, EF20, EF21 | ✅ (qwen3.5:4b, D22 ; chaîne `rag ask`, D23) |
 | Évaluation | EF22, EF23, EF26 | à faire |
-| Journalisation | EF27, EF28 | à faire |
+| Journalisation | EF27, EF28 | journal des requêtes livré (D23) ; complété au module 6 |
 
 ## Installation
 
@@ -47,9 +47,12 @@ python scripts/download_corpus.py
 # 2. Importer, nettoyer, découper et indexer les documents
 rag ingest data/corpus/kubernetes --config configs/default.yaml
 
-# 3. Rechercher les passages les plus proches d'une question
-rag ask "How do I create a Pod?" --config configs/default.yaml
+# 3. Poser une question (Ollama lancé, modèle téléchargé : ollama pull qwen3.5:4b)
+rag ask "Que fait la politique de concurrence Forbid d'un CronJob ?" --config configs/default.yaml
+rag ask "How do I create a Pod?" --config configs/default.yaml --json   # format 6.2
 ```
+
+`rag ask` répond avec ses citations `[fichier, section]`, ou affiche « Information introuvable dans le corpus » (D23). Une réponse prend une quinzaine de secondes sur processeur. Chaque question est journalisée dans `store/journal/requetes.jsonl`. Codes de sortie : 0 (réponse ou abstention), 2 (configuration, index absent, question vide ou de plus de 1 000 caractères), 3 (le LLM n'a pas pu répondre ; aucune réponse n'est affichée).
 
 `python -m rag` est équivalent à `rag` et fonctionne même si le dossier des commandes Python n'est pas dans le PATH.
 
@@ -63,9 +66,9 @@ Relancer la commande ne réimporte que ce qui a changé : les fichiers déjà co
 
 **Expériences** : `configs/experiences/` contient des configurations complètes qui ne diffèrent de la configuration par défaut que par les paramètres étudiés. Chaque configuration a ses propres passages et son propre index dans `store/`.
 
-## Génération (en cours)
+## Mesure des LLM
 
-Le LLM tourne en local avec [Ollama](https://ollama.com). Une fois Ollama installé, mesurer les modèles candidats sur ce poste :
+Le LLM tourne en local avec [Ollama](https://ollama.com). Les mesures qui ont conduit au choix de qwen3.5:4b (D19 à D22) se refont ainsi :
 
 ```bash
 ollama pull gemma3:4b
@@ -111,10 +114,12 @@ src/rag/
   config.py                 chargement et validation de la configuration
   models.py                 Document, Page, Passage
   cli.py                    commande « rag »
+  journal.py                journal des requêtes, sans secrets (EF27, EF28)
   ingestion/                validation, extraction, nettoyage, stockage
   chunking/                 sections, découpage, tokenizer, stockage des passages
   index/                    encodeur, index FAISS, indexation, recherche
-  generation/               prompts, client Ollama, langue, citations, abstention
+  generation/               prompts, client Ollama, langue, citations, abstention,
+                            chaîne de réponse de « rag ask » (chaine.py)
   evaluation/               jeux de questions, Recall@k, MRR
 prompts/                    prompts versionnés (p1, …)
 rapports/                   mesures et rapports produits par les scripts

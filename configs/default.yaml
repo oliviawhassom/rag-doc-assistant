@@ -57,6 +57,11 @@ embeddings:
 
 recherche:
   k: 5                           # passages renvoyés (EF11)
+  # Abstention sans appeler le LLM si le meilleur score est en dessous (EF18).
+  # Filet de sécurité contre le hors-sujet seulement (D23, D24) : 0,85 refusait à
+  # tort une vraie question française (score 0,8385) ; l'abstention repose sur le LLM.
+  seuil_abstention: 0.80
+  question_max_caracteres: 1000  # ENF10 : au-delà, la question est refusée
 
 generation:
   fournisseur: ollama            # « api » : prévu au module d'évaluation (juge), non branché
@@ -81,3 +86,7 @@ generation:
   keep_alive: 30m                # Ollama garde le modèle en mémoire entre deux questions
   version_prompt: p2             # prompts/p2/ (EF21, D21)
   langue_defaut: fr              # si la langue de la question est incertaine (EF20)
+
+journalisation:
+  actif: true                    # EF27 : une ligne JSON par question posée
+  fichier: journal/requetes.jsonl  # relatif au dossier de stockage

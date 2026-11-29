@@ -11,9 +11,9 @@ from pydantic import ValidationError
 
 from rag.evaluation import charger_jeu
 from rag.generation import LLMIndisponible, ReponseLLM, charger_version, construire_prompt
+from rag.generation.analyse import abstention_implicite
 from rag.generation.prompt import PromptConstruit
 from rag.mesure_llm import (
-    _ABSTENTION_IMPLICITE,
     QUESTIONS_MESURE,
     Plan,
     Variante,
@@ -399,4 +399,4 @@ def test_abstention_implicite_relevee() -> None:
     ],
 )
 def test_motif_abstention_implicite(texte: str, attendu: bool) -> None:
-    assert bool(_ABSTENTION_IMPLICITE.search(texte)) is attendu
+    assert abstention_implicite(texte) is attendu

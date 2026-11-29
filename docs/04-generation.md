@@ -2,8 +2,8 @@
 
 Le module est livré en deux parties.
 
-- **4a (cette livraison)** : le client du LLM, les prompts versionnés, la neutralisation des délimiteurs, la détection de langue, la lecture du marqueur d'abstention et des citations, et **le script qui mesure les LLM candidats sur ton poste**. Le choix du modèle dépend de cette mesure.
-- **4b (après la mesure)** : la chaîne complète de `rag ask` (deux règles d'abstention, conversion des citations, vérification d'EF16, messages fixes, sortie JSON de la section 6.2, journal), le jeu de calibration et le choix du seuil.
+- **4a** : le client du LLM, les prompts versionnés, la neutralisation des délimiteurs, la détection de langue, la lecture du marqueur d'abstention et des citations, et **le script qui mesure les LLM candidats sur ton poste**. Le choix du modèle (D22) en est sorti.
+- **4b** : la chaîne complète de `rag ask`, décrite à la [fin de ce document](#module-4b--la-chaîne-de-rag-ask-d23) : deux règles d'abstention, conversion des citations, vérification d'EF16, messages fixes, sortie JSON de la section 6.2 et journal.
 
 Les choix viennent des décisions D13 à D18, détaillées dans [decisions.md](decisions.md).
 
@@ -117,6 +117,82 @@ Pour la **série 2b** (`configs/mesures/serie-2b.yaml`), la mesure a gagné troi
 Le client Ollama est testé contre un **faux serveur HTTP local**, avec une vraie pile HTTP et des réponses et des pannes contrôlées.
 
 **Vérification des tests.** Neutralisation désactivée volontairement : 3 tests échouent. Gardes de contexte retirées : 2 tests échouent. Le script de mesure a été exécuté de bout en bout contre un faux Ollama : repli automatique pour le paramètre de réflexion, modèle absent signalé, rapport écrit.
+
+## Module 4b : la chaîne de `rag ask` (D23)
+
+```bash
+rag ask "Que fait la politique de concurrence Forbid d'un CronJob ?" --config configs/default.yaml
+rag ask "…" --config configs/default.yaml --json        # format de la section 6.2
+rag ask "…" --config configs/default.yaml --passages    # affiche aussi les passages et scores
+```
+
+### `src/rag/generation/chaine.py` : de la question à la réponse
+
+La fonction `repondre` enchaîne les étapes. Chacune peut arrêter la chaîne :
+
+| Étape | Si… | Résultat |
+|---|---|---|
+| 1. Contrôle | question vide, ou plus de `recherche.question_max_caracteres` (1 000) caractères | refusée (`QuestionInvalide`), code de sortie 2, journalisée (ENF10) |
+| 2. Langue | détection incertaine | langue par défaut (`generation.langue_defaut`) |
+| 3. Recherche | — | k passages et leurs scores |
+| 4. Règle du score | meilleur score < `recherche.seuil_abstention` (0,80) | **abstention** sans appeler le LLM ; raison : `{"regle": "score", "score", "seuil"}` |
+| 5. Génération | panne : Ollama arrêté, délai dépassé, réponse vide, prompt trop long, empreinte inattendue, mode local violé | **erreur** : message clair, aucune réponse, code de sortie 3 (ENF14) |
+| 6. Règle du modèle | marqueur présent, ou phrase « les passages ne contiennent pas… » **sans aucune citation valide** | **abstention** ; raison : `{"regle": "modele", "forme": "marqueur" ou "implicite"}` |
+| 7. Réponse | — | **repondu** : citations converties, contrôles comptés |
+
+**Points de conception** :
+
+- **Messages d'abstention fixes**, dans la langue détectée par le code : « Information introuvable dans le corpus » ou « Information not found in the corpus ». Le texte du modèle n'est jamais montré dans ce cas ; il est conservé dans le journal.
+- **Abstention implicite, seulement sans citation valide.** Une réponse citée qui précise qu'un détail manque (« the passages do not specify the default ») reste une réponse : le reste est sourcé.
+- **Citations converties** : `[1]` devient `[cron-jobs.md, Writing a CronJob spec > Concurrency policy]`.
+  - Les chemins longs sont raccourcis aux deux derniers niveaux (`… > Rolling Update Deployment > Max Surge`).
+  - Un fichier dont le nom n'est pas unique dans le corpus (`_index.md`) est préfixé par son dossier (`pods/_index.md`).
+  - Pour un PDF : `[manuel.pdf, p. 42]`.
+  - Une citation invalide (`[9]` avec 5 passages) est retirée avec l'espace qui la précède, puis comptée. Le reste du texte n'est pas touché : ni le code indenté, ni l'espace avant « : ».
+- **Contrôle d'EF16** : les phrases d'au moins 4 mots sans citation sont listées dans `controles.phrases_sans_citation`, et la réponse n'est pas bloquée.
+  - Les blocs de code sont exclus.
+  - Un `[1]` placé seul après un bloc de code est rattaché à la phrase qui l'introduit, car c'est ainsi que les modèles citent une commande.
+- **Affichage en une fois**, pas mot à mot. Le choix entre réponse et abstention demande le texte entier : afficher au fil de l'eau montrerait parfois une réponse inventée avant de la retirer.
+
+### `src/rag/journal.py` : le journal des requêtes (EF27, EF28)
+
+Chaque question ajoute une ligne JSON à `store/journal/requetes.jsonl` (`journalisation.fichier`), y compris une question refusée ou une panne. Elle contient :
+- la question, sa langue, le statut et la réponse ;
+- la raison de l'abstention ou de l'erreur ;
+- les passages retrouvés, avec leur source et leur score ;
+- les citations et les contrôles ;
+- la latence et sa répartition ;
+- le texte brut du modèle et ses compteurs ;
+- la configuration : versions de la configuration et du prompt, empreintes du prompt, modèle, empreinte attendue des poids, k, seuil, découpage, embeddings.
+
+**EF28** : le journal ne copie jamais la configuration entière, seulement des champs choisis. Toutes ses chaînes sont en outre masquées :
+- clés `sk-…` ;
+- jetons `Bearer` ;
+- valeurs de `api_key=`, `token:`, `password=`… ;
+- identifiants dans une URL ;
+- adresses électroniques ;
+- valeur de toute variable d'environnement dont le nom contient KEY, TOKEN, SECRET ou PASSWORD.
+
+### Le seuil du score (D23)
+
+Il est choisi sur le jeu de calibration, comme D15 le prévoit. Le meilleur score des 24 questions qui ont une réponse va de 0,858 à 0,935, et celui des 6 questions sans réponse de 0,853 à 0,875. Les plages se chevauchent : aucun seuil ne sépare les deux groupes.
+
+0,85 avait d'abord été retenu, car aucune question de calibration avec réponse ne passait dessous. **Le premier essai réel l'a démenti** (D24) : « Que fait la politique de concurrence Forbid d'un CronJob ? » obtient 0,8385, et a été refusée à tort. 24 questions ne suffisent pas à connaître le bas de la plage, et le seuil n'écartait de toute façon aucune des 6 questions sans réponse de la calibration.
+
+**Le seuil est donc 0,80** : un filet de sécurité contre le hors-sujet complet, avec de la marge sous les vraies questions. L'abstention revient au modèle, qui s'est abstenu sur 8 questions sans réponse sur 8 en série 2b. La courbe sur 5 seuils, mesurée sur le jeu de test au module 5, rendra compte de ce choix.
+
+Le seuil vaut pour e5 seulement : dans `configs/experiences/bge-m3-1024.yaml`, la règle est désactivée (`seuil_abstention: 0`).
+
+### Tests du module 4b
+
+| Fichier | Ce qu'il vérifie |
+|---|---|
+| `test_chaine.py` | Chaque chemin, avec une recherche et un LLM factices :<ul><li>réponse citée et convertie, citation invalide retirée et comptée ;</li><li>question française et prompt en français ;</li><li>phrase sans citation comptée ;</li><li>abstention par le score (LLM non appelé), seuil 0 qui désactive la règle ;</li><li>abstention par le marqueur (3 formes), abstention implicite, réponse citée qui signale un manque ;</li><li>panne du LLM, question vide ou trop longue, 1 000 caractères acceptés, réponse coupée ;</li><li>noms `_index.md`, étiquettes de section et de page ;</li><li>conversion sans toucher au code ni à la typographie, EF16 hors code et listes.</li></ul> |
+| `test_journal.py` | Une ligne par requête avec les champs d'EF27, journal désactivable, **EF28** (clé dans l'environnement, clé `sk-`, `api_key=`, `token:`, `Bearer`, identifiants dans une URL, courriel, `password=` : aucun n'atteint le fichier), texte ordinaire intact, refus journalisé |
+| `test_cli.py` | `rag ask` : réponse citée et journalisée, `--json` au format 6.2, abstention par le modèle et par le score, panne (code 3, aucune réponse), question trop longue (code 2, journalisée) |
+| `test_ask_reel.py` (`slow`) | Avec le vrai index et qwen : question française sur Forbid, réponse citée vers `cron-jobs.md` ; « capitale de l'Australie » : abstention |
+
+**Vérification des tests** : sans le masquage, le test d'EF28 échoue ; sans l'abstention implicite ou sans la règle du score, leurs tests échouent.
 
 ## Limites connues (4a)
 

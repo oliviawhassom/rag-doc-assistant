@@ -77,3 +77,84 @@ def phrases_hors_langue(texte: str, langue: str) -> list[str]:
         if detectee is not None and detectee != langue:
             hors.append(phrase)
     return hors
+
+
+# --- Abstention implicite (D21, D23) ------------------------------------------------------------
+
+# Une réponse qui dit « ce n'est pas dans les passages » sans écrire le marqueur.
+# Observée chez qwen3.5:4b (série 2b) : 2 abstentions sur 8 prennent cette forme.
+# La chaîne de réponse (D23) la traite comme une abstention, mais seulement si la
+# réponse ne cite aucun passage valide : une réponse citée qui précise qu'un détail
+# manque (« the passages do not specify the default ») reste une réponse.
+_ABSTENTION_IMPLICITE = re.compile(
+    r"passages?\W+(provided\W+)?(do(es)?\s+not|don't)\s+"
+    r"(contain|mention|provide|include|specify|state)"
+    r"|not\s+(mentioned|available|provided|found|included)\s+in\s+the\s+(provided\s+)?passages"
+    r"|n['’](est|sont)\s+pas\s+(disponibles?|mentionnée?s?|fournie?s?|présente?s?|indiquée?s?)"
+    r"\s+dans\s+les\s+(passages|documents)"
+    r"|passages\s+(fournis\s+)?ne\s+(contiennent|mentionnent|fournissent|précisent)\s+pas",
+    re.IGNORECASE,
+)
+
+
+def abstention_implicite(texte: str) -> bool:
+    """Le texte dit que les passages ne contiennent pas l'information."""
+    return bool(_ABSTENTION_IMPLICITE.search(texte))
+
+
+# --- Conversion des citations (D14, D23) ---------------------------------------------------------
+
+
+def convertir_citations(texte: str, etiquettes: dict[int, str]) -> str:
+    """Remplace chaque groupe ``[1]``, ``[2, 3]`` par ``[étiquette]`` pour chaque
+    numéro valide (``etiquettes``), et retire les numéros invalides. Un même
+    passage cité deux fois de suite n'est écrit qu'une fois ; un groupe retiré
+    l'est avec l'espace qui le précédait. Le reste du texte n'est pas modifié."""
+
+    def remplacer(groupe: re.Match[str]) -> str:
+        vus: list[str] = []
+        for brut in re.split(r"[,;]", groupe.group(1)):
+            etiquette = etiquettes.get(int(brut))
+            if etiquette is not None and etiquette not in vus:
+                vus.append(etiquette)
+        # Groupe entièrement invalide : un repère, pour retirer aussi l'espace
+        # qui le précédait, sans toucher aux autres espaces (code indenté, « : »).
+        return "".join(f"[{e}]" for e in vus) or _RETIRE
+
+    converti = _CITATION.sub(remplacer, texte)
+    converti = re.sub(rf"[ \t]*{_RETIRE}", "", converti)
+    # « [a][a] » produit par « [1][1] » ou « [1] [1] » : une seule fois.
+    converti = re.sub(r"(\[[^\[\]]+\])([ \t]*\1)+", r"\1", converti)
+    return converti.strip()
+
+
+_RETIRE = "\x00"
+
+
+# --- EF16 : chaque phrase factuelle porte une citation -------------------------------------------
+
+MOTS_MINIMUM_FACTUELLE = 4  # en dessous (« `BestEffort` », « Burstable »), pas jugée
+
+
+def phrases_sans_citation(texte: str) -> list[str]:
+    """Phrases d'au moins ``MOTS_MINIMUM_FACTUELLE`` mots sans citation (D14).
+
+    Les blocs de code sont exclus ; un « [1] » placé seul après un bloc de code
+    ou en fin de paragraphe est rattaché à la phrase qui le précède, car c'est
+    ainsi que les modèles citent une commande. Le code en ligne compte pour un mot.
+    """
+    prose = _BLOC_CODE.sub(" ", texte)
+    phrases = [p.strip() for p in _FIN_DE_PHRASE.split(prose) if p and p.strip()]
+    # Rattache les « phrases » faites seulement de citations à la précédente.
+    fusionnees: list[str] = []
+    for phrase in phrases:
+        if fusionnees and not _CITATION.sub("", phrase).strip(" .,;:*-"):
+            fusionnees[-1] += " " + phrase
+        else:
+            fusionnees.append(phrase)
+    sans = []
+    for phrase in fusionnees:
+        mots = _CITATION.sub(" ", phrase).split()
+        if len(mots) >= MOTS_MINIMUM_FACTUELLE and not _CITATION.search(phrase):
+            sans.append(phrase)
+    return sans

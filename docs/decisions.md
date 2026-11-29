@@ -166,7 +166,7 @@ Une empreinte limitée aux passages, comme je l'avais d'abord proposé, aurait r
 
 ## D14 — Citations par numéro, converties par le code
 
-*9 novembre 2026 · EF16 · statut : **lecture appliquée** (4a) ; conversion et vérification en 4b*
+*9 novembre 2026 · EF16 · statut : **appliquée** (4a, 4b : D23)*
 
 **Décision.** Le LLM cite `[1]`, `[2]`… ; le code convertit ces numéros en `[fichier, section]` ou `[document, page]`. Un numéro se vérifie mécaniquement, alors que recopier des noms de fichiers est une source d'erreurs.
 
@@ -178,7 +178,7 @@ Une empreinte limitée aux passages, comme je l'avais d'abord proposé, aurait r
 
 ## D15 — Abstention : deux règles, seuil calibré sur un jeu séparé
 
-*9 novembre 2026 · EF17, EF18 · statut : **marqueur appliqué** (4a) ; règles, calibration et messages en 4b*
+*9 novembre 2026 · EF17, EF18 · statut : **appliquée** (4a, 4b : D23)*
 
 **Décision.**
 
@@ -196,7 +196,7 @@ Une empreinte limitée aux passages, comme je l'avais d'abord proposé, aurait r
 
 ## D16 — Prompts versionnés
 
-*9 novembre 2026 · EF21 · statut : **appliquée** (4a) ; journalisation en 4b*
+*9 novembre 2026 · EF21 · statut : **appliquée** (4a ; journalisée en 4b, D23)*
 
 **Décision.** `prompts/<version>/systeme.txt` et `gabarit.txt`. Une version publiée ne se modifie jamais. La version et l'empreinte SHA-256 du prompt système et du gabarit accompagnent chaque prompt construit, et seront écrites dans le journal de chaque réponse.
 
@@ -212,7 +212,7 @@ Une empreinte limitée aux passages, comme je l'avais d'abord proposé, aurait r
 
 ## D18 — Robustesse et journal
 
-*9 novembre 2026 · ENF10, ENF14 · statut : **pannes appliquées** (4a) ; limite de question, statut `erreur` et journal en 4b*
+*9 novembre 2026 · ENF10, ENF14 · statut : **appliquée** (4a, 4b : D23)*
 
 **Décision.**
 
@@ -368,3 +368,42 @@ Le rapport compte 1 abstention implicite pour gemma. La seconde (cal-26, « the 
 - **Abstentions implicites.** qwen s'est abstenu deux fois par une phrase sans le marqueur : fr-hors et cal-30. Le module 4b les reconnaîtra. Une réponse sans aucune citation valide, qui dit que les passages ne contiennent pas l'information, sera traitée comme une abstention, puis remplacée par le message fixe.
 - **Stabilité d'Ollama.** Lors des deux premiers lancements de la série, qwen n'a pas pu se charger : manque de mémoire avec de nombreuses applications ouvertes, puis plantage du serveur d'Ollama (`0xc0000409`). Le troisième lancement a réussi. `rag ask` devra afficher une erreur claire dans ce cas (statut `erreur`, ENF14), sans réponse inventée.
 - **Réponse fausse par manque de passage** (cal-16) : la section « Jobs history limits » n'était pas parmi les passages retrouvés, et qwen en a déduit « aucun Job conservé ». La vérification des citations ne détecte pas ce cas ; l'évaluation du module 5 le mesurera.
+
+## D23 — Chaîne de `rag ask`
+
+*29 novembre 2026 · EF15–EF18, EF20, EF21, EF27, EF28, ENF10, ENF14 · statut : **appliquée** (module 4b) ; elle met en œuvre D14, D15, D16 et D18*
+
+**Décisions.**
+
+1. **Seuil de la règle du score : 0,85**, choisi sur le jeu de calibration (D15).
+   - Aucune des 24 questions avec réponse n'a un meilleur score inférieur (minimum 0,858).
+   - Les questions sans réponse vont de 0,853 à 0,875 : elles chevauchent les autres, et aucun seuil ne les sépare (D21).
+   - La règle n'écarte donc que le hors-sujet ; l'abstention repose surtout sur le modèle.
+   - Le seuil est désactivé (0) dans l'expérience bge-m3, dont les scores n'ont pas la même échelle.
+2. **Abstention implicite.** Une réponse sans aucune citation valide, qui dit que les passages ne contiennent pas l'information, est une abstention. Ce cas a été observé 2 fois sur 8 chez qwen en série 2b. Avec au moins une citation valide, la réponse est gardée.
+3. **Statut `erreur`** pour toute panne du LLM : message clair, réponse vide, code de sortie 3 (ENF14). Les passages retrouvés restent journalisés.
+4. **Contrôle d'EF16 mesuré, pas bloquant.** Les phrases sans citation sont comptées et journalisées. Bloquer obligerait à choisir quoi montrer à la place, et la fidélité se mesure au module 5.
+5. **Affichage en une fois**, pas mot à mot. Le choix entre réponse et abstention demande le texte entier.
+6. **Noms dans les citations** : nom du fichier, préfixé du dossier quand il n'est pas unique (`pods/_index.md`).
+7. **Journal** dans `store/journal/requetes.jsonl` : une ligne par question, refus et pannes compris.
+   - Il ne contient que des champs choisis.
+   - Tout son texte passe par un masquage des secrets et des adresses électroniques (EF28, vérifié par un test).
+8. **Valeurs par défaut du code alignées sur la configuration retenue** : qwen3.5:4b, réflexion coupée, prompt p2. Une configuration minimale donne donc le même comportement que `default.yaml`.
+
+## D24 — Seuil du score abaissé à 0,80 après le premier essai réel
+
+*29 novembre 2026 · EF18 · statut : **appliquée** · remplace le point 1 de D23*
+
+**Constat.** Au premier essai de `rag ask` sur le poste de référence, la question « Que fait la politique de concurrence Forbid d'un CronJob ? » obtient un meilleur score de **0,8385**. Elle a été refusée par la règle du score (seuil 0,85), alors que la réponse est dans le corpus et que le jeu de calibration contient la même question en anglais (cal-01).
+
+**Analyse.**
+- **Le seuil reposait sur 24 questions.** Leur minimum (0,858) ne disait pas où s'arrête la plage des vraies questions, surtout en français, où les scores d'e5 sont plus bas.
+- **Il n'apportait rien sur la calibration** : aucune des 6 questions sans réponse n'était sous 0,85.
+- **Le coût était réel, le gain nul.**
+
+**Décision.**
+- **Seuil à 0,80**, comme filet contre le hors-sujet complet, avec de la marge sous les vraies questions. L'abstention repose sur le modèle (8/8 en série 2b).
+- **Le cas réel devient un test** (`test_question_francaise_reelle_au_dessus_du_seuil`).
+- **La courbe sur 5 seuils**, mesurée sur le jeu de test au module 5, dira si ce filet écarte quoi que ce soit.
+
+**Leçon.** C'est un seuil fixé sur trop peu de données, puis corrigé par un essai réel, et non à partir du jeu de test, qui reste intact. Le module 5 relèvera le score du premier passage pour chaque question du jeu de test, pour que ce choix soit documenté par une vraie distribution.

@@ -138,7 +138,7 @@ class GenerationConfig(_StrictModel):
     fournisseur: Literal["ollama", "api"] = "ollama"
     # ENF11 : en mode local, tout appel hors de cette machine est refusé.
     mode_local: bool = True
-    modele: str = "gemma3:4b"
+    modele: str = "qwen3.5:4b"  # D22
     # Empreinte (digest) attendue des poids : si Ollama en annonce une autre (modèle
     # retéléchargé, mis à jour…), la génération est refusée. None = pas de contrôle.
     empreinte_attendue: str | None = None
@@ -153,12 +153,12 @@ class GenerationConfig(_StrictModel):
     num_gpu: int | None = 0
     num_thread: int | None = None
     # Mode « réflexion » des modèles qui en ont un : None = paramètre non envoyé.
-    reflexion: bool | None = None
+    reflexion: bool | None = False  # D21 : activée par défaut chez qwen3.5, à couper
     delai_s: float = Field(default=120, gt=0, description="délai d'attente maximal du LLM")
     # Durée pendant laquelle Ollama garde le modèle en mémoire après un appel : évite
     # de le recharger (plusieurs secondes) entre deux questions.
     keep_alive: str = "30m"
-    version_prompt: str = "p1"
+    version_prompt: str = "p2"  # D21
     langue_defaut: Literal["fr", "en"] = "fr"
 
     def options_ollama(self) -> dict[str, object]:
@@ -177,6 +177,19 @@ class GenerationConfig(_StrictModel):
 
 class RechercheConfig(_StrictModel):
     k: int = Field(default=5, ge=1, le=100, description="nombre de passages renvoyés (EF11)")
+    # Première règle d'abstention (EF18, D15, D23) : meilleur score sous ce seuil,
+    # abstention sans appeler le LLM. 0 désactive la règle.
+    seuil_abstention: float = Field(default=0.80, ge=0, le=1)
+    # ENF10 : une question plus longue est refusée.
+    question_max_caracteres: int = Field(default=1000, ge=1)
+
+
+class JournalisationConfig(_StrictModel):
+    """Journal des requêtes (EF27, EF28) : une ligne JSON par question posée."""
+
+    actif: bool = True
+    # Relatif au dossier de stockage.
+    fichier: Path = Path("journal/requetes.jsonl")
 
 
 class StockageConfig(_StrictModel):
@@ -191,6 +204,7 @@ class Config(_StrictModel):
     embeddings: EmbeddingsConfig = Field(default_factory=EmbeddingsConfig)
     recherche: RechercheConfig = Field(default_factory=RechercheConfig)
     generation: GenerationConfig = Field(default_factory=GenerationConfig)
+    journalisation: JournalisationConfig = Field(default_factory=JournalisationConfig)
 
 
 def load_config(chemin: Path) -> Config:

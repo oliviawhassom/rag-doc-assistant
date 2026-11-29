@@ -1,5 +1,6 @@
 """Commandes ``rag ingest`` et ``rag ask``, chargement de la configuration."""
 
+import json
 from pathlib import Path
 
 import pytest
@@ -10,6 +11,7 @@ import rag.cli
 from rag.chunking import TokenizerIndisponible
 from rag.cli import main
 from rag.config import EmbeddingsConfig, TokenizerConfig, load_config
+from rag.generation import LLMIndisponible, ReponseLLM
 from rag.index import ModeleIndisponible
 from tests.conftest import EncodeurFactice, creer_tokenizer_factice
 
@@ -210,20 +212,113 @@ def test_ingest_construit_puis_recharge_l_index(
     assert len(composants_factices) == 1, "index à jour : le modèle n'est pas rechargé"
 
 
-def test_ask_affiche_les_passages_et_scores(
-    tmp_path: Path, capsys: pytest.CaptureFixture[str]
-) -> None:
-    corpus, config = _corpus(tmp_path), str(_ecrire_config(tmp_path))
-    main(["ingest", str(corpus), "--config", config])
-    capsys.readouterr()
+class LLMFactice:
+    """Remplace OllamaGenerateur dans la commande : réponse fixée par le test."""
 
-    assert main(["ask", "kubectl apply Pod manifest", "--config", config, "--k", "2"]) == 0
+    texte = "Create a Pod with kubectl apply [1]."
+    erreur: Exception | None = None
+
+    def __init__(self, cfg: object) -> None:
+        self.cfg = cfg
+
+    def generer(self, prompt: object) -> ReponseLLM:
+        if LLMFactice.erreur:
+            raise LLMFactice.erreur
+        return ReponseLLM(LLMFactice.texte, "qwen3.5:4b", "sha256:d8b0", 100, 10, 1.0)
+
+
+@pytest.fixture
+def llm_factice(monkeypatch: pytest.MonkeyPatch) -> type[LLMFactice]:
+    LLMFactice.texte = "Create a Pod with kubectl apply [1]."
+    LLMFactice.erreur = None
+    monkeypatch.setattr(rag.cli, "OllamaGenerateur", LLMFactice)
+    return LLMFactice
+
+
+def _pret(tmp_path: Path, capsys: pytest.CaptureFixture[str], **recherche: object) -> str:
+    corpus = _corpus(tmp_path)
+    contenu = {
+        "version": "test",
+        "stockage": {"dossier": str(tmp_path / "store")},
+        # L'encodeur factice ne donne pas l'échelle de scores d'e5 : seuil désactivé,
+        # sauf dans le test qui l'exerce.
+        "recherche": {"seuil_abstention": 0.0, **recherche},
+    }
+    chemin = tmp_path / "config.yaml"
+    chemin.write_text(yaml.safe_dump(contenu))
+    main(["ingest", str(corpus), "--config", str(chemin)])
+    capsys.readouterr()
+    return str(chemin)
+
+
+def test_ask_repond_avec_citations_et_journalise(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], llm_factice: type[LLMFactice]
+) -> None:
+    config = _pret(tmp_path, capsys)
+    assert main(["ask", "How do I create a Pod?", "--config", config, "--passages"]) == 0
     sortie = capsys.readouterr().out
-    lignes = [ligne for ligne in sortie.splitlines() if ligne[:2] in ("1.", "2.")]
-    assert len(lignes) == 2
-    assert lignes[0].split()[2:] == ["pods.md", "·", "Creating", "a", "Pod"]
-    assert "Create a Pod with kubectl apply" in sortie
-    assert f"révision {REVISION[:10]}" in sortie
+    assert "Create a Pod with kubectl apply [pods.md, Creating a Pod]." in sortie
+    assert "Sources :" in sortie and "pods.md › Creating a Pod" in sortie
+    assert "Passages retrouvés :" in sortie
+    journal = tmp_path / "store" / "journal" / "requetes.jsonl"
+    entree = json.loads(journal.read_text(encoding="utf-8"))
+    assert entree["statut"] == "repondu" and entree["question"] == "How do I create a Pod?"
+
+
+def test_ask_json_format_6_2(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], llm_factice: type[LLMFactice]
+) -> None:
+    config = _pret(tmp_path, capsys)
+    assert main(["ask", "How do I create a Pod?", "--config", config, "--json"]) == 0
+    r = json.loads(capsys.readouterr().out)
+    assert r["statut"] == "repondu"
+    assert r["citations"][0]["nom_fichier"] == "pods.md"
+    assert {"passage_id", "score"} == set(r["passages_retrouves"][0])
+    assert r["version_prompt"] == "p2" and isinstance(r["latence_ms"], int)
+
+
+def test_ask_abstention_message_fixe(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], llm_factice: type[LLMFactice]
+) -> None:
+    llm_factice.texte = "INTROUVABLE_DANS_LES_PASSAGES"
+    config = _pret(tmp_path, capsys)
+    assert main(["ask", "Quelle est la capitale de l'Australie ?", "--config", config]) == 0
+    sortie = capsys.readouterr().out
+    assert "Information introuvable dans le corpus" in sortie
+    assert "le modèle juge les passages insuffisants" in sortie
+
+
+def test_ask_abstention_par_le_score(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], llm_factice: type[LLMFactice]
+) -> None:
+    config = _pret(tmp_path, capsys, seuil_abstention=0.999)
+    assert main(["ask", "What is the capital of Australia?", "--config", config]) == 0
+    sortie = capsys.readouterr().out
+    assert "Information not found in the corpus" in sortie
+    assert "sous le seuil 0.999" in sortie
+
+
+def test_ask_panne_du_llm_code_3_sans_reponse(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], llm_factice: type[LLMFactice]
+) -> None:
+    llm_factice.erreur = LLMIndisponible("Ollama ne répond pas")
+    config = _pret(tmp_path, capsys)
+    assert main(["ask", "How do I create a Pod?", "--config", config]) == 3
+    sortie = capsys.readouterr()
+    assert "Erreur : Ollama ne répond pas" in sortie.err
+    assert "kubectl" not in sortie.out
+    entree = json.loads((tmp_path / "store" / "journal" / "requetes.jsonl").read_text())
+    assert entree["statut"] == "erreur"
+
+
+def test_ask_question_trop_longue_refusee_et_journalisee(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], llm_factice: type[LLMFactice]
+) -> None:
+    config = _pret(tmp_path, capsys)
+    assert main(["ask", "x" * 1001, "--config", config]) == 2
+    assert "question trop longue : 1001 caractères" in capsys.readouterr().err
+    entree = json.loads((tmp_path / "store" / "journal" / "requetes.jsonl").read_text())
+    assert entree["statut"] == "erreur" and entree["longueur_question"] == 1001
 
 
 def test_ask_avant_ingest_code_2(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
