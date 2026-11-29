@@ -124,6 +124,47 @@ def test_jeu_de_calibration_du_depot() -> None:
     assert all(q.question_id.startswith("cal-") for q in jeu.questions)
 
 
+# Empreinte du jeu de test gelé (D25). Ne pas la mettre à jour pour faire passer ce
+# test : une correction du jeu crée test-v2.jsonl, avec sa propre empreinte.
+EMPREINTE_TEST_V1 = "a77b2239b63194307c9b52957461328f0a3013e73958b1791c3ce79947a28d46"
+
+
+def test_jeu_de_test_gele() -> None:
+    jeu = charger_jeu(RACINE / "data" / "jeux" / "test-v1.jsonl")
+    assert jeu.empreinte == EMPREINTE_TEST_V1, "test-v1 est gelé : créer test-v2 pour le corriger"
+
+
+def test_jeu_de_test_du_depot() -> None:
+    """Jeu de test (D25) : 50 questions, répartition de la section 7, 20 % de français,
+    et aucune source principale (la première de chaque question) partagée avec le jeu
+    de calibration. Une source de rechange peut l'être : le corpus dit parfois la même
+    chose au même endroit pour deux questions différentes (test-50 et cal-30)."""
+    test = charger_jeu(RACINE / "data" / "jeux" / "test-v1.jsonl")
+    calibration = charger_jeu(RACINE / "data" / "jeux" / "calibration-v1.jsonl")
+    types = [q.type for q in test.questions]
+    assert len(types) == 50
+    assert [
+        types.count(t) for t in ("un_passage", "multi_passages", "sans_reponse", "ambigue")
+    ] == [
+        25,
+        10,
+        10,
+        5,
+    ]
+    assert sum(q.langue == "fr" for q in test.questions) == 10
+    assert all(q.question_id.startswith("test-") for q in test.questions)
+
+    def principales(jeu: Any) -> set[SourceReference]:
+        return {q.sources_reference[0] for q in jeu.questions if q.sources_reference}
+
+    def toutes(jeu: Any) -> set[SourceReference]:
+        return {s for q in jeu.questions for s in q.sources_reference}
+
+    assert principales(test).isdisjoint(principales(calibration))
+    communes = toutes(test) & toutes(calibration)
+    assert {s.titre_section for s in communes} == {"Pod lifetime > Pods and fault recovery"}
+
+
 # --- Recall@k et MRR ------------------------------------------------------------------------------
 
 

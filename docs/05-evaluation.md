@@ -1,5 +1,7 @@
 # Module 5 : évaluation (début)
 
+Le jeu de test v1 (50 questions, D25) est décrit dans [decisions.md](decisions.md#d25--jeu-de-test-v1) et dans `data/README.md`.
+
 Ce premier morceau du module 5 mesure **la recherche seule**, sans appeler le LLM. Il répond à une question de la série 2 (D19, levier B) : que coûte k = 3 par rapport à k = 5 ? Il prépare aussi le seuil d'abstention du module 4b. Le jeu de test de 50 questions, le juge par API et l'évaluation des réponses viendront ensuite.
 
 ## Fichiers

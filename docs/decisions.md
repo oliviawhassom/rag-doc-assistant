@@ -407,3 +407,54 @@ Le rapport compte 1 abstention implicite pour gemma. La seconde (cal-26, « the 
 - **La courbe sur 5 seuils**, mesurée sur le jeu de test au module 5, dira si ce filet écarte quoi que ce soit.
 
 **Leçon.** C'est un seuil fixé sur trop peu de données, puis corrigé par un essai réel, et non à partir du jeu de test, qui reste intact. Le module 5 relèvera le score du premier passage pour chaque question du jeu de test, pour que ce choix soit documenté par une vraie distribution.
+
+## D25 — Jeu de test v1
+
+*29 novembre 2026 · section 7 (jeu de test), EF22, D2 · statut : **gelé** le 29 novembre 2026, après relecture*
+
+**Contenu.** `data/jeux/test-v1.jsonl` : 50 questions, au format de la section 4.2 (plus `langue`).
+
+- **Répartition de la section 7** : 25 `un_passage`, 10 `multi_passages`, 10 `sans_reponse` et 5 `ambigue`.
+- **10 questions en français** (20 %, D2) : 5 `un_passage`, 2 `multi_passages`, 2 `sans_reponse` et 1 `ambigue`.
+
+**Écriture.**
+
+- **Après la calibration, sans s'en servir pour choisir.** Aucune source principale n'est partagée avec le jeu de calibration, ni avec les 8 questions de mesure des LLM. Un test le vérifie. Une seule source de rechange est commune : « Pod lifetime > Pods and fault recovery », qui répond aussi à test-50 et que cal-30 utilise.
+- **Thèmes neufs.** Le jeu couvre des pages que la calibration ne touche pas : sélecteurs de champs, ramasse-miettes et finalizers, quotas et LimitRange, journaux, EndpointSlices, hooks, snapshots, sécurité des Pods, priorités, éviction, comptes de service, RuntimeClass, Leases, Windows, ressources personnalisées et opérateurs, DNS, perturbations, conteneurs éphémères, volumes projetés.
+- **Chaque réponse vérifiée dans le texte nettoyé (v4).** La fiche de relecture montre le texte complet de chaque section de référence, jusqu'à 3 000 caractères.
+- **Sources de rechange ajoutées** quand le corpus dit la même chose ailleurs : EndpointSlices, Pod overhead, Leases, ReplicationController, annotations, niveaux de sécurité.
+- **Absences vérifiées** par recherche dans tout le corpus pour les questions `sans_reponse`. Cinq sont des quasi-pièges : un mot de la question figure dans le corpus, mais pas la réponse.
+  - k3s n'est cité que comme utilisateur d'un plugin réseau ;
+  - le Dashboard est décrit, mais rien n'explique comment s'y connecter ;
+  - EBS et « SLA » apparaissent dans d'autres contextes ;
+  - StatefulSet est documenté, mais pas PostgreSQL ;
+  - les secrets externes sont cités, mais pas Vault.
+- **Questions `ambigue`** : elles reposent sur une prémisse fausse à corriger, comme en calibration. Le cahier des charges parle de questions « ambiguës ou piégeuses ». Exemples :
+  - `restartPolicy: Always` dans un Job ;
+  - des Secrets « chiffrés par défaut » ;
+  - un label « unique » ;
+  - une ConfigMap « qui chiffre » ;
+  - un Pod nu « recréé ».
+
+**Relecture (29 novembre 2026).** Sur les 50 questions, la relecture a validé les 47 autres et demandé les changements suivants, tous appliqués :
+
+- **test-35** : la référence présentait le schéma de l'ancien kube-dns (`172-17-0-3.default.pod.cluster.local`) comme le nom actuel d'un Pod. Elle est corrigée : ancien schéma, enregistrements ajoutés par CoreDNS, puis hostname et subdomain. La question est reformulée (« Which DNS records can a Pod get… »). La relectrice recommandait plutôt de réduire la question à hostname et subdomain, donc à une seule source. Cette solution aurait fait passer la répartition à 26/9. La correction de la référence garde les proportions de la section 7.
+- **test-24** : la source de rechange `labels.md` (introduction) est ajoutée, car elle renvoie les informations non identifiantes aux annotations.
+- **test-50** : la source de rechange `pod-lifecycle.md` (« Pod lifetime > Pods and fault recovery ») est ajoutée : un Pod n'est jamais replanifié, il est remplacé.
+- **test-46** : la référence précise « au niveau du Pod ». Seul un conteneur d'initialisation peut avoir `restartPolicy: Always`, pour servir de sidecar.
+- **test-47** : la source de rechange `secrets-good-practices.md` (« Configure encryption at rest ») est ajoutée.
+- **Questions sans réponse** : tous les mots-clés ont été recherchés dans les 1 833 sections du corpus.
+  - Argo, Terraform, EKS, Swarm, Raspberry, Jenkins, Velero, Vault, PostgreSQL, `shared_buffers` : aucune mention.
+  - SLA : une mention, sans rapport (des paliers de fiabilité dans les taints).
+  - k3s : une mention, comme utilisateur d'un plugin réseau.
+  - Dashboard : 10 mentions, qui présentent l'outil sans expliquer la connexion.
+  - bearer : 5 mentions, sur les jetons de comptes de service, pas sur le Dashboard.
+
+**Gel.**
+
+- **Version gelée** : `data/jeux/test-v1.jsonl`, SHA-256 `a77b2239b63194307c9b52957461328f0a3013e73958b1791c3ce79947a28d46`. Un test vérifie cette empreinte : toute modification du fichier le fait échouer. Les fins de ligne sont forcées en LF par `.gitattributes`, donc l'empreinte est la même sous Windows et sous Linux.
+- **Après le gel**, on ne modifie plus le jeu. Une correction crée `test-v2`, et le rapport dit quelle version a servi.
+- **`scripts/mesurer_rappel.py` refuse ce fichier** sans `--jeu-de-test`, et un plan de mesure des LLM qui le cite est refusé.
+- **Ce jeu ne sert jamais à régler** k, le seuil, le prompt ou le modèle. Ces réglages sont faits sur la calibration (D20, D22, D24).
+
+**Démarrage à froid (ajout au journal).** Le journal relève les durées internes d'Ollama (`llm.durees_ollama_s`). `rag ask` affiche le temps de chargement du modèle quand il dépasse 1 s : la première réponse (33 s au premier essai réel) s'explique alors d'elle-même. Le module 5 mesurera ENF01 modèle chargé, et rapportera le chargement à part, comme en série 2 (D19).

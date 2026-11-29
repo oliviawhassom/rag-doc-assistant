@@ -267,6 +267,9 @@ def _infos_llm(r: ReponseLLM) -> dict[str, Any]:
         "tokens_prompt": r.tokens_prompt,
         "tokens_generes": r.tokens_generes,
         "duree_s": round(r.duree_s, 3),
+        # Durées internes d'Ollama : un « chargement » de plusieurs secondes signale une
+        # question posée alors que le modèle n'était pas en mémoire (démarrage à froid).
+        "durees_ollama_s": r.durees,
         "premier_mot_s": round(r.premier_mot_s, 3) if r.premier_mot_s is not None else None,
         "fin": r.fin,
         "texte_brut": r.texte,

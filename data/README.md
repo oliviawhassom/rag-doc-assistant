@@ -22,5 +22,7 @@ Contrairement au corpus, les jeux de questions sont écrits pour ce projet et **
 |---|---|---|
 | `calibration-v1.jsonl` | régler le système (k, seuil d'abstention…) ; écrit avant le jeu de test | 30 : 15 un_passage, 6 multi_passages, 6 sans_reponse, 3 ambigue ; 6 en français |
 | `calibration-v1-relecture.md` | fiche de relecture : chaque question, sa réponse et l'extrait du corpus de chaque source | — |
+| `test-v1.jsonl` | **mesure finale** (section 7) ; **gelé** le 29 novembre 2026 (SHA-256 `a77b2239b631`), ne sert jamais à régler le système (D25) | 50 : 25 un_passage, 10 multi_passages, 10 sans_reponse, 5 ambigue ; 10 en français |
+| `test-v1-relecture.md` | fiche de relecture du jeu de test, avec le texte complet de chaque section de référence | — |
 
 Une modification d'un jeu crée une nouvelle version (`-v2`) : on ne réécrit pas un jeu qui a déjà servi à une mesure.

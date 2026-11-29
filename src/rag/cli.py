@@ -59,6 +59,11 @@ from rag.ingestion import DocumentStore, ingest_path
 from rag.journal import entree, entree_refus, journaliser
 from rag.models import Passage
 
+# Au-delà, le temps de chargement du modèle par Ollama est affiché : la question a
+# été posée alors que le modèle n'était pas en mémoire (premier appel, ou plus de
+# generation.keep_alive après le précédent).
+SEUIL_DEMARRAGE_FROID_S = 1.0
+
 
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
@@ -272,6 +277,9 @@ def _afficher(r: Resultat, cfg: Config, avec_passages: bool) -> None:
     durees = ", ".join(
         f"{libelles.get(nom, nom)} {ms / 1000:.1f} s" for nom, ms in r.durees_ms.items()
     )
+    chargement = (r.llm or {}).get("durees_ollama_s", {}).get("chargement", 0)
+    if chargement >= SEUIL_DEMARRAGE_FROID_S:
+        durees += f", dont {chargement:.1f} s de chargement du modèle en mémoire"
     print(
         f"\n{cfg.generation.modele} · prompt {r.version_prompt} · "
         f"{r.latence_ms / 1000:.1f} s ({durees})"

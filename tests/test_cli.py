@@ -217,6 +217,7 @@ class LLMFactice:
 
     texte = "Create a Pod with kubectl apply [1]."
     erreur: Exception | None = None
+    chargement = 0.0
 
     def __init__(self, cfg: object) -> None:
         self.cfg = cfg
@@ -224,13 +225,22 @@ class LLMFactice:
     def generer(self, prompt: object) -> ReponseLLM:
         if LLMFactice.erreur:
             raise LLMFactice.erreur
-        return ReponseLLM(LLMFactice.texte, "qwen3.5:4b", "sha256:d8b0", 100, 10, 1.0)
+        return ReponseLLM(
+            LLMFactice.texte,
+            "qwen3.5:4b",
+            "sha256:d8b0",
+            100,
+            10,
+            1.0,
+            {"chargement": LLMFactice.chargement, "generation": 0.5},
+        )
 
 
 @pytest.fixture
 def llm_factice(monkeypatch: pytest.MonkeyPatch) -> type[LLMFactice]:
     LLMFactice.texte = "Create a Pod with kubectl apply [1]."
     LLMFactice.erreur = None
+    LLMFactice.chargement = 0.0
     monkeypatch.setattr(rag.cli, "OllamaGenerateur", LLMFactice)
     return LLMFactice
 
@@ -263,6 +273,20 @@ def test_ask_repond_avec_citations_et_journalise(
     journal = tmp_path / "store" / "journal" / "requetes.jsonl"
     entree = json.loads(journal.read_text(encoding="utf-8"))
     assert entree["statut"] == "repondu" and entree["question"] == "How do I create a Pod?"
+
+
+def test_ask_signale_le_demarrage_a_froid(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], llm_factice: type[LLMFactice]
+) -> None:
+    config = _pret(tmp_path, capsys)
+    llm_factice.chargement = 7.2
+    main(["ask", "How do I create a Pod?", "--config", config])
+    assert "dont 7.2 s de chargement du modèle en mémoire" in capsys.readouterr().out
+    entree = json.loads((tmp_path / "store" / "journal" / "requetes.jsonl").read_text())
+    assert entree["llm"]["durees_ollama_s"]["chargement"] == 7.2
+    llm_factice.chargement = 0.0
+    main(["ask", "How do I create a Pod?", "--config", config])
+    assert "chargement du modèle" not in capsys.readouterr().out
 
 
 def test_ask_json_format_6_2(
