@@ -143,3 +143,21 @@ Le contexte enregistré dans `resultats.json` comprend :
 - **Points à examiner** : le rapport liste les abstentions à tort, les réponses données à des questions sans réponse, les recherches sans source de référence dans les 5 premiers passages, et les erreurs.
 
 **Ces notes manuelles serviront aussi à valider un juge automatique** en V2 : 50 réponses notées à la main, puis accord mesuré par le kappa de Cohen (section 7.3).
+
+## Notation par un juge IA vérifié par un humain (D27)
+
+Quand le dossier d'une évaluation contient `juge.json`, le rapport considère que les notes de `notation.csv` viennent d'un juge IA. Il ajoute une section « Notation : juge IA vérifié par un humain » : qui a noté, la méthode, puis l'accord avec l'humain.
+
+**Préparer la vérification** (une fois `notation.csv` entièrement noté, justifications dans « commentaire ») :
+
+```
+python scripts/preparer_verification.py rapports/eval/<dossier> --juge "Nom du juge"
+```
+
+Le script tire 8 questions au hasard (graine de l'évaluation, option `--n`), et écrit `juge.json`, `verification.csv` et `verification.md`.
+
+**Vérifier.** Lire `verification.md` ; dans `verification.csv`, colonne `accord`, écrire `oui` ou `non` pour chaque ligne. Puis `rag eval --rapport rapports/eval/<dossier>`.
+
+**Calcul.** Pour chaque élément vérifié, le label humain est la note du juge en cas d'accord, son inverse sinon. Le rapport donne l'accord observé et le kappa de Cohen (`src/rag/evaluation/juge.py`). Le kappa n'est pas défini si toutes les notes sont identiques des deux côtés.
+
+**Portée.** Avec 8 questions, l'accord est une indication. La section 7.3 demande 50 réponses notées à la main et κ ≥ 0,6 avant de se fier au juge seul. La vérification n'est pas à l'aveugle : l'accord peut être surestimé.

@@ -1,17 +1,73 @@
 # Assistant RAG pour documentation technique
 
-Répond en langage naturel à des questions sur un corpus de documentation technique, cite le document et la page de chaque information, et s'abstient quand le corpus ne contient pas la réponse. La qualité est mesurée de façon reproductible.
+Un assistant qui répond en français ou en anglais à des questions sur la documentation Kubernetes (section « Concepts » : 166 fichiers, environ 259 000 mots). Il cite la source de chaque information et répond « Information introuvable dans le corpus » plutôt que d'inventer. Tout tourne en local, sans clé d'API ni coût par question, et la qualité est mesurée de façon reproductible.
 
-> **État : V1 en construction, module par module.** Ingestion (EF01–EF05), découpage (EF06–EF07), embeddings, index et recherche (EF08, EF09, EF11) livrés ; génération en cours (4a : client LLM et mesure des modèles). Voir `docs/` : [ingestion](docs/01-ingestion.md), [découpage](docs/02-decoupage.md), [embeddings et index](docs/03-embeddings-index.md), [génération](docs/04-generation.md), et le [journal des décisions](docs/decisions.md).
+**Stack** : Python · embeddings multilingues (`multilingual-e5-small`) · FAISS · LLM local avec Ollama (`qwen3.5:4b`) · pydantic · pytest, ruff, mypy.
+
+## Exemple
+
+```text
+> rag ask "Peut-on faire tourner le plan de contrôle Kubernetes sur Windows ?"
+Non, le plan de contrôle Kubernetes ne peut être exécuté que sur Linux
+[intro.md, Windows nodes in Kubernetes]. Les nœuds travailleurs peuvent fonctionner
+sous Windows ou Linux, mais l'orchestration doit se faire exclusivement sur un
+système d'exploitation Linux [intro.md, Windows nodes in Kubernetes].
+
+Sources :
+  · intro.md › Windows nodes in Kubernetes
+    « To enable the orchestration of Windows containers in Kubernetes, include Windows nodes… »
+
+> rag ask "Comment configurer Jenkins pour déployer automatiquement sur un cluster Kubernetes ?"
+Information introuvable dans le corpus
+
+(Abstention : le modèle juge les passages insuffisants.)
+```
+
+## Fonctionnement
+
+```text
+documents ──► nettoyage ──► découpage ──► embeddings ──► index FAISS
+                           (256 tokens)    (e5-small)
+question ──► embedding ──► 5 passages les plus proches ──► score trop bas ? ──► abstention
+                                                       └─► LLM local + prompt ──► réponse citée
+                                                           (contrôle des citations et de la langue)
+```
+
+## Résultats
+
+Évaluation sur 50 questions écrites à la main et gelées avant la mesure (40 avec réponse dans le corpus, 10 hors sujet), en français et en anglais. Intervalles de confiance à 95 % par bootstrap. Le rapport complet est dans [rapports/eval/](rapports/eval/).
+
+| Mesure | Résultat | IC 95 % | Objectif |
+|---|---|---|---|
+| Bonne source parmi les 5 passages (Recall@5) | **0,88** | [0,78 ; 0,97] | ≥ 0,80 ✅ |
+| Rang de la bonne source (MRR) | **0,72** | [0,61 ; 0,84] | ≥ 0,60 ✅ |
+| Réponses exactes | **0,87** | [0,76 ; 0,97] | ≥ 0,70 ✅ |
+| Citations pertinentes | **0,94** | [0,88 ; 0,99] | ≥ 0,90 ✅ |
+| Phrases fidèles aux passages cités | 0,85 | [0,77 ; 0,92] | ≥ 0,90 ❌ |
+| Questions hors sujet refusées | **10 / 10** | | ≥ 0,80 ✅ |
+| Refus à tort | 2 / 40 | | ≤ 10 % ✅ |
+| Temps de réponse (p95, processeur seul) | **17,7 s** | | ≤ 20 s ✅ |
+
+Exactitude, fidélité et citations ont été notées par un juge IA, avec une justification pour chaque note. Un humain a vérifié un échantillon de 8 questions tirées au hasard (D27). La vérification humaine est en cours.
+
+## Limites connues
+
+- **Fidélité sous l'objectif (0,85).** Le petit modèle ajoute parfois un détail que le passage cité ne dit pas. C'est la piste d'amélioration principale : prompt plus strict ou modèle plus grand.
+- **Le français est moins bien servi** (Recall@5 de 0,75 contre 0,91 en anglais), car la documentation est en anglais. Les deux refus à tort sont des questions en français. Piste : un modèle d'embeddings plus fort en multilingue, ou une recherche hybride.
+- **Échantillon de vérification réduit** (8 questions) : l'accord entre le juge et l'humain est une indication, pas une validation.
+
+## Démarche
+
+Le projet suit un cahier des charges (exigences EF/ENF), module par module. Chaque choix est daté et justifié dans le [journal des décisions](docs/decisions.md) (D1 à D27). Le choix du LLM, du seuil d'abstention et du prompt s'est fait sur un jeu de calibration séparé, jamais sur le jeu de test. Documentation par module : [ingestion](docs/01-ingestion.md), [découpage](docs/02-decoupage.md), [embeddings et index](docs/03-embeddings-index.md), [génération](docs/04-generation.md), [évaluation](docs/05-evaluation.md).
 
 | Module | Exigences | État |
 |---|---|---|
 | Ingestion : import, extraction par page, nettoyage, doublons | EF01–EF05 | ✅ |
 | Découpage en passages : sections, taille fixe ou par titres | EF06, EF07 | ✅ |
 | Embeddings, index FAISS et recherche | EF08, EF09, EF11 | ✅ |
-| Génération, citations, abstention | EF15–EF18, EF20, EF21 | ✅ (qwen3.5:4b, D22 ; chaîne `rag ask`, D23) |
-| Évaluation | EF22, EF23, EF26 | `rag eval` livré (D26) ; jeu de test gelé (D25) |
-| Journalisation | EF27, EF28 | journal des requêtes livré (D23) ; complété au module 6 |
+| Génération, citations, abstention | EF15–EF18, EF20, EF21 | ✅ |
+| Évaluation | EF22, EF23, EF26 | ✅ (D25–D27) |
+| Journalisation sans secrets | EF27, EF28 | ✅ |
 
 ## Installation
 
@@ -88,7 +144,7 @@ rag eval --dataset data/jeux/test-v1.jsonl --config configs/default.yaml   # env
 rag eval --rapport rapports/eval/<date>-test-v1                              # après notation
 ```
 
-`rag eval` pose les 50 questions du jeu de test gelé (D25) et écrit, dans `rapports/eval/<date>-<jeu>/`, le rapport de la section 7 : Recall@5, MRR, abstention, latence, intervalles à 95 % et courbe des seuils. Il écrit aussi `notation.csv`, à remplir dans Excel (oui ou non) pour l'exactitude, la fidélité et la précision des citations. `rag eval --rapport` recalcule ensuite le rapport sans relancer le LLM (D26, `docs/05-evaluation.md`).
+`rag eval` pose les 50 questions du jeu de test gelé (D25) et écrit, dans `rapports/eval/<date>-<jeu>/`, le rapport de la section 7 : Recall@5, MRR, abstention, latence, intervalles à 95 % et courbe des seuils. Il écrit aussi `notation.csv`, à remplir (oui ou non) pour l'exactitude, la fidélité et la précision des citations, à la main ou par un juge IA vérifié sur un échantillon (`scripts/preparer_verification.py`, D27). `rag eval --rapport` recalcule ensuite le rapport sans relancer le LLM (D26, `docs/05-evaluation.md`).
 
 ## Qualité de la recherche
 
@@ -119,6 +175,7 @@ data/jeux/                  jeux de questions versionnés (calibration, puis tes
 scripts/download_corpus.py  téléchargement reproductible du corpus
 scripts/mesurer_llm.py      mesure des LLM candidats (D13, D19)
 scripts/mesurer_rappel.py   Recall@k et MRR de la recherche (D20)
+scripts/preparer_verification.py  vérification humaine d'un juge IA (D27)
 src/rag/
   config.py                 chargement et validation de la configuration
   models.py                 Document, Page, Passage
@@ -129,7 +186,8 @@ src/rag/
   index/                    encodeur, index FAISS, indexation, recherche
   generation/               prompts, client Ollama, langue, citations, abstention,
                             chaîne de réponse de « rag ask » (chaine.py)
-  evaluation/               jeux de questions, Recall@k, MRR
+  evaluation/               jeux de questions, Recall@k, MRR, « rag eval »,
+                            notation et juge vérifié (juge.py)
 prompts/                    prompts versionnés (p1, …)
 rapports/                   mesures et rapports produits par les scripts
 tests/                      un test par critère d'acceptation

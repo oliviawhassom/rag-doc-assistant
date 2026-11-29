@@ -473,3 +473,18 @@ Le rapport compte 1 abstention implicite pour gemma. La seconde (cal-26, « the 
 6. **Exactitude rapportée deux fois** : sur les réponses données (la cible), et sur l'ensemble, où une abstention compte comme fausse. Le chiffre sur l'ensemble n'est donné qu'une fois **toutes** les réponses notées. Sinon, les abstentions (0) seraient comptées avant les réponses, et le chiffre serait faussement bas : la première exécution affichait 0,00 avant toute notation.
 
 Détails et justifications : [05-evaluation.md](05-evaluation.md#rag-eval--lévaluation-complète-d26).
+
+## D27 — Notation par un juge IA, vérifiée par un humain sur un échantillon
+
+*29 novembre 2026 · EF26, section 7.3 · statut : **appliquée** (vérification humaine en cours)*
+
+**Contexte.** La notation manuelle des 248 éléments (D26) s'est révélée trop lourde à faire seule, ligne à ligne, dans Excel. Laisser le juge noter seul, sans contrôle, contredirait la section 7.3.
+
+**Décisions** (validées le 29 novembre 2026, option A).
+
+1. **Un juge IA propose toutes les notes**, chacune avec une justification courte en français, dans la colonne « commentaire » de `notation.csv`. Le juge est Claude (Anthropic, `claude-opus-5-5`), dans la conversation du projet. Il a lu chaque réponse avec le texte complet des passages cités. Aucune clé d'API n'est utilisée. Les phrases sans citation restent « non » d'office (D26).
+2. **Un humain vérifie un échantillon** : 8 questions tirées au hasard (graine 42) parmi les 38 réponses notées, soit 48 éléments. Il ne renote pas : il dit seulement s'il est d'accord avec chaque note (colonne « accord » de `verification.csv`, fiche `verification.md`). Le script `scripts/preparer_verification.py` produit ces fichiers et `juge.json`.
+3. **Le rapport le dit honnêtement** : qui a noté, la méthode, l'accord observé et le kappa de Cohen sur l'échantillon. Il précise que c'est une **indication, pas une validation** : la section 7.3 demande 50 réponses notées à la main et un kappa d'au moins 0,6.
+4. **Limite assumée** : l'humain voit la note du juge avant de se prononcer. L'accord peut être surestimé. Une V2 ferait noter l'échantillon à l'aveugle, puis comparerait.
+
+**Écart notable.** Pour test-01, la notation partielle de la porteuse du projet donnait l'exactitude « oui ». Le juge propose « non » : la réponse ajoute une affirmation fausse sur les opérateurs `Gt`/`Lt`. La note du juge est retenue ; la question n'est pas dans l'échantillon tiré, le désaccord est donc signalé ici.

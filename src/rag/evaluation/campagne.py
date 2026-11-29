@@ -17,6 +17,7 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
+from rag.evaluation.juge import bilan_juge
 from rag.evaluation.metriques import (
     avancement_notation,
     calculer,
@@ -76,15 +77,22 @@ def produire_rapport(dossier: Path) -> dict[str, Any]:
     }
     points = courbe(details, seuil, notes, graine)
     avancement = avancement_notation(lignes_notation(details), notes)
+    juge = bilan_juge(dossier)
     (dossier / "rapport.md").write_text(
-        rapport_markdown(donnees, m, groupes, points, avancement, contexte), encoding="utf-8"
+        rapport_markdown(donnees, m, groupes, points, avancement, contexte, juge), encoding="utf-8"
     )
     (dossier / "metriques.json").write_text(
         json.dumps(
-            {"metriques": m, "groupes": groupes, "courbe": points, "notation": avancement},
+            {
+                "metriques": m,
+                "groupes": groupes,
+                "courbe": points,
+                "notation": avancement,
+                "juge": juge,
+            },
             ensure_ascii=False,
             indent=2,
         ),
         encoding="utf-8",
     )
-    return {"metriques": m, "avancement": avancement}
+    return {"metriques": m, "avancement": avancement, "juge": juge}

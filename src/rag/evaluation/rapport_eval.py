@@ -38,6 +38,40 @@ def _cible(nom: str) -> str:
     return f"{'≥' if sens == '>=' else '≤'} {valeur:g}"
 
 
+def _section_juge(juge: dict[str, Any]) -> list[str]:
+    md = [
+        "## Notation : juge IA vérifié par un humain (D27)\n",
+        f"Exactitude, fidélité et précision des citations : notes proposées par **{juge['juge']}** "
+        f"le {juge.get('date', '?')}, chacune avec une justification (colonne « commentaire » de "
+        "`notation.csv`). Méthode : " + juge.get("methode", "—") + "\n",
+    ]
+    v = juge.get("verification")
+    if not v:
+        md.append(
+            "Aucune vérification humaine n'est encore faite : ces trois chiffres sont ceux du "
+            "juge seul.\n"
+        )
+        return md
+    if not v["elements"]:
+        md.append(
+            f"Vérification humaine en attente : {len(v['questions'])} questions tirées au "
+            f"hasard ({v['elements_a_verifier']} éléments), colonne « accord » de "
+            "`verification.csv` à remplir.\n"
+        )
+        return md
+    kappa = "non défini (notes toutes identiques)" if v["kappa"] is None else f"{v['kappa']:.2f}"
+    md += [
+        f"Vérification humaine sur {len(v['questions'])} questions tirées au hasard "
+        f"({', '.join(v['questions'])}) : {v['elements']} / {v['elements_a_verifier']} éléments "
+        f"vérifiés, accord **{v['accord']:.0%}**, {v['desaccords']} désaccord(s), kappa de Cohen "
+        f"**{kappa}**.\n",
+        "La section 7.3 demande 50 réponses notées à la main et un kappa d'au moins 0,6 pour se "
+        "fier au juge seul : avec cet échantillon, l'accord est une indication, pas une "
+        "validation. Limite : la note du juge était visible pendant la vérification.\n",
+    ]
+    return md
+
+
 def _ensemble(m: dict[str, Any]) -> str:
     if m["valeur"] is None:
         reste = m.get("reste_a_noter")
@@ -62,6 +96,7 @@ def rapport_markdown(
     points: list[dict[str, Any]],
     avancement: dict[str, int],
     contexte: dict[str, Any],
+    juge: dict[str, Any] | None = None,
 ) -> str:
     details = execution["details"]
     seuil = contexte["seuil_abstention"]
@@ -100,8 +135,9 @@ def rapport_markdown(
         faits = ", ".join(
             f"{e} {avancement.get(e + '_notes', 0)}/{n}" for e, n in sorted(a_noter.items())
         )
+        md += _section_juge(juge) if juge else []
         md += [
-            "## Notation manuelle\n",
+            "## Notation manuelle\n" if not juge else "### Avancement de la notation\n",
             f"Éléments notés : {faits}. Les affirmations sans citation sont notées « non » "
             "d'office et ne figurent pas dans ce compte. Une question ne compte dans la "
             "fidélité ou la précision des citations que si tous ses éléments sont notés. "
