@@ -142,8 +142,9 @@ def test_metriques_calculees_a_la_main() -> None:
     assert m["fidelite"]["valeur"] == round(1 / 3, 4)
     # Précision des citations : q1 [1] oui, [2] non → 1/2.
     assert m["precision_citations"]["valeur"] == 0.5
-    # Latence, hors erreur : 12 ; 0,05 ; 9 ; 8 ; 20 → p95 = 5e valeur triée.
-    assert m["latence_p95_s"] == 20.0 and m["latence_mediane_s"] == 9.0
+    # Latence, erreurs comprises : q1 12 ; q2 0,05 et q4 0,05 (écartées par le score :
+    # recherche seule) ; q3 9 ; q5 20 ; q6 3 → médiane (3 + 9) / 2, p95 = 6e valeur triée.
+    assert m["latence_p95_s"] == 20.0 and m["latence_mediane_s"] == 6.0
     assert m["cout_par_question"] == 0.0
     assert m["statuts"] == {"repondu": 2, "abstention": 3, "erreur": 1}
     assert m["citations_invalides"]["valeur"] == round(1 / 3, 4)  # q1 : [9] sur 3
@@ -154,6 +155,10 @@ def test_question_a_moitie_notee_ne_compte_pas() -> None:
     notes = {k: v for k, v in NOTES.items() if k != ("q1", "affirmation", "2")}
     m = calculer(DETAILS, 0.80, notes, graine=42)
     assert m["fidelite"]["valeur"] == 0.0, "q1 incomplète, exclue : reste q5 (0/1)"
+    sans_exactitude = {k: v for k, v in NOTES.items() if k != ("q1", "exactitude", "")}
+    m = calculer(DETAILS, 0.80, sans_exactitude, graine=42)
+    assert m["exactitude_ensemble"]["valeur"] is None, "q1 répond mais n'est pas notée"
+    assert m["exactitude_ensemble"]["reste_a_noter"] == 1
     sans_notes = calculer(DETAILS, 0.80, {}, graine=42)
     assert sans_notes["fidelite"]["valeur"] is None, "rien de noté : pas de chiffre"
     assert sans_notes["exactitude"]["valeur"] is None

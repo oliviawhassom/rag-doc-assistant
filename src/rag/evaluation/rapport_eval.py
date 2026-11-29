@@ -38,6 +38,13 @@ def _cible(nom: str) -> str:
     return f"{'≥' if sens == '>=' else '≤'} {valeur:g}"
 
 
+def _ensemble(m: dict[str, Any]) -> str:
+    if m["valeur"] is None:
+        reste = m.get("reste_a_noter")
+        return f"à noter ({reste} réponse(s) restante(s))" if reste else "—"
+    return f"{_v(m['valeur'])} {_ic(m)}"
+
+
 def _ligne(nom: str, m: dict[str, Any]) -> str:
     if nom in NOTEES and m["valeur"] is None:
         return f"| {LIBELLES[nom]} | à noter | — | {_cible(nom)} | — | notation.csv |"
@@ -79,7 +86,7 @@ def rapport_markdown(
         "| Métrique | Valeur | IC 95 % | Cible | Atteinte | Détail |",
         "|---|---|---|---|---|---|",
         *(_ligne(nom, m[nom]) for nom in LIBELLES),
-        f"| Latence p95 | {_v(m['latence_p95_s'], ' s')} | — | ≤ 20 s | "
+        f"| Latence p95 (erreurs comprises) | {_v(m['latence_p95_s'], ' s')} | — | ≤ 20 s | "
         f"{atteinte('latence_p95_s', m['latence_p95_s'])} | médiane "
         f"{_v(m['latence_mediane_s'], ' s')}, max {_v(m['latence_max_s'], ' s')} |",
         "| Coût par question | 0 € | — | mesuré | — | tout est local (ENF11) |",
@@ -108,7 +115,7 @@ def rapport_markdown(
         f"- Statuts au seuil {seuil} : {s['repondu']} réponses, {s['abstention']} abstentions, "
         f"{s['erreur']} erreurs",
         f"- Exactitude sur l'ensemble des questions avec référence (abstention ou erreur = "
-        f"fausse) : {_v(m['exactitude_ensemble']['valeur'])} {_ic(m['exactitude_ensemble'])}",
+        f"fausse) : {_ensemble(m['exactitude_ensemble'])}",
         f"- Réponses dans la langue de la question : {_v(m['bonne_langue']['valeur'])} "
         f"({m['bonne_langue']['numerateur']:g} / {m['bonne_langue']['denominateur']:g}) ; "
         f"réponses avec des phrases dans l'autre langue : {m['langues_melangees']}",

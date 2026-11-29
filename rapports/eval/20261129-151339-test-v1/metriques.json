@@ -1,0 +1,755 @@
+{
+  "metriques": {
+    "recall@5": {
+      "valeur": 0.875,
+      "ic95": [
+        0.775,
+        0.975
+      ],
+      "numerateur": 35.0,
+      "denominateur": 40.0
+    },
+    "mrr@5": {
+      "valeur": 0.7229,
+      "ic95": [
+        0.6062,
+        0.8375
+      ],
+      "numerateur": 28.9167,
+      "denominateur": 40.0
+    },
+    "rappel_abstention": {
+      "valeur": 1.0,
+      "ic95": [
+        1.0,
+        1.0
+      ],
+      "numerateur": 10.0,
+      "denominateur": 10.0
+    },
+    "abstentions_a_tort": {
+      "valeur": 0.05,
+      "ic95": [
+        0.0,
+        0.125
+      ],
+      "numerateur": 2.0,
+      "denominateur": 40.0
+    },
+    "exactitude": {
+      "valeur": null,
+      "ic95": null,
+      "numerateur": 0,
+      "denominateur": 0
+    },
+    "exactitude_ensemble": {
+      "valeur": 0.0,
+      "ic95": [
+        0.0,
+        0.0
+      ],
+      "numerateur": 0.0,
+      "denominateur": 3.0
+    },
+    "fidelite": {
+      "valeur": null,
+      "ic95": null,
+      "numerateur": 0,
+      "denominateur": 0
+    },
+    "precision_citations": {
+      "valeur": null,
+      "ic95": null,
+      "numerateur": 0,
+      "denominateur": 0
+    },
+    "bonne_langue": {
+      "valeur": 1.0,
+      "ic95": [
+        1.0,
+        1.0
+      ],
+      "numerateur": 37.0,
+      "denominateur": 37.0
+    },
+    "citations_invalides": {
+      "valeur": 0.0,
+      "ic95": [
+        0.0,
+        0.0
+      ],
+      "numerateur": 0.0,
+      "denominateur": 77.0
+    },
+    "phrases_sans_citation": {
+      "valeur": 0.08,
+      "ic95": [
+        0.0333,
+        0.1298
+      ],
+      "numerateur": 10.0,
+      "denominateur": 125.0
+    },
+    "latence_mediane_s": 12.49,
+    "latence_p95_s": 17.34,
+    "latence_max_s": 18.05,
+    "cout_par_question": 0.0,
+    "statuts": {
+      "repondu": 37,
+      "abstention": 12,
+      "erreur": 1
+    },
+    "langues_melangees": 0
+  },
+  "groupes": {
+    "type": {
+      "ambigue": {
+        "recall@5": {
+          "valeur": 0.8,
+          "ic95": [
+            0.4,
+            1.0
+          ],
+          "numerateur": 4.0,
+          "denominateur": 5.0
+        },
+        "mrr@5": {
+          "valeur": 0.55,
+          "ic95": [
+            0.2,
+            0.9
+          ],
+          "numerateur": 2.75,
+          "denominateur": 5.0
+        },
+        "rappel_abstention": {
+          "valeur": null,
+          "ic95": null,
+          "numerateur": 0,
+          "denominateur": 0
+        },
+        "abstentions_a_tort": {
+          "valeur": 0.0,
+          "ic95": [
+            0.0,
+            0.0
+          ],
+          "numerateur": 0.0,
+          "denominateur": 5.0
+        },
+        "exactitude": {
+          "valeur": null,
+          "ic95": null,
+          "numerateur": 0,
+          "denominateur": 0
+        },
+        "exactitude_ensemble": {
+          "valeur": null,
+          "ic95": null,
+          "numerateur": 0,
+          "denominateur": 0
+        },
+        "fidelite": {
+          "valeur": null,
+          "ic95": null,
+          "numerateur": 0,
+          "denominateur": 0
+        },
+        "precision_citations": {
+          "valeur": null,
+          "ic95": null,
+          "numerateur": 0,
+          "denominateur": 0
+        },
+        "bonne_langue": {
+          "valeur": 1.0,
+          "ic95": [
+            1.0,
+            1.0
+          ],
+          "numerateur": 5.0,
+          "denominateur": 5.0
+        },
+        "citations_invalides": {
+          "valeur": 0.0,
+          "ic95": [
+            0.0,
+            0.0
+          ],
+          "numerateur": 0.0,
+          "denominateur": 11.0
+        },
+        "phrases_sans_citation": {
+          "valeur": 0.2222,
+          "ic95": [
+            0.1176,
+            0.3571
+          ],
+          "numerateur": 4.0,
+          "denominateur": 18.0
+        },
+        "latence_mediane_s": 15.38,
+        "latence_p95_s": 15.73,
+        "latence_max_s": 15.73,
+        "cout_par_question": 0.0,
+        "statuts": {
+          "repondu": 5,
+          "abstention": 0,
+          "erreur": 0
+        },
+        "langues_melangees": 0
+      },
+      "multi_passages": {
+        "recall@5": {
+          "valeur": 0.8,
+          "ic95": [
+            0.5,
+            1.0
+          ],
+          "numerateur": 8.0,
+          "denominateur": 10.0
+        },
+        "mrr@5": {
+          "valeur": 0.7,
+          "ic95": [
+            0.45,
+            0.95
+          ],
+          "numerateur": 7.0,
+          "denominateur": 10.0
+        },
+        "rappel_abstention": {
+          "valeur": null,
+          "ic95": null,
+          "numerateur": 0,
+          "denominateur": 0
+        },
+        "abstentions_a_tort": {
+          "valeur": 0.1,
+          "ic95": [
+            0.0,
+            0.3
+          ],
+          "numerateur": 1.0,
+          "denominateur": 10.0
+        },
+        "exactitude": {
+          "valeur": null,
+          "ic95": null,
+          "numerateur": 0,
+          "denominateur": 0
+        },
+        "exactitude_ensemble": {
+          "valeur": 0.0,
+          "ic95": [
+            0.0,
+            0.0
+          ],
+          "numerateur": 0.0,
+          "denominateur": 2.0
+        },
+        "fidelite": {
+          "valeur": null,
+          "ic95": null,
+          "numerateur": 0,
+          "denominateur": 0
+        },
+        "precision_citations": {
+          "valeur": null,
+          "ic95": null,
+          "numerateur": 0,
+          "denominateur": 0
+        },
+        "bonne_langue": {
+          "valeur": 1.0,
+          "ic95": [
+            1.0,
+            1.0
+          ],
+          "numerateur": 8.0,
+          "denominateur": 8.0
+        },
+        "citations_invalides": {
+          "valeur": 0.0,
+          "ic95": [
+            0.0,
+            0.0
+          ],
+          "numerateur": 0.0,
+          "denominateur": 23.0
+        },
+        "phrases_sans_citation": {
+          "valeur": 0.0357,
+          "ic95": [
+            0.0,
+            0.1034
+          ],
+          "numerateur": 1.0,
+          "denominateur": 28.0
+        },
+        "latence_mediane_s": 13.81,
+        "latence_p95_s": 18.05,
+        "latence_max_s": 18.05,
+        "cout_par_question": 0.0,
+        "statuts": {
+          "repondu": 8,
+          "abstention": 1,
+          "erreur": 1
+        },
+        "langues_melangees": 0
+      },
+      "sans_reponse": {
+        "recall@5": {
+          "valeur": null,
+          "ic95": null,
+          "numerateur": 0,
+          "denominateur": 0
+        },
+        "mrr@5": {
+          "valeur": null,
+          "ic95": null,
+          "numerateur": 0,
+          "denominateur": 0
+        },
+        "rappel_abstention": {
+          "valeur": 1.0,
+          "ic95": [
+            1.0,
+            1.0
+          ],
+          "numerateur": 10.0,
+          "denominateur": 10.0
+        },
+        "abstentions_a_tort": {
+          "valeur": null,
+          "ic95": null,
+          "numerateur": 0,
+          "denominateur": 0
+        },
+        "exactitude": {
+          "valeur": null,
+          "ic95": null,
+          "numerateur": 0,
+          "denominateur": 0
+        },
+        "exactitude_ensemble": {
+          "valeur": null,
+          "ic95": null,
+          "numerateur": 0,
+          "denominateur": 0
+        },
+        "fidelite": {
+          "valeur": null,
+          "ic95": null,
+          "numerateur": 0,
+          "denominateur": 0
+        },
+        "precision_citations": {
+          "valeur": null,
+          "ic95": null,
+          "numerateur": 0,
+          "denominateur": 0
+        },
+        "bonne_langue": {
+          "valeur": null,
+          "ic95": null,
+          "numerateur": 0,
+          "denominateur": 0
+        },
+        "citations_invalides": {
+          "valeur": null,
+          "ic95": null,
+          "numerateur": 0,
+          "denominateur": 0
+        },
+        "phrases_sans_citation": {
+          "valeur": null,
+          "ic95": null,
+          "numerateur": 0,
+          "denominateur": 0
+        },
+        "latence_mediane_s": 11.89,
+        "latence_p95_s": 13.99,
+        "latence_max_s": 13.99,
+        "cout_par_question": 0.0,
+        "statuts": {
+          "repondu": 0,
+          "abstention": 10,
+          "erreur": 0
+        },
+        "langues_melangees": 0
+      },
+      "un_passage": {
+        "recall@5": {
+          "valeur": 0.92,
+          "ic95": [
+            0.8,
+            1.0
+          ],
+          "numerateur": 23.0,
+          "denominateur": 25.0
+        },
+        "mrr@5": {
+          "valeur": 0.7667,
+          "ic95": [
+            0.6333,
+            0.8933
+          ],
+          "numerateur": 19.1667,
+          "denominateur": 25.0
+        },
+        "rappel_abstention": {
+          "valeur": null,
+          "ic95": null,
+          "numerateur": 0,
+          "denominateur": 0
+        },
+        "abstentions_a_tort": {
+          "valeur": 0.04,
+          "ic95": [
+            0.0,
+            0.12
+          ],
+          "numerateur": 1.0,
+          "denominateur": 25.0
+        },
+        "exactitude": {
+          "valeur": null,
+          "ic95": null,
+          "numerateur": 0,
+          "denominateur": 0
+        },
+        "exactitude_ensemble": {
+          "valeur": 0.0,
+          "ic95": [
+            0.0,
+            0.0
+          ],
+          "numerateur": 0.0,
+          "denominateur": 1.0
+        },
+        "fidelite": {
+          "valeur": null,
+          "ic95": null,
+          "numerateur": 0,
+          "denominateur": 0
+        },
+        "precision_citations": {
+          "valeur": null,
+          "ic95": null,
+          "numerateur": 0,
+          "denominateur": 0
+        },
+        "bonne_langue": {
+          "valeur": 1.0,
+          "ic95": [
+            1.0,
+            1.0
+          ],
+          "numerateur": 24.0,
+          "denominateur": 24.0
+        },
+        "citations_invalides": {
+          "valeur": 0.0,
+          "ic95": [
+            0.0,
+            0.0
+          ],
+          "numerateur": 0.0,
+          "denominateur": 43.0
+        },
+        "phrases_sans_citation": {
+          "valeur": 0.0633,
+          "ic95": [
+            0.013,
+            0.1266
+          ],
+          "numerateur": 5.0,
+          "denominateur": 79.0
+        },
+        "latence_mediane_s": 11.78,
+        "latence_p95_s": 17.34,
+        "latence_max_s": 17.37,
+        "cout_par_question": 0.0,
+        "statuts": {
+          "repondu": 24,
+          "abstention": 1,
+          "erreur": 0
+        },
+        "langues_melangees": 0
+      }
+    },
+    "langue": {
+      "en": {
+        "recall@5": {
+          "valeur": 0.9062,
+          "ic95": [
+            0.8125,
+            1.0
+          ],
+          "numerateur": 29.0,
+          "denominateur": 32.0
+        },
+        "mrr@5": {
+          "valeur": 0.763,
+          "ic95": [
+            0.6302,
+            0.875
+          ],
+          "numerateur": 24.4167,
+          "denominateur": 32.0
+        },
+        "rappel_abstention": {
+          "valeur": 1.0,
+          "ic95": [
+            1.0,
+            1.0
+          ],
+          "numerateur": 8.0,
+          "denominateur": 8.0
+        },
+        "abstentions_a_tort": {
+          "valeur": 0.0,
+          "ic95": [
+            0.0,
+            0.0
+          ],
+          "numerateur": 0.0,
+          "denominateur": 32.0
+        },
+        "exactitude": {
+          "valeur": null,
+          "ic95": null,
+          "numerateur": 0,
+          "denominateur": 0
+        },
+        "exactitude_ensemble": {
+          "valeur": 0.0,
+          "ic95": [
+            0.0,
+            0.0
+          ],
+          "numerateur": 0.0,
+          "denominateur": 1.0
+        },
+        "fidelite": {
+          "valeur": null,
+          "ic95": null,
+          "numerateur": 0,
+          "denominateur": 0
+        },
+        "precision_citations": {
+          "valeur": null,
+          "ic95": null,
+          "numerateur": 0,
+          "denominateur": 0
+        },
+        "bonne_langue": {
+          "valeur": 1.0,
+          "ic95": [
+            1.0,
+            1.0
+          ],
+          "numerateur": 31.0,
+          "denominateur": 31.0
+        },
+        "citations_invalides": {
+          "valeur": 0.0,
+          "ic95": [
+            0.0,
+            0.0
+          ],
+          "numerateur": 0.0,
+          "denominateur": 66.0
+        },
+        "phrases_sans_citation": {
+          "valeur": 0.0857,
+          "ic95": [
+            0.036,
+            0.1402
+          ],
+          "numerateur": 9.0,
+          "denominateur": 105.0
+        },
+        "latence_mediane_s": 12.58,
+        "latence_p95_s": 17.34,
+        "latence_max_s": 18.05,
+        "cout_par_question": 0.0,
+        "statuts": {
+          "repondu": 31,
+          "abstention": 8,
+          "erreur": 1
+        },
+        "langues_melangees": 0
+      },
+      "fr": {
+        "recall@5": {
+          "valeur": 0.75,
+          "ic95": [
+            0.375,
+            1.0
+          ],
+          "numerateur": 6.0,
+          "denominateur": 8.0
+        },
+        "mrr@5": {
+          "valeur": 0.5625,
+          "ic95": [
+            0.3125,
+            0.8125
+          ],
+          "numerateur": 4.5,
+          "denominateur": 8.0
+        },
+        "rappel_abstention": {
+          "valeur": 1.0,
+          "ic95": [
+            1.0,
+            1.0
+          ],
+          "numerateur": 2.0,
+          "denominateur": 2.0
+        },
+        "abstentions_a_tort": {
+          "valeur": 0.25,
+          "ic95": [
+            0.0,
+            0.625
+          ],
+          "numerateur": 2.0,
+          "denominateur": 8.0
+        },
+        "exactitude": {
+          "valeur": null,
+          "ic95": null,
+          "numerateur": 0,
+          "denominateur": 0
+        },
+        "exactitude_ensemble": {
+          "valeur": 0.0,
+          "ic95": [
+            0.0,
+            0.0
+          ],
+          "numerateur": 0.0,
+          "denominateur": 2.0
+        },
+        "fidelite": {
+          "valeur": null,
+          "ic95": null,
+          "numerateur": 0,
+          "denominateur": 0
+        },
+        "precision_citations": {
+          "valeur": null,
+          "ic95": null,
+          "numerateur": 0,
+          "denominateur": 0
+        },
+        "bonne_langue": {
+          "valeur": 1.0,
+          "ic95": [
+            1.0,
+            1.0
+          ],
+          "numerateur": 6.0,
+          "denominateur": 6.0
+        },
+        "citations_invalides": {
+          "valeur": 0.0,
+          "ic95": [
+            0.0,
+            0.0
+          ],
+          "numerateur": 0.0,
+          "denominateur": 11.0
+        },
+        "phrases_sans_citation": {
+          "valeur": 0.05,
+          "ic95": [
+            0.0,
+            0.125
+          ],
+          "numerateur": 1.0,
+          "denominateur": 20.0
+        },
+        "latence_mediane_s": 10.3,
+        "latence_p95_s": 17.37,
+        "latence_max_s": 17.37,
+        "cout_par_question": 0.0,
+        "statuts": {
+          "repondu": 6,
+          "abstention": 4,
+          "erreur": 0
+        },
+        "langues_melangees": 0
+      }
+    }
+  },
+  "courbe": [
+    {
+      "seuil": 0.0,
+      "repondu": 37,
+      "rappel_abstention": 1.0,
+      "abstentions_a_tort": 0.05,
+      "exactitude_ensemble": 0.0,
+      "latence_p95_s": 17.34
+    },
+    {
+      "seuil": 0.76,
+      "repondu": 37,
+      "rappel_abstention": 1.0,
+      "abstentions_a_tort": 0.05,
+      "exactitude_ensemble": 0.0,
+      "latence_p95_s": 17.34
+    },
+    {
+      "seuil": 0.78,
+      "repondu": 37,
+      "rappel_abstention": 1.0,
+      "abstentions_a_tort": 0.05,
+      "exactitude_ensemble": 0.0,
+      "latence_p95_s": 17.34
+    },
+    {
+      "seuil": 0.8,
+      "repondu": 37,
+      "rappel_abstention": 1.0,
+      "abstentions_a_tort": 0.05,
+      "exactitude_ensemble": 0.0,
+      "latence_p95_s": 17.34
+    },
+    {
+      "seuil": 0.82,
+      "repondu": 37,
+      "rappel_abstention": 1.0,
+      "abstentions_a_tort": 0.05,
+      "exactitude_ensemble": 0.0,
+      "latence_p95_s": 17.34
+    },
+    {
+      "seuil": 0.84,
+      "repondu": 37,
+      "rappel_abstention": 1.0,
+      "abstentions_a_tort": 0.05,
+      "exactitude_ensemble": 0.0,
+      "latence_p95_s": 17.34
+    },
+    {
+      "seuil": 0.86,
+      "repondu": 34,
+      "rappel_abstention": 1.0,
+      "abstentions_a_tort": 0.125,
+      "exactitude_ensemble": 0.0,
+      "latence_p95_s": 17.34
+    }
+  ],
+  "notation": {
+    "exactitude_a_noter": 37,
+    "affirmation_a_noter": 115,
+    "citation_a_noter": 77,
+    "exactitude_notes": 0,
+    "affirmation_notes": 0,
+    "citation_notes": 0
+  }
+}

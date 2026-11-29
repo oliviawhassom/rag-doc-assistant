@@ -136,6 +136,7 @@ Le contexte enregistré dans `resultats.json` comprend :
 
   **Une question ne compte que si tous ses éléments sont notés.** Une question à moitié notée pèserait sur le résultat selon l'ordre de notation. On peut donc noter en plusieurs fois, et le rapport dit combien d'éléments le sont.
 - **Toutes les réponses du LLM sont à noter**, y compris celles qu'un seuil plus haut écarterait, et celles données à des questions sans réponse. Ces dernières comptent dans la fidélité : une réponse inventée a des affirmations non soutenues.
+- **Latence, erreurs comprises** : une requête en erreur a fait attendre l'utilisateur.
 - **Exactitude, deux chiffres.** La cible porte sur les **réponses données** (« part des réponses équivalentes à la référence »). Le rapport donne aussi l'exactitude **sur l'ensemble** des questions qui ont une référence, où une abstention ou une erreur compte comme fausse. Le premier chiffre ne doit pas masquer un système qui s'abstiendrait beaucoup.
 - **Intervalles à 95 %** (section 7.3, prévus en V2, ajoutés dès maintenant) : bootstrap sur les questions, 1 000 rééchantillonnages, avec la graine de la configuration. Chaque métrique est un rapport Σ numérateurs / Σ dénominateurs, ce qui traite de la même façon une part de questions et une part d'affirmations.
 - **CSV pour Excel en français** : UTF-8 avec BOM et point-virgule. La relecture accepte aussi un fichier réenregistré par Excel en Windows-1252, ou avec des virgules. Les notes peuvent s'écrire oui, non, o, n, 1 ou 0, en majuscules ou en minuscules.

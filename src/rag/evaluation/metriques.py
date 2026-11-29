@@ -270,9 +270,22 @@ def calculer(
 ) -> dict[str, Any]:
     paires = paires_par_metrique(details, seuil, notes)
     m: dict[str, Any] = {nom: _metrique(v, graine) for nom, v in paires.items()}
-    latences = [
-        latence_au_seuil(d, seuil) / 1000 for d in details if statut_au_seuil(d, seuil) != "erreur"
+    # L'exactitude sur l'ensemble compte les abstentions comme fausses : tant que des
+    # réponses données restent à noter, elle serait faussement basse. Rien avant la fin.
+    a_noter = [
+        d
+        for d in details
+        if d["type"] in AVEC_REFERENCE
+        and statut_au_seuil(d, seuil) == "repondu"
+        and (d["question_id"], "exactitude", "") not in notes
     ]
+    if a_noter:
+        m["exactitude_ensemble"] = {
+            "valeur": None, "ic95": None, "numerateur": 0, "denominateur": 0,
+            "reste_a_noter": len(a_noter),
+        }  # fmt: skip
+    # Latence : toutes les requêtes, erreurs comprises (une erreur a bien fait attendre).
+    latences = [latence_au_seuil(d, seuil) / 1000 for d in details]
     m["latence_mediane_s"] = round(statistics.median(latences), 2) if latences else None
     p95 = _p95(latences)
     m["latence_p95_s"] = round(p95, 2) if p95 is not None else None

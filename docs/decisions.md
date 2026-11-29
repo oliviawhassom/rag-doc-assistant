@@ -468,8 +468,8 @@ Le rapport compte 1 abstention implicite pour gemma. La seconde (cal-26, « the 
 1. **Exactitude, fidélité et précision des citations : notées à la main en V1.** `rag eval` produit `notation.csv` et une fiche lisible. Un juge par API demanderait une clé payante, et la section 7.3 interdit de s'y fier sans notation manuelle. Les notes de la V1 serviront à le valider en V2 (kappa de Cohen).
 2. **Règle du score appliquée après coup**, pour obtenir la courbe des seuils sans relancer le LLM. Le résultat au seuil configuré est identique à celui de `rag ask`.
 3. **Intervalles à 95 % par bootstrap dès la V1** : avec 50 questions, une valeur seule tromperait.
-4. **Latence mesurée modèle chargé**, avec une chauffe non comptée et le chargement rapporté à part. Cible : ENF01 révisé à 20 s (D22).
+4. **Latence mesurée modèle chargé**, avec une chauffe non comptée et le chargement rapporté à part. Cible : ENF01 révisé à 20 s (D22). **Les erreurs comptent dans la latence** (correctif du 29 novembre, après la première exécution) : une requête en erreur a bien fait attendre, et l'exclure flatterait le p95.
 5. **Une question à moitié notée ne compte pas**, et une affirmation sans citation vaut « non » d'office.
-6. **Exactitude rapportée deux fois** : sur les réponses données (la cible), et sur l'ensemble, où une abstention compte comme fausse.
+6. **Exactitude rapportée deux fois** : sur les réponses données (la cible), et sur l'ensemble, où une abstention compte comme fausse. Le chiffre sur l'ensemble n'est donné qu'une fois **toutes** les réponses notées. Sinon, les abstentions (0) seraient comptées avant les réponses, et le chiffre serait faussement bas : la première exécution affichait 0,00 avant toute notation.
 
 Détails et justifications : [05-evaluation.md](05-evaluation.md#rag-eval--lévaluation-complète-d26).
