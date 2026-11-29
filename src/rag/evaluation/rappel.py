@@ -66,9 +66,7 @@ def references_introuvables(jeu: Jeu, passages: Sequence[Passage]) -> list[str]:
     return erreurs
 
 
-def _evaluer_question(
-    q: QuestionTest, resultats: Sequence[tuple[Passage, float]]
-) -> dict[str, Any]:
+def evaluer_question(q: QuestionTest, resultats: Sequence[tuple[Passage, float]]) -> dict[str, Any]:
     rangs_sources: list[int | None] = []
     for source in q.sources_reference:
         r = next((i for i, (p, _) in enumerate(resultats, 1) if correspond(p, source)), None)
@@ -133,7 +131,7 @@ def evaluer(jeu: Jeu, rechercher: Recherche, ks: Sequence[int]) -> dict[str, Any
     ks = sorted(set(ks))
     if not ks or ks[0] < 1:
         raise ValueError("k doit valoir au moins 1")
-    details = [_evaluer_question(q, rechercher(q.question, ks[-1])) for q in jeu.questions]
+    details = [evaluer_question(q, rechercher(q.question, ks[-1])) for q in jeu.questions]
     langues = sorted({d["langue"] for d in details})
     types = [t for t in TYPES if t != "sans_reponse" and any(d["type"] == t for d in details)]
     scores_avec = [d["score_premier"] for d in details if d["type"] != "sans_reponse"]

@@ -458,3 +458,18 @@ Le rapport compte 1 abstention implicite pour gemma. La seconde (cal-26, « the 
 - **Ce jeu ne sert jamais à régler** k, le seuil, le prompt ou le modèle. Ces réglages sont faits sur la calibration (D20, D22, D24).
 
 **Démarrage à froid (ajout au journal).** Le journal relève les durées internes d'Ollama (`llm.durees_ollama_s`). `rag ask` affiche le temps de chargement du modèle quand il dépasse 1 s : la première réponse (33 s au premier essai réel) s'explique alors d'elle-même. Le module 5 mesurera ENF01 modèle chargé, et rapportera le chargement à part, comme en série 2 (D19).
+
+## D26 — `rag eval` : métriques mécaniques, notation manuelle, seuil après coup
+
+*29 novembre 2026 · EF22, EF23, EF26, section 7 · statut : **appliquée***
+
+**Décisions** (validées le 29 novembre 2026).
+
+1. **Exactitude, fidélité et précision des citations : notées à la main en V1.** `rag eval` produit `notation.csv` et une fiche lisible. Un juge par API demanderait une clé payante, et la section 7.3 interdit de s'y fier sans notation manuelle. Les notes de la V1 serviront à le valider en V2 (kappa de Cohen).
+2. **Règle du score appliquée après coup**, pour obtenir la courbe des seuils sans relancer le LLM. Le résultat au seuil configuré est identique à celui de `rag ask`.
+3. **Intervalles à 95 % par bootstrap dès la V1** : avec 50 questions, une valeur seule tromperait.
+4. **Latence mesurée modèle chargé**, avec une chauffe non comptée et le chargement rapporté à part. Cible : ENF01 révisé à 20 s (D22).
+5. **Une question à moitié notée ne compte pas**, et une affirmation sans citation vaut « non » d'office.
+6. **Exactitude rapportée deux fois** : sur les réponses données (la cible), et sur l'ensemble, où une abstention compte comme fausse.
+
+Détails et justifications : [05-evaluation.md](05-evaluation.md#rag-eval--lévaluation-complète-d26).

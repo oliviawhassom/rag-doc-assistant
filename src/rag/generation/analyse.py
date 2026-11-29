@@ -136,8 +136,9 @@ _RETIRE = "\x00"
 MOTS_MINIMUM_FACTUELLE = 4  # en dessous (« `BestEffort` », « Burstable »), pas jugée
 
 
-def phrases_sans_citation(texte: str) -> list[str]:
-    """Phrases d'au moins ``MOTS_MINIMUM_FACTUELLE`` mots sans citation (D14).
+def phrases_factuelles(texte: str) -> list[tuple[str, tuple[int, ...]]]:
+    """Les phrases d'au moins ``MOTS_MINIMUM_FACTUELLE`` mots, avec les numéros
+    qu'elles citent (D14). Ce sont les « affirmations » dont on juge la fidélité.
 
     Les blocs de code sont exclus ; un « [1] » placé seul après un bloc de code
     ou en fin de paragraphe est rattaché à la phrase qui le précède, car c'est
@@ -152,9 +153,19 @@ def phrases_sans_citation(texte: str) -> list[str]:
             fusionnees[-1] += " " + phrase
         else:
             fusionnees.append(phrase)
-    sans = []
+    resultat = []
     for phrase in fusionnees:
-        mots = _CITATION.sub(" ", phrase).split()
-        if len(mots) >= MOTS_MINIMUM_FACTUELLE and not _CITATION.search(phrase):
-            sans.append(phrase)
-    return sans
+        if len(_CITATION.sub(" ", phrase).split()) < MOTS_MINIMUM_FACTUELLE:
+            continue
+        numeros: list[int] = []
+        for groupe in _CITATION.finditer(phrase):
+            for brut in re.split(r"[,;]", groupe.group(1)):
+                if int(brut) not in numeros:
+                    numeros.append(int(brut))
+        resultat.append((phrase, tuple(numeros)))
+    return resultat
+
+
+def phrases_sans_citation(texte: str) -> list[str]:
+    """Phrases factuelles qui ne portent aucune citation (contrôle d'EF16)."""
+    return [phrase for phrase, numeros in phrases_factuelles(texte) if not numeros]

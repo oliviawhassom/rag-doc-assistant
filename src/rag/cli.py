@@ -9,7 +9,13 @@
     ``--json`` : format de la section 6.2 ; ``--passages`` : affiche aussi les
     passages retrouvés et leurs scores. Chaque question est journalisée (EF27).
 
-``eval`` et ``compare`` viendront avec leurs modules.
+``rag eval --dataset <jeu.jsonl> --config <fichier>``
+    Pose toutes les questions du jeu et produit le rapport de la section 7 dans
+    ``rapports/eval/<date>-<jeu>/``, avec la fiche de notation manuelle (D26).
+``rag eval --rapport <dossier>``
+    Recalcule le rapport après notation, sans relancer le LLM.
+
+``compare`` viendra avec les expériences (V2).
 
 Codes de sortie :
     0  succès
@@ -28,7 +34,9 @@ import json
 import logging
 import sys
 from collections import Counter
+from datetime import datetime
 from pathlib import Path
+from typing import Any
 
 from pydantic import ValidationError
 
@@ -39,6 +47,10 @@ from rag.chunking import (
     decouper_corpus,
 )
 from rag.config import Config, load_config
+from rag.evaluation import charger_jeu, references_introuvables
+from rag.evaluation.campagne import commit_git, ecrire_execution, produire_rapport
+from rag.evaluation.execution import executer
+from rag.evaluation.rapport_eval import notation_markdown
 from rag.generation import (
     LLMIndisponible,
     ModeLocalViole,
@@ -84,6 +96,19 @@ def _parser() -> argparse.ArgumentParser:
     )
     ask.add_argument("--json", action="store_true", help="sortie JSON (format de la section 6.2)")
     ask.add_argument("--passages", action="store_true", help="affiche aussi les passages retrouvés")
+
+    ev = sous.add_parser("eval", help="pose toutes les questions d'un jeu et produit le rapport")
+    mode = ev.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--dataset", type=Path, help="jeu de questions JSONL (data/jeux/)")
+    mode.add_argument(
+        "--rapport",
+        type=Path,
+        help="dossier d'une évaluation : recalcule le rapport avec la notation, sans LLM",
+    )
+    ev.add_argument("--config", type=Path, help="fichier de configuration YAML (avec --dataset)")
+    ev.add_argument(
+        "--sortie", type=Path, default=Path("rapports/eval"), help="dossier des évaluations"
+    )
     return parser
 
 
@@ -286,6 +311,126 @@ def _afficher(r: Resultat, cfg: Config, avec_passages: bool) -> None:
     )
 
 
+def _cmd_eval(args: argparse.Namespace) -> int:
+    if args.rapport:
+        if not (args.rapport / "resultats.json").exists():
+            print(f"Pas de resultats.json dans {args.rapport}", file=sys.stderr)
+            return 2
+        try:
+            bilan = produire_rapport(args.rapport)
+        except ValueError as exc:
+            print(f"Notation illisible : {exc}", file=sys.stderr)
+            return 2
+        _afficher_bilan(bilan, args.rapport)
+        return 0
+    if args.config is None:
+        print("--config est obligatoire avec --dataset", file=sys.stderr)
+        return 2
+    cfg = _charger_config(args.config)
+    if cfg is None:
+        return 2
+    try:
+        jeu = charger_jeu(args.dataset)
+    except (OSError, ValueError) as exc:
+        print(f"Jeu de questions illisible : {exc}", file=sys.stderr)
+        return 2
+    store_passages = PassageStore(cfg.stockage.dossier, cfg.decoupage.identifiant)
+    if not store_passages.existe():
+        print("Aucun passage pour cette configuration : lancer « rag ingest »", file=sys.stderr)
+        return 2
+    passages = store_passages.lire_tous()
+    erreurs = references_introuvables(jeu, passages)
+    if erreurs:
+        print("Sources de référence couvertes par aucun passage du store :", file=sys.stderr)
+        for erreur in erreurs:
+            print(f"  {erreur}", file=sys.stderr)
+        return 2
+    e = cfg.embeddings
+    try:
+        version = charger_version(cfg.generation.version_prompt)
+        generateur = OllamaGenerateur(cfg.generation)
+        empreinte = generateur.empreinte_modele()
+        version_ollama = generateur.version_ollama()
+        revision = resoudre_revision(e.modele, e.revision)
+        index, _ = charger_index_a_jour(passages, cfg, revision)
+        encodeur = charger_encodeur(e, revision)
+    except (ModeleIndisponible, IndexPerime, FileNotFoundError, ValueError) as exc:
+        print(f"Évaluation impossible : {exc}", file=sys.stderr)
+        return 2
+    except (LLMIndisponible, ModeLocalViole) as exc:
+        print(f"Évaluation impossible : {exc}", file=sys.stderr)
+        return 2
+
+    moteur = MoteurRecherche(index, passages, encodeur, e)
+
+    def rechercher(texte: str, nombre: int) -> list[tuple[Passage, float]]:
+        return [(r.passage, r.score) for r in moteur.rechercher(texte, nombre)]
+
+    maintenant = datetime.now()
+    dossier = args.sortie / f"{maintenant.strftime('%Y%m%d-%H%M%S')}-{jeu.nom}"
+    contexte = {
+        "jeu": jeu.nom,
+        "chemin_jeu": args.dataset.as_posix(),
+        "empreinte_jeu": jeu.empreinte,
+        "nb_questions": len(jeu.questions),
+        "date": maintenant.isoformat(timespec="seconds"),
+        "commit": commit_git(),
+        "graine": cfg.generation.seed,
+        "chemin_config": args.config.as_posix(),
+        "version_config": cfg.version,
+        "configuration": cfg.model_dump(mode="json"),
+        "k": cfg.recherche.k,
+        "seuil_abstention": cfg.recherche.seuil_abstention,
+        "modele": cfg.generation.modele,
+        "empreinte_modele": empreinte,
+        "version_ollama": version_ollama,
+        "version_prompt": version.version,
+        "empreinte_systeme": version.empreinte_systeme,
+        "empreinte_gabarit": version.empreinte_gabarit,
+        "embeddings": f"{e.modele}@{revision[:10]}",
+        "decoupage": cfg.decoupage.identifiant,
+    }
+
+    def progression(i: int, n: int, d: dict[str, Any]) -> None:
+        print(
+            f"[{i:>2}/{n}] {d['question_id']:<8} {d['statut_llm']:<10} "
+            f"{d['latence_ms'] / 1000:5.1f} s  rang {d['rang'] if d['rang'] else '—'}",
+            flush=True,
+        )
+
+    print(
+        f"{len(jeu.questions)} questions · {cfg.generation.modele} · chauffe du modèle…",
+        flush=True,
+    )
+    noms = noms_affiches(DocumentStore(cfg.stockage.dossier).list_documents())
+    execution = executer(jeu, cfg, rechercher, generateur, version, noms, progression)
+    ecrire_execution(dossier, contexte, execution)
+    (dossier / "notation.md").write_text(notation_markdown(execution, jeu), encoding="utf-8")
+    bilan = produire_rapport(dossier)
+    _afficher_bilan(bilan, dossier)
+    return 0
+
+
+def _afficher_bilan(bilan: dict[str, Any], dossier: Path) -> None:
+    m = bilan["metriques"]
+
+    def v(nom: str) -> str:
+        valeur = m[nom]["valeur"]
+        return "à noter" if valeur is None else f"{valeur:.2f}"
+
+    print(
+        f"\nRecall@5 {v('recall@5')} · MRR {v('mrr@5')} · rappel d'abstention "
+        f"{v('rappel_abstention')} · abstentions à tort {v('abstentions_a_tort')} · "
+        f"latence p95 {m['latence_p95_s']} s"
+    )
+    print(
+        f"Exactitude {v('exactitude')} · fidélité {v('fidelite')} · précision des citations "
+        f"{v('precision_citations')}"
+    )
+    print(f"\nRapport : {dossier / 'rapport.md'}")
+    print(f"À noter : {dossier / 'notation.csv'} (fiche : {dossier / 'notation.md'})")
+
+
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     logging.basicConfig(
@@ -296,6 +441,8 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_ingest(args.chemin, args.config, args.verbose)
     if args.commande == "ask":
         return _cmd_ask(args.question, args.config, args.k, args)
+    if args.commande == "eval":
+        return _cmd_eval(args)
     return 2  # inaccessible : argparse exige une sous-commande
 
 

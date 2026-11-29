@@ -282,7 +282,9 @@ def test_ask_signale_le_demarrage_a_froid(
     llm_factice.chargement = 7.2
     main(["ask", "How do I create a Pod?", "--config", config])
     assert "dont 7.2 s de chargement du modèle en mémoire" in capsys.readouterr().out
-    entree = json.loads((tmp_path / "store" / "journal" / "requetes.jsonl").read_text())
+    entree = json.loads(
+        (tmp_path / "store" / "journal" / "requetes.jsonl").read_text(encoding="utf-8")
+    )
     assert entree["llm"]["durees_ollama_s"]["chargement"] == 7.2
     llm_factice.chargement = 0.0
     main(["ask", "How do I create a Pod?", "--config", config])
@@ -331,7 +333,9 @@ def test_ask_panne_du_llm_code_3_sans_reponse(
     sortie = capsys.readouterr()
     assert "Erreur : Ollama ne répond pas" in sortie.err
     assert "kubectl" not in sortie.out
-    entree = json.loads((tmp_path / "store" / "journal" / "requetes.jsonl").read_text())
+    entree = json.loads(
+        (tmp_path / "store" / "journal" / "requetes.jsonl").read_text(encoding="utf-8")
+    )
     assert entree["statut"] == "erreur"
 
 
@@ -341,7 +345,9 @@ def test_ask_question_trop_longue_refusee_et_journalisee(
     config = _pret(tmp_path, capsys)
     assert main(["ask", "x" * 1001, "--config", config]) == 2
     assert "question trop longue : 1001 caractères" in capsys.readouterr().err
-    entree = json.loads((tmp_path / "store" / "journal" / "requetes.jsonl").read_text())
+    entree = json.loads(
+        (tmp_path / "store" / "journal" / "requetes.jsonl").read_text(encoding="utf-8")
+    )
     assert entree["statut"] == "erreur" and entree["longueur_question"] == 1001
 
 

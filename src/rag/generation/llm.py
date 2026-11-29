@@ -311,6 +311,10 @@ class OllamaGenerateur:
             fin=str(final.get("done_reason", "")),
         )
 
+    def version_ollama(self) -> str:
+        """Version du serveur Ollama, pour les rapports (reproductibilité, section 7.3)."""
+        return str(self._requete("/api/version").get("version", "inconnue"))
+
     def modeles_charges(self) -> list[dict[str, Any]]:
         """Modèles en mémoire dans Ollama (/api/ps), avec la part placée sur le GPU."""
         modeles: list[dict[str, Any]] = self._requete("/api/ps").get("models", [])

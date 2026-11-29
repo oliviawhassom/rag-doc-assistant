@@ -10,7 +10,7 @@ Répond en langage naturel à des questions sur un corpus de documentation techn
 | Découpage en passages : sections, taille fixe ou par titres | EF06, EF07 | ✅ |
 | Embeddings, index FAISS et recherche | EF08, EF09, EF11 | ✅ |
 | Génération, citations, abstention | EF15–EF18, EF20, EF21 | ✅ (qwen3.5:4b, D22 ; chaîne `rag ask`, D23) |
-| Évaluation | EF22, EF23, EF26 | à faire |
+| Évaluation | EF22, EF23, EF26 | `rag eval` livré (D26) ; jeu de test gelé (D25) |
 | Journalisation | EF27, EF28 | journal des requêtes livré (D23) ; complété au module 6 |
 
 ## Installation
@@ -81,7 +81,16 @@ python scripts/mesurer_llm.py --plan configs/mesures/serie-2b.yaml          # s�
 
 Le rapport (alertes, latences, premier mot, débit, langue phrase par phrase, éléments manquants, abstentions, citations, réponses complètes) est écrit dans `rapports/mesure-llm/`.
 
-## Qualité de la recherche (en cours)
+## Évaluation
+
+```bash
+rag eval --dataset data/jeux/test-v1.jsonl --config configs/default.yaml   # environ 15 min
+rag eval --rapport rapports/eval/<date>-test-v1                              # après notation
+```
+
+`rag eval` pose les 50 questions du jeu de test gelé (D25) et écrit, dans `rapports/eval/<date>-<jeu>/`, le rapport de la section 7 : Recall@5, MRR, abstention, latence, intervalles à 95 % et courbe des seuils. Il écrit aussi `notation.csv`, à remplir dans Excel (oui ou non) pour l'exactitude, la fidélité et la précision des citations. `rag eval --rapport` recalcule ensuite le rapport sans relancer le LLM (D26, `docs/05-evaluation.md`).
+
+## Qualité de la recherche
 
 Recall@k et MRR de la recherche seule, sans LLM, sur un jeu de questions (D20) :
 

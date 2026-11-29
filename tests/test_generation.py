@@ -99,6 +99,8 @@ class FauxOllama:
                     self._repondre(200, {"models": faux.modeles})
                 elif self.path == "/api/ps":
                     self._repondre(200, {"models": [{"name": "qwen3.5:4b", "size_vram": 0}]})
+                elif self.path == "/api/version":
+                    self._repondre(200, {"version": "0.40.15"})
                 else:
                     self._repondre(404, {"error": "not found"})
 
@@ -269,6 +271,10 @@ def test_empreinte_attendue(ollama: FauxOllama) -> None:
     with pytest.raises(LLMIndisponible, match="inattendue"):
         OllamaGenerateur(autre).generer(_prompt())
     assert ollama.appels_chat() == []
+
+
+def test_version_ollama(ollama: FauxOllama) -> None:
+    assert OllamaGenerateur(_cfg(ollama)).version_ollama() == "0.40.15"
 
 
 def test_modele_absent(ollama: FauxOllama) -> None:

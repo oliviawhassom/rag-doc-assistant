@@ -78,3 +78,67 @@ Méthode :
 3. **Questions `ambigue`** : elles reposent sur une **prémisse fausse**, que la réponse attendue doit corriger avec sa source (Docker obligatoire, le kubelet qui planifie, la migration à chaud d'un Pod). C'est une lecture du type « ambiguë » à confirmer : une question à plusieurs interprétations en serait une autre.
 
 **Jeu de test gelé** : `scripts/mesurer_rappel.py` refuse un fichier dont le nom contient « test », sauf avec `--jeu-de-test`. Le jeu de test ne doit pas servir, par mégarde, à régler k ou le seuil.
+
+## `rag eval` : l'évaluation complète (D26)
+
+```bash
+rag eval --dataset data/jeux/test-v1.jsonl --config configs/default.yaml   # ~15 min, Ollama lancé
+rag eval --rapport rapports/eval/<date>-test-v1                              # après notation, sans LLM
+```
+
+### Fichiers
+
+| Fichier | Rôle |
+|---|---|
+| `src/rag/evaluation/execution.py` | pose chaque question par la chaîne de `rag ask`, avec la règle du score appliquée après coup |
+| `src/rag/evaluation/metriques.py` | métriques de la section 7.2, bootstrap, courbe des seuils, fiche `notation.csv` |
+| `src/rag/evaluation/rapport_eval.py` | `rapport.md` et `notation.md` |
+| `src/rag/evaluation/campagne.py` | fichiers produits, recalcul du rapport |
+| `tests/test_eval.py` | chaque métrique sur un petit exemple calculé à la main (EF23), notation, bootstrap, exécution, commande |
+
+### Ce que produit une évaluation
+
+Le dossier `rapports/eval/<date>-<jeu>/` contient cinq fichiers :
+
+| Fichier | Contenu |
+|---|---|
+| `resultats.json` | contexte et détail de chaque question ; c'est la source de tout le reste |
+| `notation.csv` | les éléments à noter à la main ; il n'est jamais écrasé |
+| `notation.md` | la fiche qui accompagne le CSV |
+| `rapport.md` | le rapport |
+| `metriques.json` | les chiffres du rapport |
+
+Le contexte enregistré dans `resultats.json` comprend :
+- la configuration complète ;
+- l'empreinte du jeu, la graine et le commit ;
+- le modèle et l'empreinte de ses poids ;
+- la version d'Ollama ;
+- la version et les empreintes du prompt ;
+- les embeddings et le découpage.
+
+### Choix de conception
+
+- **La règle du score est appliquée après coup.** Le LLM répond à toutes les questions, et le score du meilleur passage est relevé. La règle s'applique avant tout appel au LLM, et la génération est déterministe. Le résultat au seuil de la configuration est donc exactement celui de `rag ask`. La courbe sur 8 seuils (section 7.4) s'obtient en plus sans relancer le LLM. Pour une question écartée par le score, la latence retenue est celle de la recherche seule.
+- **Une question de chauffe** charge le modèle ; elle n'est pas comptée, et le temps de chargement est rapporté à part (D19).
+- **Métriques calculées par le code** :
+  - Recall@5 et MRR ;
+  - rappel d'abstention, sur les questions `sans_reponse` ;
+  - abstentions à tort, sur les questions qui ont une référence, pièges compris ;
+  - latence médiane, p95 et maximale ;
+  - coût : 0, tout est local ;
+  - en plus : bonne langue, citations invalides, phrases sans citation, erreurs.
+- **Métriques notées à la main** dans `notation.csv` :
+  - **exactitude**, par question ;
+  - **fidélité**, par affirmation : une phrase d'au moins 4 mots, hors code, comme pour le contrôle d'EF16 ;
+  - **précision des citations**, par passage cité.
+
+  Une affirmation sans citation est notée « non » d'office : elle n'est soutenue par aucun passage cité.
+
+  **Une question ne compte que si tous ses éléments sont notés.** Une question à moitié notée pèserait sur le résultat selon l'ordre de notation. On peut donc noter en plusieurs fois, et le rapport dit combien d'éléments le sont.
+- **Toutes les réponses du LLM sont à noter**, y compris celles qu'un seuil plus haut écarterait, et celles données à des questions sans réponse. Ces dernières comptent dans la fidélité : une réponse inventée a des affirmations non soutenues.
+- **Exactitude, deux chiffres.** La cible porte sur les **réponses données** (« part des réponses équivalentes à la référence »). Le rapport donne aussi l'exactitude **sur l'ensemble** des questions qui ont une référence, où une abstention ou une erreur compte comme fausse. Le premier chiffre ne doit pas masquer un système qui s'abstiendrait beaucoup.
+- **Intervalles à 95 %** (section 7.3, prévus en V2, ajoutés dès maintenant) : bootstrap sur les questions, 1 000 rééchantillonnages, avec la graine de la configuration. Chaque métrique est un rapport Σ numérateurs / Σ dénominateurs, ce qui traite de la même façon une part de questions et une part d'affirmations.
+- **CSV pour Excel en français** : UTF-8 avec BOM et point-virgule. La relecture accepte aussi un fichier réenregistré par Excel en Windows-1252, ou avec des virgules. Les notes peuvent s'écrire oui, non, o, n, 1 ou 0, en majuscules ou en minuscules.
+- **Points à examiner** : le rapport liste les abstentions à tort, les réponses données à des questions sans réponse, les recherches sans source de référence dans les 5 premiers passages, et les erreurs.
+
+**Ces notes manuelles serviront aussi à valider un juge automatique** en V2 : 50 réponses notées à la main, puis accord mesuré par le kappa de Cohen (section 7.3).
