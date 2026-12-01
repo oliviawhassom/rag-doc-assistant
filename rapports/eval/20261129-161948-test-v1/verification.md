@@ -51,6 +51,7 @@ Pour chaque ligne de `verification.csv`, lire ici la question, la réponse et le
 **Notes proposées** :
 
 - **Exactitude** → **oui** : PostStart et PreStop, avec leur rôle.
+- **Phrase 1** — « Two lifecycle hooks are exposed to Containers: `PostStart` and `PreStop`. [4] » → **oui** : « There are two hooks that are exposed to Containers: PostStart … PreStop » (phrase coupée au deux-points, comptée à tort sans citation ; corrigé, D28)
 - **Phrase 2** — « The `PostStart` hook runs immediately after a container is created concurrently with its entrypoint. [4][5] » → **oui** : Le passage dit que PostStart s'exécute juste après la création, en même temps que l'ENTRYPOINT
 - **Phrase 3** — « The `PreStop` hook is called immediately before a container is terminated due to an API request or management event. [4] » → **oui** : Le passage dit que PreStop est appelé juste avant l'arrêt
 - **Citation [4]** — « [4] container-lifecycle-hooks.md › Container hooks » → **oui** : Section exacte

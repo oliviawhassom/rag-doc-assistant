@@ -55,12 +55,12 @@
       "denominateur": 40.0
     },
     "fidelite": {
-      "valeur": 0.8527,
+      "valeur": 0.8605,
       "ic95": [
-        0.7724,
-        0.9237
+        0.7812,
+        0.9302
       ],
-      "numerateur": 110.0,
+      "numerateur": 111.0,
       "denominateur": 129.0
     },
     "precision_citations": {
@@ -91,12 +91,12 @@
       "denominateur": 81.0
     },
     "phrases_sans_citation": {
-      "valeur": 0.0775,
+      "valeur": 0.0698,
       "ic95": [
-        0.0342,
-        0.125
+        0.0303,
+        0.1181
       ],
-      "numerateur": 10.0,
+      "numerateur": 9.0,
       "denominateur": 129.0
     },
     "latence_mediane_s": 12.74,
@@ -462,12 +462,12 @@
           "denominateur": 25.0
         },
         "fidelite": {
-          "valeur": 0.8734,
+          "valeur": 0.8861,
           "ic95": [
-            0.7895,
-            0.9459
+            0.7976,
+            0.9524
           ],
-          "numerateur": 69.0,
+          "numerateur": 70.0,
           "denominateur": 79.0
         },
         "precision_citations": {
@@ -498,12 +498,12 @@
           "denominateur": 43.0
         },
         "phrases_sans_citation": {
-          "valeur": 0.0633,
+          "valeur": 0.0506,
           "ic95": [
-            0.013,
-            0.1266
+            0.0,
+            0.1111
           ],
-          "numerateur": 5.0,
+          "numerateur": 4.0,
           "denominateur": 79.0
         },
         "latence_mediane_s": 12.11,
@@ -575,12 +575,12 @@
           "denominateur": 32.0
         },
         "fidelite": {
-          "valeur": 0.8532,
+          "valeur": 0.8624,
           "ic95": [
-            0.7685,
-            0.9245
+            0.781,
+            0.9322
           ],
-          "numerateur": 93.0,
+          "numerateur": 94.0,
           "denominateur": 109.0
         },
         "precision_citations": {
@@ -611,12 +611,12 @@
           "denominateur": 70.0
         },
         "phrases_sans_citation": {
-          "valeur": 0.0826,
+          "valeur": 0.0734,
           "ic95": [
-            0.03,
-            0.14
+            0.0275,
+            0.1273
           ],
-          "numerateur": 9.0,
+          "numerateur": 8.0,
           "denominateur": 109.0
         },
         "latence_mediane_s": 12.93,
@@ -803,10 +803,10 @@
   ],
   "notation": {
     "exactitude_a_noter": 38,
-    "affirmation_a_noter": 119,
+    "affirmation_a_noter": 120,
     "citation_a_noter": 81,
     "exactitude_notes": 38,
-    "affirmation_notes": 119,
+    "affirmation_notes": 120,
     "citation_notes": 81
   },
   "juge": {
@@ -840,7 +840,7 @@
         "test-19",
         "test-23"
       ],
-      "elements_a_verifier": 48
+      "elements_a_verifier": 49
     }
   }
 }

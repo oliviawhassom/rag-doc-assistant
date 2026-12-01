@@ -590,3 +590,20 @@ def test_reponse_anglaise_correcte() -> None:
         "It runs one or more containers [1]."
     )
     assert phrases_hors_langue(texte, "en") == []
+
+
+def test_phrase_coupee_au_deux_points_garde_sa_citation() -> None:
+    """D28 : la fin courte d'une phrase coupée au « : » est rattachée, avec sa citation."""
+    from rag.generation.analyse import phrases_factuelles
+
+    texte = (
+        "Two lifecycle hooks are exposed to Containers: `PostStart` and `PreStop`. [4]\n\n"
+        "The `PreStop` hook is called before termination. [4]"
+    )
+    assert phrases_factuelles(texte) == [
+        ("Two lifecycle hooks are exposed to Containers: `PostStart` and `PreStop`. [4]", (4,)),
+        ("The `PreStop` hook is called before termination. [4]", (4,)),
+    ]
+    # Une liste après le deux-points n'est pas recollée : chaque élément reste à part.
+    liste = "Default thresholds are:\n- `nodefs.available<10%` [1].\n- `imagefs.available<15%` [1]."
+    assert [p for p, _ in phrases_factuelles(liste)] == []

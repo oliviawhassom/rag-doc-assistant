@@ -181,7 +181,7 @@ Les cases vides ne comptent pas : on peut noter en plusieurs fois.
 
 **Affirmations** :
 
-1. Two lifecycle hooks are exposed to Containers: — cite : rien (notée non d'office)
+1. Two lifecycle hooks are exposed to Containers: `PostStart` and `PreStop`. [4] — cite : [4]
 2. The `PostStart` hook runs immediately after a container is created concurrently with its entrypoint. [4][5] — cite : [4], [5]
 3. The `PreStop` hook is called immediately before a container is terminated due to an API request or management event. [4] — cite : [4]
 

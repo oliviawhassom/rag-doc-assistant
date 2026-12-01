@@ -111,3 +111,21 @@ def test_bilan_juge_et_section(tmp_path: Path) -> None:
     assert v["questions"] == ["q1", "q2"] and v["accord"] == 1.0 and v["kappa"] == 1.0
     texte = "\n".join(_section_juge(fait))
     assert "accord **100%**" in texte and "Juge X" in texte and "indication" in texte
+
+
+def test_recalcul_des_affirmations_depuis_le_texte_brut() -> None:
+    from rag.evaluation.campagne import recalculer_affirmations
+
+    details = [
+        {
+            "statut_llm": "repondu",
+            "llm": {"texte_brut": "Two hooks are exposed to Containers: `A` and `B`. [4]"},
+            "affirmations": [
+                {"numero": 1, "phrase": "Two hooks are exposed to Containers:", "cite": []}
+            ],
+        },
+        {"statut_llm": "abstention", "llm": {"texte_brut": "x"}, "affirmations": []},
+    ]
+    recalculer_affirmations(details)
+    assert details[0]["affirmations"][0]["cite"] == [4]
+    assert details[1]["affirmations"] == []

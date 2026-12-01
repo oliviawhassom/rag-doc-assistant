@@ -43,7 +43,7 @@ question ──► embedding ──► 5 passages les plus proches ──► sco
 | Rang de la bonne source (MRR) | **0,72** | [0,61 ; 0,84] | ≥ 0,60 ✅ |
 | Réponses exactes | **0,87** | [0,76 ; 0,97] | ≥ 0,70 ✅ |
 | Citations pertinentes | **0,94** | [0,88 ; 0,99] | ≥ 0,90 ✅ |
-| Phrases fidèles aux passages cités | 0,85 | [0,77 ; 0,92] | ≥ 0,90 ❌ |
+| Phrases fidèles aux passages cités | 0,86 | [0,78 ; 0,93] | ≥ 0,90 ❌ |
 | Questions hors sujet refusées | **10 / 10** | | ≥ 0,80 ✅ |
 | Refus à tort | 2 / 40 | | ≤ 10 % ✅ |
 | Temps de réponse (p95, processeur seul) | **17,7 s** | | ≤ 20 s ✅ |
@@ -52,13 +52,13 @@ Exactitude, fidélité et citations ont été notées par un juge IA, avec une j
 
 ## Limites connues
 
-- **Fidélité sous l'objectif (0,85).** Le petit modèle ajoute parfois un détail que le passage cité ne dit pas. C'est la piste d'amélioration principale : prompt plus strict ou modèle plus grand.
+- **Fidélité sous l'objectif (0,86).** Le petit modèle ajoute parfois un détail que le passage cité ne dit pas. C'est la piste d'amélioration principale : prompt plus strict ou modèle plus grand.
 - **Le français est moins bien servi** (Recall@5 de 0,75 contre 0,91 en anglais), car la documentation est en anglais. Les deux refus à tort sont des questions en français. Piste : un modèle d'embeddings plus fort en multilingue, ou une recherche hybride.
 - **Échantillon de vérification réduit** (8 questions) : l'accord entre le juge et l'humain est une indication, pas une validation.
 
 ## Démarche
 
-Le projet suit un cahier des charges (exigences EF/ENF), module par module. Chaque choix est daté et justifié dans le [journal des décisions](docs/decisions.md) (D1 à D27). Le choix du LLM, du seuil d'abstention et du prompt s'est fait sur un jeu de calibration séparé, jamais sur le jeu de test. Documentation par module : [ingestion](docs/01-ingestion.md), [découpage](docs/02-decoupage.md), [embeddings et index](docs/03-embeddings-index.md), [génération](docs/04-generation.md), [évaluation](docs/05-evaluation.md).
+Le projet suit un cahier des charges (exigences EF/ENF), module par module. Chaque choix est daté et justifié dans le [journal des décisions](docs/decisions.md) (D1 à D28). Le choix du LLM, du seuil d'abstention et du prompt s'est fait sur un jeu de calibration séparé, jamais sur le jeu de test. Documentation par module : [ingestion](docs/01-ingestion.md), [découpage](docs/02-decoupage.md), [embeddings et index](docs/03-embeddings-index.md), [génération](docs/04-generation.md), [évaluation](docs/05-evaluation.md).
 
 | Module | Exigences | État |
 |---|---|---|

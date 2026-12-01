@@ -428,7 +428,12 @@ def _afficher_bilan(bilan: dict[str, Any], dossier: Path) -> None:
         f"{v('precision_citations')}"
     )
     print(f"\nRapport : {dossier / 'rapport.md'}")
-    print(f"À noter : {dossier / 'notation.csv'} (fiche : {dossier / 'notation.md'})")
+    av = bilan["avancement"]
+    reste = sum(n for k, n in av.items() if k.endswith("_a_noter")) - sum(
+        n for k, n in av.items() if k.endswith("_notes")
+    )
+    if reste:
+        print(f"À noter : {dossier / 'notation.csv'} (fiche : {dossier / 'notation.md'})")
 
 
 def main(argv: list[str] | None = None) -> int:

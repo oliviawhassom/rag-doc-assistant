@@ -5,6 +5,7 @@ test-02;affirmation;2;Additionally, any other fields declared in a CustomResourc
 test-02;citation;1;[1] custom-resources.md › Custom resource field selectors;oui;Le passage contient l'information citée;
 test-02;citation;2;[2] field-selectors.md › Supported fields > Custom resources fields;oui;Le passage contient l'information citée;
 test-08;exactitude;;réponse équivalente à la référence ?;oui;PostStart et PreStop, avec leur rôle.;
+test-08;affirmation;1;Two lifecycle hooks are exposed to Containers: `PostStart` and `PreStop`. [4];oui;"« There are two hooks that are exposed to Containers: PostStart … PreStop » (phrase coupée au deux-points, comptée à tort sans citation ; corrigé, D28)";
 test-08;affirmation;2;The `PostStart` hook runs immediately after a container is created concurrently with its entrypoint. [4][5];oui;Le passage dit que PostStart s'exécute juste après la création, en même temps que l'ENTRYPOINT;
 test-08;affirmation;3;The `PreStop` hook is called immediately before a container is terminated due to an API request or management event. [4];oui;Le passage dit que PreStop est appelé juste avant l'arrêt;
 test-08;citation;4;[4] container-lifecycle-hooks.md › Container hooks;oui;Section exacte;

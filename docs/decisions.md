@@ -488,3 +488,15 @@ Détails et justifications : [05-evaluation.md](05-evaluation.md#rag-eval--léva
 4. **Limite assumée** : l'humain voit la note du juge avant de se prononcer. L'accord peut être surestimé. Une V2 ferait noter l'échantillon à l'aveugle, puis comparerait.
 
 **Écart notable.** Pour test-01, la notation partielle de la porteuse du projet donnait l'exactitude « oui ». Le juge propose « non » : la réponse ajoute une affirmation fausse sur les opérateurs `Gt`/`Lt`. La note du juge est retenue ; la question n'est pas dans l'échantillon tiré, le désaccord est donc signalé ici.
+
+## D28 — Phrase coupée au deux-points : la citation n'était pas vue
+
+*29 novembre 2026 · EF16, section 7 · statut : **appliquée***
+
+**Constat** (pendant la préparation de la vérification humaine, D27). Dans test-08, la réponse commence par « Two lifecycle hooks are exposed to Containers: `PostStart` and `PreStop`. [4] ». Le découpage en phrases coupe au deux-points. La fin, « `PostStart` and `PreStop`. [4] », fait moins de 4 mots : elle était écartée, et sa citation avec. La phrase restante était donc comptée « sans citation », notée « non » d'office, alors qu'elle est citée et juste.
+
+**Décisions.**
+
+1. **Une fin de phrase courte qui porte une citation est rattachée à la phrase coupée au deux-points** (`phrases_factuelles`). Les éléments de liste (« - … ») ne sont pas concernés : ils restent à part.
+2. **`rag eval --rapport` redécoupe les affirmations depuis le texte brut du LLM**, avec l'analyse actuelle. La correction s'applique sans relancer le LLM, et `resultats.json` reste tel qu'il a été enregistré.
+3. **Effet sur test-v1** : seule test-08 change (vérifié sur les 50 questions). La phrase est notée « oui » ; elle entre dans l'échantillon de vérification, qui passe à 49 éléments. Fidélité : 0,85 → **0,86** [0,78 ; 0,93] (111/129), toujours sous l'objectif de 0,90.
