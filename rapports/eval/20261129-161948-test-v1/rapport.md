@@ -27,7 +27,9 @@ Intervalles à 95 % : bootstrap sur les questions, 1 000 rééchantillonnages (s
 
 Exactitude, fidélité et précision des citations : notes proposées par **Claude (Anthropic, modèle claude-opus-5-5), dans la conversation du projet** le 2026-11-29, chacune avec une justification (colonne « commentaire » de `notation.csv`). Méthode : chaque réponse a été lue avec le texte complet des passages cités ; exactitude jugée par rapport à la réponse de référence, fidélité phrase par phrase sur les seuls passages cités, précision des citations passage par passage. Une phrase sans citation vaut « non » d'office.
 
-Vérification humaine en attente : 8 questions tirées au hasard (49 éléments), colonne « accord » de `verification.csv` à remplir.
+Vérification humaine sur 8 questions tirées au hasard (test-02, test-08, test-09, test-10, test-16, test-17, test-19, test-23) : 49 / 49 éléments vérifiés, accord **100%**, 0 désaccord(s), kappa de Cohen **1.00**.
+
+La section 7.3 demande 50 réponses notées à la main et un kappa d'au moins 0,6 pour se fier au juge seul : avec cet échantillon, l'accord est une indication, pas une validation. Limite : la note du juge était visible pendant la vérification.
 
 ### Avancement de la notation
 

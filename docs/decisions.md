@@ -476,7 +476,7 @@ Détails et justifications : [05-evaluation.md](05-evaluation.md#rag-eval--léva
 
 ## D27 — Notation par un juge IA, vérifiée par un humain sur un échantillon
 
-*29 novembre 2026 · EF26, section 7.3 · statut : **appliquée** (vérification humaine en cours)*
+*29 novembre 2026 · EF26, section 7.3 · statut : **appliquée***
 
 **Contexte.** La notation manuelle des 248 éléments (D26) s'est révélée trop lourde à faire seule, ligne à ligne, dans Excel. Laisser le juge noter seul, sans contrôle, contredirait la section 7.3.
 
@@ -486,6 +486,8 @@ Détails et justifications : [05-evaluation.md](05-evaluation.md#rag-eval--léva
 2. **Un humain vérifie un échantillon** : 8 questions tirées au hasard (graine 42) parmi les 38 réponses notées, soit 48 éléments. Il ne renote pas : il dit seulement s'il est d'accord avec chaque note (colonne « accord » de `verification.csv`, fiche `verification.md`). Le script `scripts/preparer_verification.py` produit ces fichiers et `juge.json`.
 3. **Le rapport le dit honnêtement** : qui a noté, la méthode, l'accord observé et le kappa de Cohen sur l'échantillon. Il précise que c'est une **indication, pas une validation** : la section 7.3 demande 50 réponses notées à la main et un kappa d'au moins 0,6.
 4. **Limite assumée** : l'humain voit la note du juge avant de se prononcer. L'accord peut être surestimé. Une V2 ferait noter l'échantillon à l'aveugle, puis comparerait.
+
+**Résultat** (1er décembre 2026). Accord sur 49 éléments sur 49 (100 %), kappa de Cohen 1,00. Ce kappa est fragile : une seule note « non » dans l'échantillon, un seul désaccord l'aurait fait chuter. L'accord reste une indication.
 
 **Écart notable.** Pour test-01, la notation partielle de la porteuse du projet donnait l'exactitude « oui ». Le juge propose « non » : la réponse ajoute une affirmation fausse sur les opérateurs `Gt`/`Lt`. La note du juge est retenue ; la question n'est pas dans l'échantillon tiré, le désaccord est donc signalé ici.
 

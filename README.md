@@ -48,13 +48,13 @@ question ──► embedding ──► 5 passages les plus proches ──► sco
 | Refus à tort | 2 / 40 | | ≤ 10 % ✅ |
 | Temps de réponse (p95, processeur seul) | **17,7 s** | | ≤ 20 s ✅ |
 
-Exactitude, fidélité et citations ont été notées par un juge IA, avec une justification pour chaque note. Un humain a vérifié un échantillon de 8 questions tirées au hasard (D27). La vérification humaine est en cours.
+Exactitude, fidélité et citations ont été notées par un juge IA, avec une justification pour chaque note. Un humain a vérifié un échantillon de 8 questions tirées au hasard (D27) : accord sur 49 éléments sur 49. C'est une indication, pas une validation : l'échantillon est petit, presque toutes les notes sont « oui », et la note du juge était visible pendant la vérification.
 
 ## Limites connues
 
 - **Fidélité sous l'objectif (0,86).** Le petit modèle ajoute parfois un détail que le passage cité ne dit pas. C'est la piste d'amélioration principale : prompt plus strict ou modèle plus grand.
 - **Le français est moins bien servi** (Recall@5 de 0,75 contre 0,91 en anglais), car la documentation est en anglais. Les deux refus à tort sont des questions en français. Piste : un modèle d'embeddings plus fort en multilingue, ou une recherche hybride.
-- **Échantillon de vérification réduit** (8 questions) : l'accord entre le juge et l'humain est une indication, pas une validation.
+- **Échantillon de vérification réduit** (8 questions, vérification non aveugle) : l'accord de 100 % entre le juge et l'humain est une indication, pas une validation. Le cahier des charges demande 50 réponses notées à l'aveugle.
 
 ## Démarche
 

@@ -1,50 +1,50 @@
 ﻿question_id;element;ref;texte;note_juge;justification;accord
-test-02;exactitude;;réponse équivalente à la référence ?;non;"La question porte sur tous les types de ressources ; la réponse ne parle que des ressources personnalisées (custom resources).";
-test-02;affirmation;1;For every custom resource type, the `metadata.name` and `metadata.namespace` fields can be used in field selectors [1][2].;oui;Les deux passages disent que toutes les ressources personnalisées acceptent metadata.name et metadata.namespace;
-test-02;affirmation;2;Additionally, any other fields declared in a CustomResourceDefinition's `spec.versions[*].selectableFields` may also be used if included there [1][2].;oui;Les deux passages parlent de spec.versions[*].selectableFields;
-test-02;citation;1;[1] custom-resources.md › Custom resource field selectors;oui;Le passage contient l'information citée;
-test-02;citation;2;[2] field-selectors.md › Supported fields > Custom resources fields;oui;Le passage contient l'information citée;
-test-08;exactitude;;réponse équivalente à la référence ?;oui;PostStart et PreStop, avec leur rôle.;
-test-08;affirmation;1;Two lifecycle hooks are exposed to Containers: `PostStart` and `PreStop`. [4];oui;"« There are two hooks that are exposed to Containers: PostStart … PreStop » (phrase coupée au deux-points, comptée à tort sans citation ; corrigé, D28)";
-test-08;affirmation;2;The `PostStart` hook runs immediately after a container is created concurrently with its entrypoint. [4][5];oui;Le passage dit que PostStart s'exécute juste après la création, en même temps que l'ENTRYPOINT;
-test-08;affirmation;3;The `PreStop` hook is called immediately before a container is terminated due to an API request or management event. [4];oui;Le passage dit que PreStop est appelé juste avant l'arrêt;
-test-08;citation;4;[4] container-lifecycle-hooks.md › Container hooks;oui;Section exacte;
-test-08;citation;5;[5] container-lifecycle-hooks.md › Container hooks > Hook handler execution;oui;Détaille l'exécution de PostStart;
-test-09;exactitude;;réponse équivalente à la référence ?;oui;Demande d'instantané par un utilisateur, comparable à un PVC : comme la référence.;
-test-09;affirmation;1;A `VolumeSnapshot` represents a snapshot of a volume on a storage system [1].;oui;Phrase du passage;
-test-09;affirmation;2;It is a request for a snapshot of a volume by a user, similar to a PersistentVolumeClaim [2].;oui;Phrase du passage;
-test-09;affirmation;3;These objects are CRDs, not part of the core API [3].;oui;« are CRDs, not part of the core API »;
-test-09;citation;1;[1] volume-snapshots.md › (introduction);oui;Contient la définition;
-test-09;citation;2;[2] volume-snapshots.md › Introduction;oui;Contient la comparaison avec le PVC;
-test-09;citation;3;[3] volume-snapshots.md › Introduction;oui;Contient la mention CRD;
-test-10;exactitude;;réponse équivalente à la référence ?;oui;Les trois profils et leur description.;
-test-10;affirmation;1;The three Pod Security Standards profiles are Privileged, Baseline, and Restricted [1].;oui;Tableau du passage;
-test-10;affirmation;2;The Privileged profile provides unrestricted permissions, while the Baseline profile minimally restricts known privilege escalations [1].;oui;Descriptions du tableau;
-test-10;affirmation;3;The Restricted profile heavily restricts settings following current hardening best practices [1].;oui;Description du tableau;
-test-10;citation;1;[1] pod-security-standards.md › (introduction);oui;Section exacte;
-test-16;exactitude;;réponse équivalente à la référence ?;oui;L'élection d'un leader : une seule instance active, les autres en attente.;
-test-16;affirmation;1;Control plane components use Leases to ensure only one instance of a component is running at any given time [1].;oui;Phrase du passage;
-test-16;affirmation;2;They perform leader election among multiple instances in a high-availability cluster [5].;oui;Phrase du passage;
-test-16;affirmation;3;This allows only one instance to act as the leader while others remain on standby [1].;oui;« other instances are on stand-by »;
-test-16;affirmation;4;Compatible control plane components automatically use the Lease API for this purpose when specific feature gates and API groups are enabled [4].;oui;Le passage décrit l'activation par feature gate et groupe d'API;
-test-16;citation;1;[1] leases.md › Leader election;oui;Section exacte;
-test-16;citation;5;[5] coordinated-leader-election.md › Leader selection for Kubernetes components;oui;Section exacte;
-test-16;citation;4;[4] coordinated-leader-election.md › Component configuration;oui;Section de configuration;
-test-17;exactitude;;réponse équivalente à la référence ?;oui;Non, le plan de contrôle ne tourne que sous Linux.;
-test-17;affirmation;1;Non, le plan de contrôle Kubernetes ne peut être exécuté que sur Linux [1].;oui;« you can only run the control plane on Linux »;
-test-17;affirmation;2;Les nœuds travailleurs peuvent fonctionner sous Windows ou Linux, mais l'orchestration doit se faire exclusivement sur un système d'exploitation Linux [1].;oui;Reformulation fidèle;
-test-17;citation;1;[1] intro.md › Windows nodes in Kubernetes;oui;Section exacte;
-test-19;exactitude;;réponse équivalente à la référence ?;oui;Ressources de l'infrastructure du Pod, fixées à l'admission selon la RuntimeClass, comptées pour la planification.;
-test-19;affirmation;1;Pod overhead refers to the system resources consumed by the Pod infrastructure in addition to those needed for containers inside the Pod [1].;oui;Phrase du passage;
-test-19;affirmation;2;It allows accounting for these extra resources when scheduling Pods, sizing cgroups, or performing eviction ranking [1].;oui;Planification, cgroup, classement d'éviction;
-test-19;affirmation;3;This overhead is defined within a `RuntimeClass` using the `overhead` field [3].;oui;« defined in RuntimeClass through the overhead field »;
-test-19;affirmation;4;The specific values are set at admission time based on the associated `RuntimeClass` [1].;oui;« set at admission time »;
-test-19;citation;1;[1] pod-overhead.md › (introduction);oui;Section exacte;
-test-19;citation;3;[3] runtime-class.md › Scheduling > Pod Overhead;oui;Section exacte;
-test-23;exactitude;;réponse équivalente à la référence ?;oui;Contrôler la suppression par des tâches de nettoyage, liste de clés comme des annotations.;
-test-23;affirmation;1;Un finalizer permet de contrôler la collecte des déchets d'objets en alertant les contrôleurs pour qu'ils exécutent des tâches de nettoyage spécifiques avant la suppression de la ressource [1].;oui;Phrase du passage;
-test-23;affirmation;2;Il s'agit généralement d'une liste de clés sur une ressource spécifique, similaire aux annotations [1].;oui;Phrase du passage;
-test-23;affirmation;3;Le serveur API modifie l'objet en ajoutant un champ `metadata.deletionTimestamp` et empêche sa suppression tant que tous les finalizers ne sont pas supprimés [3].;oui;Liste du passage;
-test-23;affirmation;4;Une fois le champ `finalizers` vidé, un objet avec un `deletionTimestamp` défini est automatiquement supprimé [3].;oui;Phrase du passage;
-test-23;citation;1;[1] finalizers.md › (introduction);oui;Section exacte;
-test-23;citation;3;[3] finalizers.md › How finalizers work;oui;Section exacte;
+test-02;exactitude;;réponse équivalente à la référence ?;non;"La question porte sur tous les types de ressources ; la réponse ne parle que des ressources personnalisées (custom resources).";OUI
+test-02;affirmation;1;For every custom resource type, the `metadata.name` and `metadata.namespace` fields can be used in field selectors [1][2].;oui;Les deux passages disent que toutes les ressources personnalisées acceptent metadata.name et metadata.namespace;OUI
+test-02;affirmation;2;Additionally, any other fields declared in a CustomResourceDefinition's `spec.versions[*].selectableFields` may also be used if included there [1][2].;oui;Les deux passages parlent de spec.versions[*].selectableFields;OUI
+test-02;citation;1;[1] custom-resources.md › Custom resource field selectors;oui;Le passage contient l'information citée;OUI
+test-02;citation;2;[2] field-selectors.md › Supported fields > Custom resources fields;oui;Le passage contient l'information citée;OUI
+test-08;exactitude;;réponse équivalente à la référence ?;oui;PostStart et PreStop, avec leur rôle.;OUI
+test-08;affirmation;1;Two lifecycle hooks are exposed to Containers: `PostStart` and `PreStop`. [4];oui;"« There are two hooks that are exposed to Containers: PostStart … PreStop » (phrase coupée au deux-points, comptée à tort sans citation ; corrigé, D28)";OUI
+test-08;affirmation;2;The `PostStart` hook runs immediately after a container is created concurrently with its entrypoint. [4][5];oui;Le passage dit que PostStart s'exécute juste après la création, en même temps que l'ENTRYPOINT;OUI
+test-08;affirmation;3;The `PreStop` hook is called immediately before a container is terminated due to an API request or management event. [4];oui;Le passage dit que PreStop est appelé juste avant l'arrêt;OUI
+test-08;citation;4;[4] container-lifecycle-hooks.md › Container hooks;oui;Section exacte;OUI
+test-08;citation;5;[5] container-lifecycle-hooks.md › Container hooks > Hook handler execution;oui;Détaille l'exécution de PostStart;OUI
+test-09;exactitude;;réponse équivalente à la référence ?;oui;Demande d'instantané par un utilisateur, comparable à un PVC : comme la référence.;OUI
+test-09;affirmation;1;A `VolumeSnapshot` represents a snapshot of a volume on a storage system [1].;oui;Phrase du passage;OUI
+test-09;affirmation;2;It is a request for a snapshot of a volume by a user, similar to a PersistentVolumeClaim [2].;oui;Phrase du passage;OUI
+test-09;affirmation;3;These objects are CRDs, not part of the core API [3].;oui;« are CRDs, not part of the core API »;OUI
+test-09;citation;1;[1] volume-snapshots.md › (introduction);oui;Contient la définition;OUI
+test-09;citation;2;[2] volume-snapshots.md › Introduction;oui;Contient la comparaison avec le PVC;OUI
+test-09;citation;3;[3] volume-snapshots.md › Introduction;oui;Contient la mention CRD;OUI
+test-10;exactitude;;réponse équivalente à la référence ?;oui;Les trois profils et leur description.;OUI
+test-10;affirmation;1;The three Pod Security Standards profiles are Privileged, Baseline, and Restricted [1].;oui;Tableau du passage;OUI
+test-10;affirmation;2;The Privileged profile provides unrestricted permissions, while the Baseline profile minimally restricts known privilege escalations [1].;oui;Descriptions du tableau;OUI
+test-10;affirmation;3;The Restricted profile heavily restricts settings following current hardening best practices [1].;oui;Description du tableau;OUI
+test-10;citation;1;[1] pod-security-standards.md › (introduction);oui;Section exacte;OUI
+test-16;exactitude;;réponse équivalente à la référence ?;oui;L'élection d'un leader : une seule instance active, les autres en attente.;OUI
+test-16;affirmation;1;Control plane components use Leases to ensure only one instance of a component is running at any given time [1].;oui;Phrase du passage;OUI
+test-16;affirmation;2;They perform leader election among multiple instances in a high-availability cluster [5].;oui;Phrase du passage;OUI
+test-16;affirmation;3;This allows only one instance to act as the leader while others remain on standby [1].;oui;« other instances are on stand-by »;OUI
+test-16;affirmation;4;Compatible control plane components automatically use the Lease API for this purpose when specific feature gates and API groups are enabled [4].;oui;Le passage décrit l'activation par feature gate et groupe d'API;OUI
+test-16;citation;1;[1] leases.md › Leader election;oui;Section exacte;OUI
+test-16;citation;5;[5] coordinated-leader-election.md › Leader selection for Kubernetes components;oui;Section exacte;OUI
+test-16;citation;4;[4] coordinated-leader-election.md › Component configuration;oui;Section de configuration;OUI
+test-17;exactitude;;réponse équivalente à la référence ?;oui;Non, le plan de contrôle ne tourne que sous Linux.;OUI
+test-17;affirmation;1;Non, le plan de contrôle Kubernetes ne peut être exécuté que sur Linux [1].;oui;« you can only run the control plane on Linux »;OUI
+test-17;affirmation;2;Les nœuds travailleurs peuvent fonctionner sous Windows ou Linux, mais l'orchestration doit se faire exclusivement sur un système d'exploitation Linux [1].;oui;Reformulation fidèle;OUI
+test-17;citation;1;[1] intro.md › Windows nodes in Kubernetes;oui;Section exacte;OUI
+test-19;exactitude;;réponse équivalente à la référence ?;oui;Ressources de l'infrastructure du Pod, fixées à l'admission selon la RuntimeClass, comptées pour la planification.;OUI
+test-19;affirmation;1;Pod overhead refers to the system resources consumed by the Pod infrastructure in addition to those needed for containers inside the Pod [1].;oui;Phrase du passage;OUI
+test-19;affirmation;2;It allows accounting for these extra resources when scheduling Pods, sizing cgroups, or performing eviction ranking [1].;oui;Planification, cgroup, classement d'éviction;OUI
+test-19;affirmation;3;This overhead is defined within a `RuntimeClass` using the `overhead` field [3].;oui;« defined in RuntimeClass through the overhead field »;OUI
+test-19;affirmation;4;The specific values are set at admission time based on the associated `RuntimeClass` [1].;oui;« set at admission time »;OUI
+test-19;citation;1;[1] pod-overhead.md › (introduction);oui;Section exacte;OUI
+test-19;citation;3;[3] runtime-class.md › Scheduling > Pod Overhead;oui;Section exacte;OUI
+test-23;exactitude;;réponse équivalente à la référence ?;oui;Contrôler la suppression par des tâches de nettoyage, liste de clés comme des annotations.;OUI
+test-23;affirmation;1;Un finalizer permet de contrôler la collecte des déchets d'objets en alertant les contrôleurs pour qu'ils exécutent des tâches de nettoyage spécifiques avant la suppression de la ressource [1].;oui;Phrase du passage;OUI
+test-23;affirmation;2;Il s'agit généralement d'une liste de clés sur une ressource spécifique, similaire aux annotations [1].;oui;Phrase du passage;OUI
+test-23;affirmation;3;Le serveur API modifie l'objet en ajoutant un champ `metadata.deletionTimestamp` et empêche sa suppression tant que tous les finalizers ne sont pas supprimés [3].;oui;Liste du passage;OUI
+test-23;affirmation;4;Une fois le champ `finalizers` vidé, un objet avec un `deletionTimestamp` défini est automatiquement supprimé [3].;oui;Phrase du passage;OUI
+test-23;citation;1;[1] finalizers.md › (introduction);oui;Section exacte;OUI
+test-23;citation;3;[3] finalizers.md › How finalizers work;oui;Section exacte;OUI
