@@ -1,5 +1,9 @@
 # Assistant RAG pour documentation technique
 
+
+https://github.com/user-attachments/assets/d636ce69-d474-4421-b013-d0ac57f2fb72
+
+
 Un assistant qui répond en français ou en anglais à des questions sur la documentation Kubernetes (section « Concepts » : 166 fichiers, environ 259 000 mots). Il cite la source de chaque information et répond « Information introuvable dans le corpus » plutôt que d'inventer. Tout tourne en local, sans clé d'API ni coût par question, et la qualité est mesurée de façon reproductible.
 
 **Stack** : Python · embeddings multilingues (`multilingual-e5-small`) · FAISS · LLM local avec Ollama (`qwen3.5:4b`) · pydantic · pytest, ruff, mypy.
