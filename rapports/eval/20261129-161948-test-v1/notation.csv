@@ -56,11 +56,10 @@ test-11;un_passage;affirmation;4;Non-preempting pods can still be preempted by o
 test-11;un_passage;citation;1;[1] pod-priority-preemption.md › Non-preempting PriorityClass;oui;Section exacte
 test-11;un_passage;citation;3;[3] pod-priority-preemption.md › Non-preempting PriorityClass;oui;Section exacte
 test-12;un_passage;exactitude;;réponse équivalente à la référence ?;oui;enforce, audit, warn et leur effet.
-test-12;un_passage;affirmation;1;Pod Security Admission supports three modes for namespaces:;non;sans citation (non d'office)
-test-12;un_passage;affirmation;2;`enforce`, `audit`, and `warn` [1][2].;oui;Les trois modes sont listés
-test-12;un_passage;affirmation;3;These modes determine how the control plane reacts when a potential policy violation is detected [1].;oui;« what action the control plane takes if a potential violation is detected »
-test-12;un_passage;affirmation;4;The `enforce` mode rejects pods with violations, while `audit` and `warn` allow them but record warnings or audit annotations [1].;oui;Tableau des modes
-test-12;un_passage;affirmation;5;A namespace can configure any combination of these modes [1].;oui;« can configure any or all modes »
+test-12;un_passage;affirmation;1;Pod Security Admission supports three modes for namespaces: `enforce`, `audit`, and `warn` [1][2].;oui;« Mode | Description … enforce … audit … warn » : les trois modes (phrase recollée au deux-points, D32)
+test-12;un_passage;affirmation;2;These modes determine how the control plane reacts when a potential policy violation is detected [1].;oui;« what action the control plane takes if a potential violation is detected »
+test-12;un_passage;affirmation;3;The `enforce` mode rejects pods with violations, while `audit` and `warn` allow them but record warnings or audit annotations [1].;oui;Tableau des modes
+test-12;un_passage;affirmation;4;A namespace can configure any combination of these modes [1].;oui;« can configure any or all modes »
 test-12;un_passage;citation;1;[1] pod-security-admission.md › Pod Security Admission labels for namespaces;oui;Section exacte
 test-12;un_passage;citation;2;[2] pod-security-admission.md › Pod Security Admission labels for namespaces;oui;Même section
 test-13;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Les six seuils par défaut sont listés dans la réponse.
@@ -157,8 +156,7 @@ test-26;multi_passages;citation;4;[4] disruptions.md › Pod disruption budgets;
 test-27;multi_passages;exactitude;;réponse équivalente à la référence ?;oui;"Objet de portée cluster qui associe un nom à une priorité ; préemption des Pods moins prioritaires."
 test-27;multi_passages;affirmation;1;A _PriorityClass_ is a cluster-scoped API object that maps a priority class name to an integer priority value [1].;oui;Phrase du passage
 test-27;multi_passages;affirmation;2;When a high-priority Pod cannot be scheduled due to a lack of resources, the kube-scheduler tries to preempt lower priority Pods to make scheduling possible [1][2].;oui;Phrase des deux passages
-test-27;multi_passages;affirmation;3;If the Pod has `preemptionPolicy:;non;sans citation (non d'office)
-test-27;multi_passages;affirmation;4;Never`, it will not discard existing work but will wait in the scheduling queue until sufficient resources naturally become free [3][4].;oui;Section des PriorityClass non préemptives
+test-27;multi_passages;affirmation;3;If the Pod has `preemptionPolicy: Never`, it will not discard existing work but will wait in the scheduling queue until sufficient resources naturally become free [3][4].;oui;Section des PriorityClass non préemptives (phrase recollée : le deux-points de `preemptionPolicy: Never` la coupait, D32)
 test-27;multi_passages;citation;1;[1] advanced-pod-config.md › PriorityClasses;oui;Contient la définition
 test-27;multi_passages;citation;2;[2] pod-priority-preemption.md › (introduction);oui;Contient la préemption
 test-27;multi_passages;citation;3;[3] pod-priority-preemption.md › Non-preempting PriorityClass;oui;Contient preemptionPolicy: Never
@@ -214,10 +212,9 @@ test-35;multi_passages;affirmation;4;If only the `subdomain` is set without a `h
 test-35;multi_passages;citation;4;[4] pod-hostname.md › Hostname with pod's hostname and subdomain fields;oui;Contient l'information
 test-35;multi_passages;citation;5;[5] dns-pod-service.md › Pods > Pod's hostname and subdomain fields;oui;Contient l'information
 test-46;ambigue;exactitude;;réponse équivalente à la référence ?;non;Question piège : la réponse accepte la prémisse fausse (elle explique comment mettre Always sur les Pods d'un Job) au lieu de dire que ce n'est pas permis.
-test-46;ambigue;affirmation;1;Always` on a Job's Pods, you must enable the `SidecarContainers` feature gate [3].;non;Le passage dit que la feature gate permet Always pour les conteneurs d'initialisation, pas pour les Pods d'un Job
-test-46;ambigue;affirmation;2;This allows you to specify `restartPolicy:;non;sans citation (non d'office)
-test-46;ambigue;affirmation;3;Always` for init containers, treating them as sidecars that run during the entire Pod lifetime [3].;oui;Le passage dit que Always fait des conteneurs d'initialisation des sidecars
-test-46;ambigue;affirmation;4;You can also define this policy for app containers within the Pod specification [5].;non;Le passage montre des restartPolicy Never et OnFailure par conteneur, pas Always
+test-46;ambigue;affirmation;1;To set `restartPolicy: Always` on a Job's Pods, you must enable the `SidecarContainers` feature gate [3].;non;Le passage dit que la feature gate permet Always pour les conteneurs d'initialisation, pas pour les Pods d'un Job
+test-46;ambigue;affirmation;2;This allows you to specify `restartPolicy: Always` for init containers, treating them as sidecars that run during the entire Pod lifetime [3].;oui;Le passage dit que Always fait des conteneurs d'initialisation des sidecars
+test-46;ambigue;affirmation;3;You can also define this policy for app containers within the Pod specification [5].;non;Le passage montre des restartPolicy Never et OnFailure par conteneur, pas Always
 test-46;ambigue;citation;3;[3] pods/_index.md › Pods with multiple containers;oui;Contient l'information sur les sidecars
 test-46;ambigue;citation;5;[5] pod-lifecycle.md › How Pods handle problems with containers > Container restarts > Individual container restart policy and rules;non;Ne montre pas Always pour les conteneurs d'application
 test-47;ambigue;exactitude;;réponse équivalente à la référence ?;oui;"Corrige la prémisse (non chiffrés par défaut) et dit d'activer le chiffrement ; RBAC et gestionnaire externe manquent, mais l'essentiel y est."

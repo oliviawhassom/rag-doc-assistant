@@ -55,13 +55,13 @@
       "denominateur": 40.0
     },
     "fidelite": {
-      "valeur": 0.8605,
+      "valeur": 0.881,
       "ic95": [
-        0.7812,
-        0.9302
+        0.8053,
+        0.9449
       ],
       "numerateur": 111.0,
-      "denominateur": 129.0
+      "denominateur": 126.0
     },
     "precision_citations": {
       "valeur": 0.9383,
@@ -91,13 +91,13 @@
       "denominateur": 81.0
     },
     "phrases_sans_citation": {
-      "valeur": 0.0698,
+      "valeur": 0.0476,
       "ic95": [
-        0.0303,
-        0.1181
+        0.0084,
+        0.0929
       ],
-      "numerateur": 9.0,
-      "denominateur": 129.0
+      "numerateur": 6.0,
+      "denominateur": 126.0
     },
     "latence_mediane_s": 12.74,
     "latence_p95_s": 17.73,
@@ -165,13 +165,13 @@
           "denominateur": 5.0
         },
         "fidelite": {
-          "valeur": 0.5556,
+          "valeur": 0.5882,
           "ic95": [
-            0.375,
+            0.4286,
             0.8
           ],
           "numerateur": 10.0,
-          "denominateur": 18.0
+          "denominateur": 17.0
         },
         "precision_citations": {
           "valeur": 0.7273,
@@ -201,13 +201,13 @@
           "denominateur": 11.0
         },
         "phrases_sans_citation": {
-          "valeur": 0.2222,
+          "valeur": 0.1765,
           "ic95": [
-            0.1176,
-            0.3571
+            0.0588,
+            0.3077
           ],
-          "numerateur": 4.0,
-          "denominateur": 18.0
+          "numerateur": 3.0,
+          "denominateur": 17.0
         },
         "latence_mediane_s": 14.45,
         "latence_p95_s": 16.32,
@@ -273,13 +273,13 @@
           "denominateur": 10.0
         },
         "fidelite": {
-          "valeur": 0.9688,
+          "valeur": 1.0,
           "ic95": [
-            0.9032,
+            1.0,
             1.0
           ],
           "numerateur": 31.0,
-          "denominateur": 32.0
+          "denominateur": 31.0
         },
         "precision_citations": {
           "valeur": 1.0,
@@ -309,13 +309,13 @@
           "denominateur": 27.0
         },
         "phrases_sans_citation": {
-          "valeur": 0.0312,
+          "valeur": 0.0,
           "ic95": [
             0.0,
-            0.0968
+            0.0
           ],
-          "numerateur": 1.0,
-          "denominateur": 32.0
+          "numerateur": 0.0,
+          "denominateur": 31.0
         },
         "latence_mediane_s": 13.17,
         "latence_p95_s": 18.84,
@@ -462,13 +462,13 @@
           "denominateur": 25.0
         },
         "fidelite": {
-          "valeur": 0.8861,
+          "valeur": 0.8974,
           "ic95": [
-            0.7976,
-            0.9524
+            0.8101,
+            0.9634
           ],
           "numerateur": 70.0,
-          "denominateur": 79.0
+          "denominateur": 78.0
         },
         "precision_citations": {
           "valeur": 0.9535,
@@ -498,13 +498,13 @@
           "denominateur": 43.0
         },
         "phrases_sans_citation": {
-          "valeur": 0.0506,
+          "valeur": 0.0385,
           "ic95": [
             0.0,
-            0.1111
+            0.0986
           ],
-          "numerateur": 4.0,
-          "denominateur": 79.0
+          "numerateur": 3.0,
+          "denominateur": 78.0
         },
         "latence_mediane_s": 12.11,
         "latence_p95_s": 17.4,
@@ -575,13 +575,13 @@
           "denominateur": 32.0
         },
         "fidelite": {
-          "valeur": 0.8624,
+          "valeur": 0.8868,
           "ic95": [
-            0.781,
-            0.9322
+            0.8105,
+            0.9533
           ],
           "numerateur": 94.0,
-          "denominateur": 109.0
+          "denominateur": 106.0
         },
         "precision_citations": {
           "valeur": 0.9286,
@@ -611,13 +611,13 @@
           "denominateur": 70.0
         },
         "phrases_sans_citation": {
-          "valeur": 0.0734,
+          "valeur": 0.0472,
           "ic95": [
-            0.0275,
-            0.1273
+            0.0089,
+            0.1017
           ],
-          "numerateur": 8.0,
-          "denominateur": 109.0
+          "numerateur": 5.0,
+          "denominateur": 106.0
         },
         "latence_mediane_s": 12.93,
         "latence_p95_s": 17.73,

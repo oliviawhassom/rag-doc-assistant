@@ -38,7 +38,9 @@ from rag.ingestion.validation import Format
 #   3 — code placé dans {{< tab codelang=… >}} ou {{< highlight … >}} converti en
 #       bloc de code (ses commentaires « # … » étaient lus comme des titres)
 #   4 — titre {{% heading "seealso" %}} rendu « See also » (et non « Seealso »)
-VERSION_NETTOYAGE = 4
+#   5 — la description du front matter est gardée sous le titre (D31) : c'est
+#       souvent la phrase qui résume la page (« Kubernetes is a portable… »)
+VERSION_NETTOYAGE = 5
 
 # --------------------------------------------------------------------------- #
 # 1. Caractères
@@ -178,16 +180,19 @@ def clean_hugo_markdown(texte: str, variables: dict[str, str] | None = None) -> 
 
     m = _FRONT_MATTER.match(texte)
     if m:
-        titre = ""
+        titre = description = ""
         try:
             meta = yaml.safe_load(m.group(1))
-            if isinstance(meta, dict) and meta.get("title"):
-                titre = str(meta["title"]).strip()
+            if isinstance(meta, dict):
+                titre = str(meta.get("title") or "").strip()
+                description = " ".join(str(meta.get("description") or "").split())
         except yaml.YAMLError:
             pass
         # Le titre devient un vrai titre Markdown : le découpage par titres (EF07)
-        # et les citations pourront s'en servir.
-        texte = (f"# {titre}\n\n" if titre else "") + texte[m.end() :]
+        # et les citations pourront s'en servir. La description, souvent la phrase
+        # qui résume la page, devient son premier paragraphe (D31).
+        entete = (f"# {titre}\n\n" if titre else "") + (f"{description}\n\n" if description else "")
+        texte = entete + texte[m.end() :]
 
     texte = _COMMENTAIRE_HTML.sub("", texte)
     texte = _MERMAID.sub("", texte)

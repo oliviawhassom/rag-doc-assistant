@@ -318,3 +318,21 @@ def test_hugo_desactivable() -> None:
 def test_nombre_de_pages_inchange() -> None:
     pages = ["a", "", "b", "   "]
     assert len(clean_pages(pages, "pdf", CFG)) == 4
+
+
+def test_description_du_front_matter_gardee_sous_le_titre() -> None:
+    """D31 : la phrase qui définit la page n'est plus perdue (« What is Kubernetes? »)."""
+    texte = (
+        '---\ntitle: "Overview"\ndescription: >\n  Kubernetes is a portable, extensible,\n'
+        "  open source platform.\nweight: 20\n---\n<!-- overview -->\nThis page is an overview.\n"
+    )
+    assert clean_hugo_markdown(texte).startswith(
+        "# Overview\n\nKubernetes is a portable, extensible, open source platform.\n\n"
+    )
+
+
+def test_description_sans_titre_et_front_matter_sans_description() -> None:
+    assert clean_hugo_markdown("---\ndescription: Résumé.\n---\nCorps").startswith(
+        "Résumé.\n\nCorps"
+    )
+    assert clean_hugo_markdown("---\ntitle: T\n---\nCorps").startswith("# T\n\nCorps")

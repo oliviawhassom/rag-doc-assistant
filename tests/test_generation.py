@@ -607,3 +607,17 @@ def test_phrase_coupee_au_deux_points_garde_sa_citation() -> None:
     # Une liste après le deux-points n'est pas recollée : chaque élément reste à part.
     liste = "Default thresholds are:\n- `nodefs.available<10%` [1].\n- `imagefs.available<15%` [1]."
     assert [p for p, _ in phrases_factuelles(liste)] == []
+
+
+def test_phrase_coupee_au_deux_points_suite_longue() -> None:
+    """D32 : la suite citée est recollée même si elle fait 4 mots ou plus (test-12)."""
+    from rag.generation.analyse import phrases_factuelles
+
+    texte = (
+        "Pod Security Admission supports three modes for namespaces: "
+        "`enforce`, `audit`, and `warn` [1][2]."
+    )
+    assert phrases_factuelles(texte) == [(texte, (1, 2))]
+    # Une introduction déjà citée n'absorbe pas la suite : chacune garde ses citations.
+    cite = "Kubernetes defines three modes for each namespace [1]:\n\nenforce rejects the Pod [2]."
+    assert [c for _, c in phrases_factuelles(cite)] == [(1,), (2,)]

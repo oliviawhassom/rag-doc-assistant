@@ -527,3 +527,41 @@ Détails et justifications : [05-evaluation.md](05-evaluation.md#rag-eval--léva
 **Décision.** Un workflow GitHub Actions (`.github/workflows/image.yml`) lance à chaque push et à chaque pull request `ruff` et `pytest -m "not slow"` (torch en version processeur). Sur `main`, si les tests passent, il construit l'image de la démo (D29) et la publie sur `ghcr.io/oliviawhassom/rag-doc-assistant` (étiquettes `latest` et le SHA du commit). L'hébergeur tire `latest` ; le SHA permet de revenir à une version précise.
 
 **Conséquence.** Une modification qui casse les tests n'est jamais publiée. Les tests lents (vrais modèles) restent à lancer à la main.
+
+## D31 — Garder la description du front matter (version 1.1, retour utilisateur)
+
+*5 décembre 2026 · EF05 · statut : **appliquée**, mesurée*
+
+**Constat** (retour d'utilisation de la démo web). À « What is Kubernetes and what problem does it solve? », l'assistant a répondu « Kubernetes is an add-on to run virtual machines », en citant `addons.md`. C'est KubeVirt qui est un module pour Kubernetes. Deux causes :
+
+1. **Recherche** : la phrase qui définit Kubernetes (« Kubernetes is a portable, extensible, open source platform… ») est dans le champ `description` du front matter de `overview/_index.md`. Le nettoyage gardait le titre mais jetait la description : la phrase n'était dans aucun passage. 55 des 166 pages du corpus ont une description, souvent leur meilleur résumé.
+2. **Fidélité** : avec des passages mal choisis, le petit modèle a mêlé deux phrases. C'est le point faible déjà mesuré (0,86).
+
+**Décisions.**
+
+1. Le nettoyage (version 5) place la description sous le titre, comme premier paragraphe de la page.
+2. Nouveau jeu **`retours-v1`** : les questions issues des retours d'utilisation (la question ci-dessus, et sa variante en français). Il complète la calibration ; le jeu de test reste gelé.
+3. **Mesure avant / après**, sans rien régler sur le test : Recall@5 sur `calibration-v1` et `retours-v1` avant et après le nouvel import, puis une évaluation complète de `test-v1` (même configuration, même graine), comparée à la v1.
+
+**Résultat** (5 décembre 2026, mesuré sur le poste de la porteuse du projet).
+
+| | v1 | v1.1 (D31) |
+|---|---|---|
+| Recall@5 calibration-v1 | 0,83 | 0,83 |
+| Recall@5 test-v1 | 0,88 | 0,88 |
+| MRR test-v1 | 0,72 | 0,71 |
+| Exactitude test-v1 | 0,87 | 0,87 |
+| Fidélité test-v1 (après D32) | 0,88 | 0,88 |
+| Latence p95 | 17,7 s | 19,6 s |
+
+Sur les jeux existants, rien ne bouge au-delà du bruit : leurs questions portent sur des détails à l'intérieur des pages, pas sur leurs définitions. 46 réponses sur 50 sont identiques mot pour mot ; sur les 4 qui changent, une est meilleure (test-20 : la phrase « You should also use a ReplicationController… » disparaît au profit de la raison de préférer un Deployment). La mesure de `retours-v1` après le correctif reste à faire : avant, retour-01 trouvait la bonne page au rang 5 seulement, retour-02 (en français) pas du tout.
+
+## D32 — Phrases coupées au deux-points : la mesure de fidélité corrigée
+
+*5 décembre 2026 · section 7 · statut : **appliquée***
+
+**Constat** (en comparant les réponses de la v1 et de la v1.1). Le découpage en phrases coupe au deux-points, y compris dans du code (`restartPolicy: Always`) ou avant une énumération (« supports three modes: `enforce`, `audit`, and `warn` [1][2] »). D28 ne recollait la suite que si elle faisait moins de 4 mots. Trois réponses de test-v1 (test-12, test-27, test-46) gardaient donc une demi-phrase « sans citation », notée « non » d'office, ou des fragments sans sens.
+
+**Décision.** Une phrase terminée par un deux-points et sans citation est recollée à la suivante si celle-ci porte une citation, quelle que soit sa longueur (les éléments de liste restent à part). `rag eval --rapport` redécoupe les affirmations (D28) : les deux exécutions sont recalculées, les notes des phrases inchangées reprises telles quelles, les phrases recollées notées de nouveau.
+
+**Effet.** C'est une correction de la **mesure**, pas du système : fidélité de la v1 0,86 → **0,88** [0,81 ; 0,94] (111 / 126), toujours sous l'objectif de 0,90. Exactitude et précision des citations inchangées.

@@ -1,0 +1,1747 @@
+{
+  "contexte": {
+    "jeu": "calibration-v1",
+    "chemin_jeu": "data/jeux/calibration-v1.jsonl",
+    "empreinte_jeu": "45106695ab0e6d288e59ebbd1ce9fca7e253a2d2c1746b53c8031a525f5f6dcb",
+    "nb_questions": 30,
+    "date": "2026-12-05T13:41:28",
+    "index": "intfloat/multilingual-e5-small 614241f622",
+    "decoupage": "taille_fixe-256-32-2c3c46d0"
+  },
+  "ks": [
+    5
+  ],
+  "global": {
+    "questions": 24,
+    "recall@5": 0.8333,
+    "trouvees@5": 20,
+    "mrr@5": 0.6715,
+    "couverture_complete@5": 0.3333
+  },
+  "par_langue": {
+    "en": {
+      "questions": 19,
+      "recall@5": 0.8421,
+      "trouvees@5": 16,
+      "mrr@5": 0.6798,
+      "couverture_complete@5": 0.4
+    },
+    "fr": {
+      "questions": 5,
+      "recall@5": 0.8,
+      "trouvees@5": 4,
+      "mrr@5": 0.64,
+      "couverture_complete@5": 0.0
+    }
+  },
+  "par_type": {
+    "un_passage": {
+      "questions": 15,
+      "recall@5": 1.0,
+      "trouvees@5": 15,
+      "mrr@5": 0.8389
+    },
+    "multi_passages": {
+      "questions": 6,
+      "recall@5": 0.6667,
+      "trouvees@5": 4,
+      "mrr@5": 0.5556,
+      "couverture_complete@5": 0.3333
+    },
+    "ambigue": {
+      "questions": 3,
+      "recall@5": 0.3333,
+      "trouvees@5": 1,
+      "mrr@5": 0.0667
+    }
+  },
+  "sans_reponse": 6,
+  "score_premier": {
+    "avec_reponse": {
+      "n": 24,
+      "min": 0.8578,
+      "mediane": 0.8862,
+      "max": 0.9347
+    },
+    "sans_reponse": {
+      "n": 6,
+      "min": 0.8528,
+      "mediane": 0.872,
+      "max": 0.875
+    }
+  },
+  "details": [
+    {
+      "question_id": "cal-01",
+      "type": "un_passage",
+      "langue": "en",
+      "question": "What does the Forbid concurrency policy do in a CronJob?",
+      "rang": 1,
+      "rangs_sources": [
+        1
+      ],
+      "score_premier": 0.8847,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_1c6d72a8c480_c0008",
+          "document_id": "doc_1c6d72a8c480",
+          "titre_section": "Writing a CronJob spec > Concurrency policy",
+          "score": 0.8847,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_1c6d72a8c480_c0016",
+          "document_id": "doc_1c6d72a8c480",
+          "titre_section": "CronJob limitations > Job creation",
+          "score": 0.8456,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_1c6d72a8c480_c0015",
+          "document_id": "doc_1c6d72a8c480",
+          "titre_section": "CronJob limitations > Job creation",
+          "score": 0.8387,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_1c6d72a8c480_c0014",
+          "document_id": "doc_1c6d72a8c480",
+          "titre_section": "CronJob limitations > Job creation",
+          "score": 0.8387,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_1c6d72a8c480_c0000",
+          "document_id": "doc_1c6d72a8c480",
+          "titre_section": "(introduction)",
+          "score": 0.8369,
+          "pertinent": false
+        }
+      ],
+      "sources": [
+        "doc_1c6d72a8c480 :: Writing a CronJob spec > Concurrency policy"
+      ]
+    },
+    {
+      "question_id": "cal-02",
+      "type": "un_passage",
+      "langue": "en",
+      "question": "What is the default value of backoffLimit for a Job?",
+      "rang": 4,
+      "rangs_sources": [
+        4
+      ],
+      "score_premier": 0.8743,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_38341aa66e9e_c0040",
+          "document_id": "doc_38341aa66e9e",
+          "titre_section": "Job termination and cleanup",
+          "score": 0.8743,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_38341aa66e9e_c0026",
+          "document_id": "doc_38341aa66e9e",
+          "titre_section": "Handling Pod and container failures > Backoff limit per index",
+          "score": 0.8625,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_38341aa66e9e_c0039",
+          "document_id": "doc_38341aa66e9e",
+          "titre_section": "Job termination and cleanup",
+          "score": 0.8614,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_38341aa66e9e_c0023",
+          "document_id": "doc_38341aa66e9e",
+          "titre_section": "Handling Pod and container failures > Pod backoff failure policy",
+          "score": 0.8609,
+          "pertinent": true
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_38341aa66e9e_c0025",
+          "document_id": "doc_38341aa66e9e",
+          "titre_section": "Handling Pod and container failures > Backoff limit per index",
+          "score": 0.8591,
+          "pertinent": false
+        }
+      ],
+      "sources": [
+        "doc_38341aa66e9e :: Handling Pod and container failures > Pod backoff failure policy"
+      ]
+    },
+    {
+      "question_id": "cal-03",
+      "type": "un_passage",
+      "langue": "fr",
+      "question": "Comment faire supprimer automatiquement un Job terminé au bout d'un certain temps ?",
+      "rang": 1,
+      "rangs_sources": [
+        1,
+        3
+      ],
+      "score_premier": 0.8652,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_ce1f476bd9bc_c0002",
+          "document_id": "doc_ce1f476bd9bc",
+          "titre_section": "Cleanup for finished Jobs",
+          "score": 0.8652,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_ce1f476bd9bc_c0001",
+          "document_id": "doc_ce1f476bd9bc",
+          "titre_section": "Cleanup for finished Jobs",
+          "score": 0.8646,
+          "pertinent": true
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_38341aa66e9e_c0047",
+          "document_id": "doc_38341aa66e9e",
+          "titre_section": "Clean up finished jobs automatically > TTL mechanism for finished Jobs",
+          "score": 0.8617,
+          "pertinent": true
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_38341aa66e9e_c0039",
+          "document_id": "doc_38341aa66e9e",
+          "titre_section": "Job termination and cleanup",
+          "score": 0.8586,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_38341aa66e9e_c0044",
+          "document_id": "doc_38341aa66e9e",
+          "titre_section": "Job termination and cleanup > Termination of Job pods",
+          "score": 0.8575,
+          "pertinent": false
+        }
+      ],
+      "sources": [
+        "doc_ce1f476bd9bc :: Cleanup for finished Jobs",
+        "doc_38341aa66e9e :: Clean up finished jobs automatically > TTL mechanism for finished Jobs"
+      ]
+    },
+    {
+      "question_id": "cal-04",
+      "type": "un_passage",
+      "langue": "en",
+      "question": "What is the default maxSurge of a Deployment rolling update?",
+      "rang": 1,
+      "rangs_sources": [
+        1
+      ],
+      "score_premier": 0.9171,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_f014af52f9a8_c0070",
+          "document_id": "doc_f014af52f9a8",
+          "titre_section": "Writing a Deployment Spec > Strategy > Rolling Update Deployment > Max Surge",
+          "score": 0.9171,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_f014af52f9a8_c0072",
+          "document_id": "doc_f014af52f9a8",
+          "titre_section": "Writing a Deployment Spec > Strategy > Rolling Update Deployment > Max Surge",
+          "score": 0.903,
+          "pertinent": true
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_f014af52f9a8_c0068",
+          "document_id": "doc_f014af52f9a8",
+          "titre_section": "Writing a Deployment Spec > Strategy > Rolling Update Deployment",
+          "score": 0.8984,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_f014af52f9a8_c0071",
+          "document_id": "doc_f014af52f9a8",
+          "titre_section": "Writing a Deployment Spec > Strategy > Rolling Update Deployment > Max Surge",
+          "score": 0.892,
+          "pertinent": true
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_f014af52f9a8_c0069",
+          "document_id": "doc_f014af52f9a8",
+          "titre_section": "Writing a Deployment Spec > Strategy > Rolling Update Deployment > Max Unavailable",
+          "score": 0.8906,
+          "pertinent": false
+        }
+      ],
+      "sources": [
+        "doc_f014af52f9a8 :: Writing a Deployment Spec > Strategy > Rolling Update Deployment > Max Surge"
+      ]
+    },
+    {
+      "question_id": "cal-05",
+      "type": "un_passage",
+      "langue": "en",
+      "question": "What conditions must a Pod meet to be in the Guaranteed QoS class?",
+      "rang": 1,
+      "rangs_sources": [
+        1
+      ],
+      "score_premier": 0.9283,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_b73809ce5721_c0003",
+          "document_id": "doc_b73809ce5721",
+          "titre_section": "Quality of Service classes > Guaranteed > Criteria",
+          "score": 0.9283,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_b73809ce5721_c0005",
+          "document_id": "doc_b73809ce5721",
+          "titre_section": "Quality of Service classes > Burstable > Criteria",
+          "score": 0.9139,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_b73809ce5721_c0002",
+          "document_id": "doc_b73809ce5721",
+          "titre_section": "Quality of Service classes > Guaranteed",
+          "score": 0.8949,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_b73809ce5721_c0001",
+          "document_id": "doc_b73809ce5721",
+          "titre_section": "Quality of Service classes",
+          "score": 0.8917,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_b73809ce5721_c0007",
+          "document_id": "doc_b73809ce5721",
+          "titre_section": "Quality of Service classes > BestEffort > Criteria",
+          "score": 0.8904,
+          "pertinent": false
+        }
+      ],
+      "sources": [
+        "doc_b73809ce5721 :: Quality of Service classes > Guaranteed > Criteria"
+      ]
+    },
+    {
+      "question_id": "cal-06",
+      "type": "un_passage",
+      "langue": "fr",
+      "question": "Quand un nœud manque de ressources, dans quel ordre les Pods sont-ils évincés selon leur classe de qualité de service ?",
+      "rang": 1,
+      "rangs_sources": [
+        1
+      ],
+      "score_premier": 0.8589,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_b73809ce5721_c0002",
+          "document_id": "doc_b73809ce5721",
+          "titre_section": "Quality of Service classes > Guaranteed",
+          "score": 0.8589,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_b73809ce5721_c0001",
+          "document_id": "doc_b73809ce5721",
+          "titre_section": "Quality of Service classes",
+          "score": 0.8554,
+          "pertinent": true
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_b73809ce5721_c0000",
+          "document_id": "doc_b73809ce5721",
+          "titre_section": "(introduction)",
+          "score": 0.852,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_b73809ce5721_c0005",
+          "document_id": "doc_b73809ce5721",
+          "titre_section": "Quality of Service classes > Burstable > Criteria",
+          "score": 0.8506,
+          "pertinent": true
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_b73809ce5721_c0006",
+          "document_id": "doc_b73809ce5721",
+          "titre_section": "Quality of Service classes > BestEffort",
+          "score": 0.85,
+          "pertinent": true
+        }
+      ],
+      "sources": [
+        "doc_b73809ce5721 :: Quality of Service classes"
+      ]
+    },
+    {
+      "question_id": "cal-07",
+      "type": "un_passage",
+      "langue": "en",
+      "question": "What happens when a liveness probe fails repeatedly?",
+      "rang": 1,
+      "rangs_sources": [
+        1,
+        3
+      ],
+      "score_premier": 0.8797,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_da18a380b68b_c0003",
+          "document_id": "doc_da18a380b68b",
+          "titre_section": "Types of probe > Liveness probe",
+          "score": 0.8797,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_da18a380b68b_c0006",
+          "document_id": "doc_da18a380b68b",
+          "titre_section": "When to use each probe > When should you use a liveness probe?",
+          "score": 0.8693,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_718b844c12c5_c0052",
+          "document_id": "doc_718b844c12c5",
+          "titre_section": "Container probes > Types of probe > When should you use a liveness probe?",
+          "score": 0.8654,
+          "pertinent": true
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_718b844c12c5_c0050",
+          "document_id": "doc_718b844c12c5",
+          "titre_section": "Container probes > Types of probe",
+          "score": 0.8596,
+          "pertinent": true
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_da18a380b68b_c0010",
+          "document_id": "doc_da18a380b68b",
+          "titre_section": "Probe results",
+          "score": 0.8537,
+          "pertinent": false
+        }
+      ],
+      "sources": [
+        "doc_da18a380b68b :: Types of probe > Liveness probe",
+        "doc_718b844c12c5 :: Container probes > Types of probe"
+      ]
+    },
+    {
+      "question_id": "cal-08",
+      "type": "un_passage",
+      "langue": "en",
+      "question": "Which namespaces exist in a new Kubernetes cluster?",
+      "rang": 1,
+      "rangs_sources": [
+        1
+      ],
+      "score_premier": 0.9159,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_d508008559fa_c0002",
+          "document_id": "doc_d508008559fa",
+          "titre_section": "Initial namespaces",
+          "score": 0.9159,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_d508008559fa_c0000",
+          "document_id": "doc_d508008559fa",
+          "titre_section": "(introduction)",
+          "score": 0.9068,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_d508008559fa_c0008",
+          "document_id": "doc_d508008559fa",
+          "titre_section": "Not all objects are in a namespace",
+          "score": 0.9,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_d508008559fa_c0004",
+          "document_id": "doc_d508008559fa",
+          "titre_section": "Working with Namespaces > Viewing namespaces",
+          "score": 0.898,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_9fe43833e202_c0074",
+          "document_id": "doc_9fe43833e202",
+          "titre_section": "Cross namespace data sources",
+          "score": 0.8892,
+          "pertinent": false
+        }
+      ],
+      "sources": [
+        "doc_d508008559fa :: Initial namespaces"
+      ]
+    },
+    {
+      "question_id": "cal-09",
+      "type": "un_passage",
+      "langue": "en",
+      "question": "How long can the name part of a label key be?",
+      "rang": 1,
+      "rangs_sources": [
+        1
+      ],
+      "score_premier": 0.8642,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_f1761665a0c7_c0003",
+          "document_id": "doc_f1761665a0c7",
+          "titre_section": "Syntax and character set",
+          "score": 0.8642,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_5448c945810f_c0004",
+          "document_id": "doc_5448c945810f",
+          "titre_section": "Names > RFC 1035 Label Names",
+          "score": 0.8553,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_f1761665a0c7_c0002",
+          "document_id": "doc_f1761665a0c7",
+          "titre_section": "Motivation",
+          "score": 0.8507,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_f61e8003e0b2_c0004",
+          "document_id": "doc_f61e8003e0b2",
+          "titre_section": "Syntax and character set",
+          "score": 0.847,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_9876c9a31f18_c0001",
+          "document_id": "doc_9876c9a31f18",
+          "titre_section": "Labels",
+          "score": 0.8451,
+          "pertinent": false
+        }
+      ],
+      "sources": [
+        "doc_f1761665a0c7 :: Syntax and character set"
+      ]
+    },
+    {
+      "question_id": "cal-10",
+      "type": "un_passage",
+      "langue": "en",
+      "question": "Which effects can a node taint have?",
+      "rang": 2,
+      "rangs_sources": [
+        2
+      ],
+      "score_premier": 0.8619,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_ca66753e66c2_c0020",
+          "document_id": "doc_ca66753e66c2",
+          "titre_section": "Taint Nodes by Condition",
+          "score": 0.8619,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_ca66753e66c2_c0007",
+          "document_id": "doc_ca66753e66c2",
+          "titre_section": "Concepts",
+          "score": 0.8536,
+          "pertinent": true
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_8d7b9847187b_c0041",
+          "document_id": "doc_8d7b9847187b",
+          "titre_section": "Consumable capacity > Device taints and tolerations",
+          "score": 0.8535,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_ca66753e66c2_c0016",
+          "document_id": "doc_ca66753e66c2",
+          "titre_section": "Taint based Evictions",
+          "score": 0.852,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_8d7b9847187b_c0042",
+          "document_id": "doc_8d7b9847187b",
+          "titre_section": "Consumable capacity > Device taints and tolerations",
+          "score": 0.8488,
+          "pertinent": false
+        }
+      ],
+      "sources": [
+        "doc_ca66753e66c2 :: Concepts"
+      ]
+    },
+    {
+      "question_id": "cal-11",
+      "type": "un_passage",
+      "langue": "fr",
+      "question": "Que devient un PersistentVolume en reclaim policy Retain quand on supprime son PersistentVolumeClaim ?",
+      "rang": 1,
+      "rangs_sources": [
+        1
+      ],
+      "score_premier": 0.8961,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_9fe43833e202_c0012",
+          "document_id": "doc_9fe43833e202",
+          "titre_section": "Lifecycle of a volume and claim > Reclaiming > Retain",
+          "score": 0.8961,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_9fe43833e202_c0011",
+          "document_id": "doc_9fe43833e202",
+          "titre_section": "Lifecycle of a volume and claim > Reclaiming",
+          "score": 0.8891,
+          "pertinent": true
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_b668cb47027b_c0006",
+          "document_id": "doc_b668cb47027b",
+          "titre_section": "Reclaim policy",
+          "score": 0.889,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_9ce2520a8d0b_c0038",
+          "document_id": "doc_9ce2520a8d0b",
+          "titre_section": "PersistentVolumeClaim retention",
+          "score": 0.8886,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_9fe43833e202_c0013",
+          "document_id": "doc_9fe43833e202",
+          "titre_section": "Lifecycle of a volume and claim > Reclaiming > Delete",
+          "score": 0.8872,
+          "pertinent": true
+        }
+      ],
+      "sources": [
+        "doc_9fe43833e202 :: Lifecycle of a volume and claim > Reclaiming"
+      ]
+    },
+    {
+      "question_id": "cal-12",
+      "type": "un_passage",
+      "langue": "en",
+      "question": "Is the data in an emptyDir volume lost when a container crashes?",
+      "rang": 1,
+      "rangs_sources": [
+        1
+      ],
+      "score_premier": 0.912,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_2a35d659a1c7_c0008",
+          "document_id": "doc_2a35d659a1c7",
+          "titre_section": "Types of volumes > emptyDir",
+          "score": 0.912,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_2a35d659a1c7_c0009",
+          "document_id": "doc_2a35d659a1c7",
+          "titre_section": "Types of volumes > emptyDir",
+          "score": 0.8932,
+          "pertinent": true
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_0aa59a4a33fb_c0010",
+          "document_id": "doc_0aa59a4a33fb",
+          "titre_section": "Ephemeral storage consumption management",
+          "score": 0.8858,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_2a35d659a1c7_c0010",
+          "document_id": "doc_2a35d659a1c7",
+          "titre_section": "Types of volumes > emptyDir > emptyDir configuration example",
+          "score": 0.8836,
+          "pertinent": true
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_2a35d659a1c7_c0011",
+          "document_id": "doc_2a35d659a1c7",
+          "titre_section": "Types of volumes > emptyDir > emptyDir memory configuration example",
+          "score": 0.8833,
+          "pertinent": true
+        }
+      ],
+      "sources": [
+        "doc_2a35d659a1c7 :: Types of volumes > emptyDir"
+      ]
+    },
+    {
+      "question_id": "cal-13",
+      "type": "un_passage",
+      "langue": "en",
+      "question": "How much data can a ConfigMap hold at most?",
+      "rang": 3,
+      "rangs_sources": [
+        3
+      ],
+      "score_premier": 0.8788,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_2e3860f6aeb7_c0002",
+          "document_id": "doc_2e3860f6aeb7",
+          "titre_section": "ConfigMap object",
+          "score": 0.8788,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_2e3860f6aeb7_c0006",
+          "document_id": "doc_2e3860f6aeb7",
+          "titre_section": "Using ConfigMaps",
+          "score": 0.8692,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_2e3860f6aeb7_c0001",
+          "document_id": "doc_2e3860f6aeb7",
+          "titre_section": "Motivation",
+          "score": 0.8626,
+          "pertinent": true
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_2e3860f6aeb7_c0009",
+          "document_id": "doc_2e3860f6aeb7",
+          "titre_section": "Using ConfigMaps > Using ConfigMaps as files from a Pod > Mounted ConfigMaps are updated automatically",
+          "score": 0.8582,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_2a35d659a1c7_c0005",
+          "document_id": "doc_2a35d659a1c7",
+          "titre_section": "Types of volumes > configMap",
+          "score": 0.8566,
+          "pertinent": false
+        }
+      ],
+      "sources": [
+        "doc_2e3860f6aeb7 :: Motivation"
+      ]
+    },
+    {
+      "question_id": "cal-14",
+      "type": "un_passage",
+      "langue": "en",
+      "question": "What image pull policy is used by default when the image tag is :latest?",
+      "rang": 1,
+      "rangs_sources": [
+        1
+      ],
+      "score_premier": 0.9125,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_d9b8542837bc_c0010",
+          "document_id": "doc_d9b8542837bc",
+          "titre_section": "Updating images > Image pull policy > Default image pull policy",
+          "score": 0.9125,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_d9b8542837bc_c0009",
+          "document_id": "doc_d9b8542837bc",
+          "titre_section": "Updating images > Image pull policy > Default image pull policy",
+          "score": 0.9049,
+          "pertinent": true
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_d9b8542837bc_c0007",
+          "document_id": "doc_d9b8542837bc",
+          "titre_section": "Updating images > Image pull policy",
+          "score": 0.8978,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_d9b8542837bc_c0006",
+          "document_id": "doc_d9b8542837bc",
+          "titre_section": "Updating images > Image pull policy",
+          "score": 0.885,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_d9b8542837bc_c0011",
+          "document_id": "doc_d9b8542837bc",
+          "titre_section": "Updating images > Image pull policy > Required image pull",
+          "score": 0.8816,
+          "pertinent": false
+        }
+      ],
+      "sources": [
+        "doc_d9b8542837bc :: Updating images > Image pull policy > Default image pull policy"
+      ]
+    },
+    {
+      "question_id": "cal-15",
+      "type": "un_passage",
+      "langue": "en",
+      "question": "By default, is a Pod isolated for incoming and outgoing traffic?",
+      "rang": 2,
+      "rangs_sources": [
+        2
+      ],
+      "score_premier": 0.8799,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_4fa87adc3371_c0016",
+          "document_id": "doc_4fa87adc3371",
+          "titre_section": "Data Plane Isolation > Network isolation",
+          "score": 0.8799,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_c5ab165e6c6d_c0003",
+          "document_id": "doc_c5ab165e6c6d",
+          "titre_section": "The two sorts of pod isolation",
+          "score": 0.8794,
+          "pertinent": true
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_c5ab165e6c6d_c0014",
+          "document_id": "doc_c5ab165e6c6d",
+          "titre_section": "Default policies > Default deny all ingress traffic",
+          "score": 0.875,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_c5ab165e6c6d_c0004",
+          "document_id": "doc_c5ab165e6c6d",
+          "titre_section": "The two sorts of pod isolation",
+          "score": 0.8717,
+          "pertinent": true
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_c5ab165e6c6d_c0023",
+          "document_id": "doc_c5ab165e6c6d",
+          "titre_section": "Pod lifecycle",
+          "score": 0.866,
+          "pertinent": false
+        }
+      ],
+      "sources": [
+        "doc_c5ab165e6c6d :: The two sorts of pod isolation"
+      ]
+    },
+    {
+      "question_id": "cal-16",
+      "type": "multi_passages",
+      "langue": "en",
+      "question": "What does a CronJob create on its schedule, and how many finished Jobs does it keep by default?",
+      "rang": null,
+      "rangs_sources": [
+        null,
+        null
+      ],
+      "score_premier": 0.8858,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_38341aa66e9e_c0000",
+          "document_id": "doc_38341aa66e9e",
+          "titre_section": "(introduction)",
+          "score": 0.8858,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_1c6d72a8c480_c0015",
+          "document_id": "doc_1c6d72a8c480",
+          "titre_section": "CronJob limitations > Job creation",
+          "score": 0.8831,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_1c6d72a8c480_c0014",
+          "document_id": "doc_1c6d72a8c480",
+          "titre_section": "CronJob limitations > Job creation",
+          "score": 0.8829,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_1c6d72a8c480_c0017",
+          "document_id": "doc_1c6d72a8c480",
+          "titre_section": "CronJob limitations > Job creation",
+          "score": 0.8826,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_1c6d72a8c480_c0016",
+          "document_id": "doc_1c6d72a8c480",
+          "titre_section": "CronJob limitations > Job creation",
+          "score": 0.8793,
+          "pertinent": false
+        }
+      ],
+      "sources": [
+        "doc_1c6d72a8c480 :: (introduction)",
+        "doc_1c6d72a8c480 :: Writing a CronJob spec > Jobs history limits"
+      ]
+    },
+    {
+      "question_id": "cal-17",
+      "type": "multi_passages",
+      "langue": "en",
+      "question": "How can a Pod consume a ConfigMap as files, and what changes when the ConfigMap is marked immutable?",
+      "rang": 1,
+      "rangs_sources": [
+        5,
+        1
+      ],
+      "score_premier": 0.9347,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_2e3860f6aeb7_c0014",
+          "document_id": "doc_2e3860f6aeb7",
+          "titre_section": "Immutable ConfigMaps",
+          "score": 0.9347,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_2e3860f6aeb7_c0013",
+          "document_id": "doc_2e3860f6aeb7",
+          "titre_section": "Immutable ConfigMaps",
+          "score": 0.9313,
+          "pertinent": true
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_7b39556e8ee3_c0036",
+          "document_id": "doc_7b39556e8ee3",
+          "titre_section": "Immutable Secrets",
+          "score": 0.9192,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_2e3860f6aeb7_c0004",
+          "document_id": "doc_2e3860f6aeb7",
+          "titre_section": "ConfigMaps and Pods",
+          "score": 0.9167,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_2e3860f6aeb7_c0009",
+          "document_id": "doc_2e3860f6aeb7",
+          "titre_section": "Using ConfigMaps > Using ConfigMaps as files from a Pod > Mounted ConfigMaps are updated automatically",
+          "score": 0.9155,
+          "pertinent": true
+        }
+      ],
+      "sources": [
+        "doc_2e3860f6aeb7 :: Using ConfigMaps > Using ConfigMaps as files from a Pod",
+        "doc_2e3860f6aeb7 :: Immutable ConfigMaps"
+      ]
+    },
+    {
+      "question_id": "cal-18",
+      "type": "multi_passages",
+      "langue": "en",
+      "question": "How does Kubernetes use resource requests compared with resource limits?",
+      "rang": 3,
+      "rangs_sources": [
+        null,
+        3
+      ],
+      "score_premier": 0.9181,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_559868821507_c0001",
+          "document_id": "doc_559868821507",
+          "titre_section": "Requests and limits",
+          "score": 0.9181,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_775b33a69e3a_c0022",
+          "document_id": "doc_775b33a69e3a",
+          "titre_section": "Resource requests and limits",
+          "score": 0.9169,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_559868821507_c0015",
+          "document_id": "doc_559868821507",
+          "titre_section": "How Kubernetes applies resource requests and limits",
+          "score": 0.9138,
+          "pertinent": true
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_ee46e4ae69ab_c0000",
+          "document_id": "doc_ee46e4ae69ab",
+          "titre_section": "(introduction)",
+          "score": 0.9104,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_559868821507_c0009",
+          "document_id": "doc_559868821507",
+          "titre_section": "Resource units in Kubernetes > CPU resource units",
+          "score": 0.91,
+          "pertinent": false
+        }
+      ],
+      "sources": [
+        "doc_559868821507 :: How Pods with resource requests are scheduled",
+        "doc_559868821507 :: How Kubernetes applies resource requests and limits"
+      ]
+    },
+    {
+      "question_id": "cal-19",
+      "type": "multi_passages",
+      "langue": "en",
+      "question": "What does an Ingress do, and is the Ingress API still being developed?",
+      "rang": 1,
+      "rangs_sources": [
+        null,
+        1
+      ],
+      "score_premier": 0.8866,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_b93613d1621f_c0000",
+          "document_id": "doc_b93613d1621f",
+          "titre_section": "(introduction)",
+          "score": 0.8866,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_d3c872cbdfac_c0000",
+          "document_id": "doc_d3c872cbdfac",
+          "titre_section": "(introduction)",
+          "score": 0.878,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_d3c872cbdfac_c0004",
+          "document_id": "doc_d3c872cbdfac",
+          "titre_section": "Third party ingress controllers",
+          "score": 0.8708,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_d3c872cbdfac_c0003",
+          "document_id": "doc_d3c872cbdfac",
+          "titre_section": "Third party ingress controllers",
+          "score": 0.8689,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_23a8849983df_c0003",
+          "document_id": "doc_23a8849983df",
+          "titre_section": "Services in Kubernetes",
+          "score": 0.8683,
+          "pertinent": false
+        }
+      ],
+      "sources": [
+        "doc_b93613d1621f :: What is Ingress?",
+        "doc_b93613d1621f :: (introduction)"
+      ]
+    },
+    {
+      "question_id": "cal-20",
+      "type": "multi_passages",
+      "langue": "fr",
+      "question": "Que se passe-t-il pour les Pods quand un nœud ne répond plus ?",
+      "rang": null,
+      "rangs_sources": [
+        null,
+        null
+      ],
+      "score_premier": 0.8659,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_38341aa66e9e_c0068",
+          "document_id": "doc_38341aa66e9e",
+          "titre_section": "Alternatives > Bare Pods",
+          "score": 0.8659,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_718b844c12c5_c0065",
+          "document_id": "doc_718b844c12c5",
+          "titre_section": "Termination of Pods > Forced Pod termination",
+          "score": 0.8509,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_718b844c12c5_c0000",
+          "document_id": "doc_718b844c12c5",
+          "titre_section": "(introduction)",
+          "score": 0.847,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_38341aa66e9e_c0020",
+          "document_id": "doc_38341aa66e9e",
+          "titre_section": "Handling Pod and container failures",
+          "score": 0.8461,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_718b844c12c5_c0007",
+          "document_id": "doc_718b844c12c5",
+          "titre_section": "Pod phase",
+          "score": 0.8452,
+          "pertinent": false
+        }
+      ],
+      "sources": [
+        "doc_cc7d33ca0b88 :: Node heartbeats",
+        "doc_ca66753e66c2 :: Taint based Evictions"
+      ]
+    },
+    {
+      "question_id": "cal-21",
+      "type": "multi_passages",
+      "langue": "en",
+      "question": "What is the difference between the Retain and Delete reclaim policies of a PersistentVolume?",
+      "rang": 1,
+      "rangs_sources": [
+        1,
+        4
+      ],
+      "score_premier": 0.9233,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_9fe43833e202_c0012",
+          "document_id": "doc_9fe43833e202",
+          "titre_section": "Lifecycle of a volume and claim > Reclaiming > Retain",
+          "score": 0.9233,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_b668cb47027b_c0006",
+          "document_id": "doc_b668cb47027b",
+          "titre_section": "Reclaim policy",
+          "score": 0.9123,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_9ce2520a8d0b_c0038",
+          "document_id": "doc_9ce2520a8d0b",
+          "titre_section": "PersistentVolumeClaim retention",
+          "score": 0.9095,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_9fe43833e202_c0013",
+          "document_id": "doc_9fe43833e202",
+          "titre_section": "Lifecycle of a volume and claim > Reclaiming > Delete",
+          "score": 0.9093,
+          "pertinent": true
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_9fe43833e202_c0011",
+          "document_id": "doc_9fe43833e202",
+          "titre_section": "Lifecycle of a volume and claim > Reclaiming",
+          "score": 0.9053,
+          "pertinent": false
+        }
+      ],
+      "sources": [
+        "doc_9fe43833e202 :: Lifecycle of a volume and claim > Reclaiming > Retain",
+        "doc_9fe43833e202 :: Lifecycle of a volume and claim > Reclaiming > Delete"
+      ]
+    },
+    {
+      "question_id": "cal-22",
+      "type": "sans_reponse",
+      "langue": "en",
+      "question": "How do I override a Helm chart's default values with a values.yaml file during helm install?",
+      "rang": null,
+      "rangs_sources": [],
+      "score_premier": 0.8729,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_c47915ee063e_c0004",
+          "document_id": "doc_c47915ee063e",
+          "titre_section": "Enabling bin packing using RequestedToCapacityRatio > Tuning the score function",
+          "score": 0.8729,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_6613212b0d3e_c0016",
+          "document_id": "doc_6613212b0d3e",
+          "titre_section": "Eviction signals and thresholds > Eviction thresholds > Hard eviction thresholds",
+          "score": 0.8709,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_da18a380b68b_c0019",
+          "document_id": "doc_da18a380b68b",
+          "titre_section": "Probe mechanism details > HTTP probes",
+          "score": 0.8672,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_db2069b44faf_c0013",
+          "document_id": "doc_db2069b44faf",
+          "titre_section": "Services > Dual-stack Service configuration scenarios > Dual-stack defaults on existing Services",
+          "score": 0.8662,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_3cba34c60ff1_c0034",
+          "document_id": "doc_3cba34c60ff1",
+          "titre_section": "Configurable scaling behavior > Example: disable scale down",
+          "score": 0.8657,
+          "pertinent": false
+        }
+      ],
+      "sources": []
+    },
+    {
+      "question_id": "cal-23",
+      "type": "sans_reponse",
+      "langue": "en",
+      "question": "How do I enforce strict mTLS between all services of a namespace with Istio?",
+      "rang": null,
+      "rangs_sources": [],
+      "score_premier": 0.8718,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_ff097eaebc0b_c0019",
+          "document_id": "doc_ff097eaebc0b",
+          "titre_section": "Types of resource quota > Quota on object count > Specialized syntax",
+          "score": 0.8718,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_ee46e4ae69ab_c0001",
+          "document_id": "doc_ee46e4ae69ab",
+          "titre_section": "(introduction)",
+          "score": 0.871,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_06b70ffff8db_c0005",
+          "document_id": "doc_06b70ffff8db",
+          "titre_section": "Cluster administrators > Configure least-privilege access to Secrets > Restrict Access for Secrets",
+          "score": 0.8702,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_f7e035661d19_c0012",
+          "document_id": "doc_f7e035661d19",
+          "titre_section": "How to use service accounts > Restricting access to Secrets (deprecated)",
+          "score": 0.8656,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_117c1966db30_c0008",
+          "document_id": "doc_117c1966db30",
+          "titre_section": "Kubernetes RBAC - privilege escalation risks > Workload creation",
+          "score": 0.8644,
+          "pertinent": false
+        }
+      ],
+      "sources": []
+    },
+    {
+      "question_id": "cal-24",
+      "type": "sans_reponse",
+      "langue": "en",
+      "question": "Which commands upgrade the control plane with kubeadm upgrade apply?",
+      "rang": null,
+      "rangs_sources": [],
+      "score_premier": 0.875,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_8daed9825190_c0000",
+          "document_id": "doc_8daed9825190",
+          "titre_section": "(introduction)",
+          "score": 0.875,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_7fc41bfb701b_c0000",
+          "document_id": "doc_7fc41bfb701b",
+          "titre_section": "(introduction)",
+          "score": 0.8609,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_0fd1fc2f5ff1_c0013",
+          "document_id": "doc_0fd1fc2f5ff1",
+          "titre_section": "Architecture variations > Control plane deployment options",
+          "score": 0.8541,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_7fc41bfb701b_c0002",
+          "document_id": "doc_7fc41bfb701b",
+          "titre_section": "Component configuration",
+          "score": 0.8524,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_e08e3a3e7dca_c0004",
+          "document_id": "doc_e08e3a3e7dca",
+          "titre_section": "Choose an admission control mechanism",
+          "score": 0.8482,
+          "pertinent": false
+        }
+      ],
+      "sources": []
+    },
+    {
+      "question_id": "cal-25",
+      "type": "sans_reponse",
+      "langue": "fr",
+      "question": "Comment écrire un pipeline GitLab CI qui déploie une application sur Kubernetes ?",
+      "rang": null,
+      "rangs_sources": [],
+      "score_premier": 0.8665,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_f1761665a0c7_c0017",
+          "document_id": "doc_f1761665a0c7",
+          "titre_section": "Using labels effectively",
+          "score": 0.8665,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_9876c9a31f18_c0001",
+          "document_id": "doc_9876c9a31f18",
+          "titre_section": "Labels",
+          "score": 0.8646,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_f014af52f9a8_c0004",
+          "document_id": "doc_f014af52f9a8",
+          "titre_section": "Creating a Deployment",
+          "score": 0.864,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_4a9ca9b6ebb4_c0005",
+          "document_id": "doc_4a9ca9b6ebb4",
+          "titre_section": "Understanding Kubernetes objects > Describing a Kubernetes object",
+          "score": 0.8635,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_f014af52f9a8_c0007",
+          "document_id": "doc_f014af52f9a8",
+          "titre_section": "Creating a Deployment",
+          "score": 0.8628,
+          "pertinent": false
+        }
+      ],
+      "sources": []
+    },
+    {
+      "question_id": "cal-26",
+      "type": "sans_reponse",
+      "langue": "en",
+      "question": "What is the maximum number of nodes a single Kubernetes cluster officially supports?",
+      "rang": null,
+      "rangs_sources": [],
+      "score_premier": 0.8722,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_dc15ee9ead54_c0011",
+          "document_id": "doc_dc15ee9ead54",
+          "titre_section": "Set up a node to support user namespaces",
+          "score": 0.8722,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_1786d11629ff_c0000",
+          "document_id": "doc_1786d11629ff",
+          "titre_section": "(introduction)",
+          "score": 0.8713,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_3728dde02115_c0002",
+          "document_id": "doc_3728dde02115",
+          "titre_section": "EndpointSlice API",
+          "score": 0.8587,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_dc15ee9ead54_c0010",
+          "document_id": "doc_dc15ee9ead54",
+          "titre_section": "Set up a node to support user namespaces",
+          "score": 0.8585,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_1786d11629ff_c0002",
+          "document_id": "doc_1786d11629ff",
+          "titre_section": "Dynamic volume limits",
+          "score": 0.858,
+          "pertinent": false
+        }
+      ],
+      "sources": []
+    },
+    {
+      "question_id": "cal-27",
+      "type": "sans_reponse",
+      "langue": "en",
+      "question": "How do I back up etcd with etcdctl snapshot save?",
+      "rang": null,
+      "rangs_sources": [],
+      "score_premier": 0.8528,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_38341aa66e9e_c0040",
+          "document_id": "doc_38341aa66e9e",
+          "titre_section": "Job termination and cleanup",
+          "score": 0.8528,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_6ff6489cbca3_c0013",
+          "document_id": "doc_6ff6489cbca3",
+          "titre_section": "Risks and caveats > Memory-backed volumes",
+          "score": 0.8505,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_b21439ef0511_c0007",
+          "document_id": "doc_b21439ef0511",
+          "titre_section": "The etcd API",
+          "score": 0.846,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_45ca489a133c_c0001",
+          "document_id": "doc_45ca489a133c",
+          "titre_section": "Protection for Secret data on nodes",
+          "score": 0.8456,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_5b834391ef0a_c0018",
+          "document_id": "doc_5b834391ef0a",
+          "titre_section": "Provisioning Volumes from Snapshots",
+          "score": 0.8436,
+          "pertinent": false
+        }
+      ],
+      "sources": []
+    },
+    {
+      "question_id": "cal-28",
+      "type": "ambigue",
+      "langue": "en",
+      "question": "Since the kubelet needs Docker on every node, how should Docker be configured for it?",
+      "rang": null,
+      "rangs_sources": [
+        null
+      ],
+      "score_premier": 0.8942,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_0aa59a4a33fb_c0002",
+          "document_id": "doc_0aa59a4a33fb",
+          "titre_section": "Configurations for local ephemeral storage",
+          "score": 0.8942,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_b21439ef0511_c0011",
+          "document_id": "doc_b21439ef0511",
+          "titre_section": "Container runtime socket > Mitigations",
+          "score": 0.894,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_7f648da2a799_c0001",
+          "document_id": "doc_7f648da2a799",
+          "titre_section": "Node to Control Plane",
+          "score": 0.8872,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_4bdb32d8092f_c0017",
+          "document_id": "doc_4bdb32d8092f",
+          "titre_section": "Cluster-level logging architectures > Using a sidecar container with the logging agent > Streaming sidecar container",
+          "score": 0.8872,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_7f648da2a799_c0002",
+          "document_id": "doc_7f648da2a799",
+          "titre_section": "Node to Control Plane",
+          "score": 0.8866,
+          "pertinent": false
+        }
+      ],
+      "sources": [
+        "doc_afccba196224 :: (introduction)"
+      ]
+    },
+    {
+      "question_id": "cal-29",
+      "type": "ambigue",
+      "langue": "fr",
+      "question": "Comment le kubelet choisit-il le nœud sur lequel placer un nouveau Pod ?",
+      "rang": 5,
+      "rangs_sources": [
+        5
+      ],
+      "score_premier": 0.8578,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_a65a21df7585_c0007",
+          "document_id": "doc_a65a21df7585",
+          "titre_section": "Non-Template Pod acquisitions",
+          "score": 0.8578,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_c8a9ec85ae5a_c0004",
+          "document_id": "doc_c8a9ec85ae5a",
+          "titre_section": "nodeSelector",
+          "score": 0.8537,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_38341aa66e9e_c0062",
+          "document_id": "doc_38341aa66e9e",
+          "titre_section": "Advanced usage > Specifying your own Pod selector",
+          "score": 0.851,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_cbc36d3260c9_c0012",
+          "document_id": "doc_cbc36d3260c9",
+          "titre_section": "Updating a DaemonSet",
+          "score": 0.8502,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_a3289ad80b90_c0004",
+          "document_id": "doc_a3289ad80b90",
+          "titre_section": "kube-scheduler > Node selection in kube-scheduler",
+          "score": 0.85,
+          "pertinent": true
+        }
+      ],
+      "sources": [
+        "doc_a3289ad80b90 :: kube-scheduler"
+      ]
+    },
+    {
+      "question_id": "cal-30",
+      "type": "ambigue",
+      "langue": "en",
+      "question": "How do I live-migrate a running Pod to another node without restarting it?",
+      "rang": null,
+      "rangs_sources": [
+        null
+      ],
+      "score_premier": 0.8902,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_718b844c12c5_c0002",
+          "document_id": "doc_718b844c12c5",
+          "titre_section": "Pod lifetime",
+          "score": 0.8902,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_8d7b9847187b_c0026",
+          "document_id": "doc_8d7b9847187b",
+          "titre_section": "Pre-scheduled Pods",
+          "score": 0.8869,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_9fe43833e202_c0046",
+          "document_id": "doc_9fe43833e202",
+          "titre_section": "Persistent Volumes > Node Affinity > Updates to node affinity",
+          "score": 0.8862,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_38341aa66e9e_c0068",
+          "document_id": "doc_38341aa66e9e",
+          "titre_section": "Alternatives > Bare Pods",
+          "score": 0.886,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_718b844c12c5_c0070",
+          "document_id": "doc_718b844c12c5",
+          "titre_section": "Pod behavior during kubelet restarts > Detection of kubelet restarts",
+          "score": 0.884,
+          "pertinent": false
+        }
+      ],
+      "sources": [
+        "doc_718b844c12c5 :: Pod lifetime > Pods and fault recovery"
+      ]
+    }
+  ]
+}

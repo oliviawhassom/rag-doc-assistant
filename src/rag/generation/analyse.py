@@ -159,17 +159,19 @@ def phrases_factuelles(texte: str) -> list[tuple[str, tuple[int, ...]]]:
             fusionnees[-1] += " " + phrase
         else:
             fusionnees.append(phrase)
-    # « … exposed to Containers: `PostStart` and `PreStop`. [4] » : la fin courte d'une
-    # phrase coupée au deux-points, et qui porte la citation, lui est rattachée (D28).
+    # « … exposed to Containers: `PostStart` and `PreStop`. [4] » (D28) ou « … supports
+    # three modes for namespaces: `enforce`, `audit`, and `warn` [1][2]. » (D32) : une
+    # phrase coupée au deux-points, sans citation, est recollée à sa suite si celle-ci
+    # porte la citation. Les éléments de liste (« - … ») restent à part.
     recollees: list[str] = []
     for phrase in fusionnees:
-        reste = _CITATION.sub(" ", phrase)
-        suite_courte = (
-            _CITATION.search(phrase) is not None
-            and len(reste.split()) < MOTS_MINIMUM_FACTUELLE
-            and not reste.lstrip().startswith(("-", "*"))
-        )
-        if recollees and suite_courte and recollees[-1].endswith(":"):
+        if (
+            recollees
+            and recollees[-1].endswith(":")
+            and _CITATION.search(recollees[-1]) is None
+            and _CITATION.search(phrase) is not None
+            and not phrase.lstrip().startswith(("-", "*"))
+        ):
             recollees[-1] += " " + phrase
         else:
             recollees.append(phrase)

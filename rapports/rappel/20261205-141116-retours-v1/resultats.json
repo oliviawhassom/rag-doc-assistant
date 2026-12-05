@@ -1,0 +1,170 @@
+{
+  "contexte": {
+    "jeu": "retours-v1",
+    "chemin_jeu": "data/jeux/retours-v1.jsonl",
+    "empreinte_jeu": "e49d5f369838858660f0b857d59f05c815378a6f0e8829354c112590ee6c7498",
+    "nb_questions": 2,
+    "date": "2026-12-05T14:11:16",
+    "index": "intfloat/multilingual-e5-small 614241f622",
+    "decoupage": "taille_fixe-256-32-2c3c46d0"
+  },
+  "ks": [
+    5
+  ],
+  "global": {
+    "questions": 2,
+    "recall@5": 1.0,
+    "trouvees@5": 2,
+    "mrr@5": 0.625
+  },
+  "par_langue": {
+    "en": {
+      "questions": 1,
+      "recall@5": 1.0,
+      "trouvees@5": 1,
+      "mrr@5": 0.25
+    },
+    "fr": {
+      "questions": 1,
+      "recall@5": 1.0,
+      "trouvees@5": 1,
+      "mrr@5": 1.0
+    }
+  },
+  "par_type": {
+    "un_passage": {
+      "questions": 2,
+      "recall@5": 1.0,
+      "trouvees@5": 2,
+      "mrr@5": 0.625
+    }
+  },
+  "sans_reponse": 0,
+  "score_premier": {
+    "avec_reponse": {
+      "n": 2,
+      "min": 0.8835,
+      "mediane": 0.8915,
+      "max": 0.8995
+    },
+    "sans_reponse": null
+  },
+  "details": [
+    {
+      "question_id": "retour-01",
+      "type": "un_passage",
+      "langue": "en",
+      "question": "What is Kubernetes and what problem does it solve?",
+      "rang": 4,
+      "rangs_sources": [
+        4,
+        null
+      ],
+      "score_premier": 0.8995,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_00ca113e3b15_c0008",
+          "document_id": "doc_00ca113e3b15",
+          "titre_section": "Infrastructure",
+          "score": 0.8995,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_f6085aaac222_c0000",
+          "document_id": "doc_f6085aaac222",
+          "titre_section": "(introduction)",
+          "score": 0.8961,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_57da3db16f0e_c0004",
+          "document_id": "doc_57da3db16f0e",
+          "titre_section": "What Kubernetes is not",
+          "score": 0.892,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_57da3db16f0e_c0000",
+          "document_id": "doc_57da3db16f0e",
+          "titre_section": "(introduction)",
+          "score": 0.8901,
+          "pertinent": true
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_b76ea992ac2c_c0004",
+          "document_id": "doc_b76ea992ac2c",
+          "titre_section": "Securing a cluster",
+          "score": 0.8895,
+          "pertinent": false
+        }
+      ],
+      "sources": [
+        "doc_57da3db16f0e :: (introduction)",
+        "doc_57da3db16f0e :: Why you need Kubernetes and what it can do"
+      ]
+    },
+    {
+      "question_id": "retour-02",
+      "type": "un_passage",
+      "langue": "fr",
+      "question": "Qu'est-ce que Kubernetes et à quoi sert-il ?",
+      "rang": 1,
+      "rangs_sources": [
+        1,
+        null
+      ],
+      "score_premier": 0.8835,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_57da3db16f0e_c0000",
+          "document_id": "doc_57da3db16f0e",
+          "titre_section": "(introduction)",
+          "score": 0.8835,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_00640b33ddd6_c0000",
+          "document_id": "doc_00640b33ddd6",
+          "titre_section": "(introduction)",
+          "score": 0.8744,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_00ca113e3b15_c0008",
+          "document_id": "doc_00ca113e3b15",
+          "titre_section": "Infrastructure",
+          "score": 0.8726,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_1ddb2aa884aa_c0002",
+          "document_id": "doc_1ddb2aa884aa",
+          "titre_section": "Operators in Kubernetes",
+          "score": 0.8714,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_12051903c398_c0000",
+          "document_id": "doc_12051903c398",
+          "titre_section": "(introduction)",
+          "score": 0.8712,
+          "pertinent": false
+        }
+      ],
+      "sources": [
+        "doc_57da3db16f0e :: (introduction)",
+        "doc_57da3db16f0e :: Why you need Kubernetes and what it can do"
+      ]
+    }
+  ]
+}
