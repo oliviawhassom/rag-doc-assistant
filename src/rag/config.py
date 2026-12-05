@@ -160,6 +160,9 @@ class GenerationConfig(_StrictModel):
     keep_alive: str = "30m"
     version_prompt: str = "p2"  # D21
     langue_defaut: Literal["fr", "en"] = "fr"
+    # D35 : « retirer » enlève de la réponse les phrases factuelles sans citation, si au
+    # moins une phrase citée reste ; « garder » les laisse (signalées dans les contrôles).
+    phrases_sans_citation: Literal["garder", "retirer"] = "garder"
 
     def options_ollama(self) -> dict[str, object]:
         options: dict[str, object] = {

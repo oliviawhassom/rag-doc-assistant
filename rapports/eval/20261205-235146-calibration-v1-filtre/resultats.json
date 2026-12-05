@@ -1,0 +1,3666 @@
+{
+  "contexte": {
+    "jeu": "calibration-v1",
+    "chemin_jeu": "data/jeux/calibration-v1.jsonl",
+    "empreinte_jeu": "45106695ab0e6d288e59ebbd1ce9fca7e253a2d2c1746b53c8031a525f5f6dcb",
+    "nb_questions": 30,
+    "date": "2026-12-05T23:51:46",
+    "commit": "e9aef10",
+    "graine": 42,
+    "chemin_config": "configs/experiences/prompt-p3-filtre.yaml",
+    "version_config": "v0.1",
+    "configuration": {
+      "version": "v0.1",
+      "stockage": {
+        "dossier": "store"
+      },
+      "ingestion": {
+        "extensions_acceptees": [
+          ".pdf",
+          ".txt",
+          ".md"
+        ],
+        "taille_max_mo": 50.0,
+        "min_caracteres_par_page": 20,
+        "nettoyage": {
+          "entetes_pieds": true,
+          "lignes_bord": 2,
+          "seuil_repetition": 0.5,
+          "min_pages_detection": 3,
+          "cesures": true,
+          "markdown_hugo": true,
+          "variables_hugo": {
+            "currentVersion": "1.35",
+            "latestVersion": "1.35",
+            "currentPatchVersion": "1.35.0",
+            "version": "v1.35"
+          }
+        }
+      },
+      "decoupage": {
+        "strategie": "taille_fixe",
+        "taille": 256,
+        "chevauchement": 32,
+        "tokenizer": {
+          "modele": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+        },
+        "sections_exclues": [
+          "What's next"
+        ],
+        "contexte_section": true
+      },
+      "embeddings": {
+        "modele": "intfloat/multilingual-e5-small",
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "prefixe_requete": "query: ",
+        "prefixe_passage": "passage: ",
+        "normaliser": true,
+        "taille_lot": 32
+      },
+      "recherche": {
+        "k": 5,
+        "seuil_abstention": 0.8,
+        "question_max_caracteres": 1000
+      },
+      "generation": {
+        "fournisseur": "ollama",
+        "mode_local": true,
+        "modele": "qwen3.5:4b",
+        "empreinte_attendue": "sha256:d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "url": "http://localhost:11434",
+        "num_ctx": 16384,
+        "num_predict": 512,
+        "marge_gabarit": 256,
+        "temperature": 0.0,
+        "seed": 42,
+        "num_gpu": 0,
+        "num_thread": null,
+        "reflexion": false,
+        "delai_s": 120.0,
+        "keep_alive": "30m",
+        "version_prompt": "p3",
+        "langue_defaut": "fr",
+        "phrases_sans_citation": "retirer"
+      },
+      "journalisation": {
+        "actif": true,
+        "fichier": "journal/requetes.jsonl"
+      }
+    },
+    "k": 5,
+    "seuil_abstention": 0.8,
+    "modele": "qwen3.5:4b",
+    "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "version_ollama": "0.40.16",
+    "version_prompt": "p3",
+    "empreinte_systeme": "5ee4e70589c983c717c63770da35c6349a63423e28cddde8bdbff1815acedc59",
+    "empreinte_gabarit": "28f6b26970e259e49da273c94542371cb51fe2cfb22c9d222d4e770a16245b11",
+    "embeddings": "intfloat/multilingual-e5-small@614241f622",
+    "decoupage": "taille_fixe-256-32-2c3c46d0",
+    "rejeu": {
+      "source": "20261205-235146-calibration-v1",
+      "filtre": "phrases_sans_citation: retirer (D35)"
+    }
+  },
+  "chauffe": {
+    "duree_s": 21.376,
+    "chargement_s": 0.008
+  },
+  "details": [
+    {
+      "question_id": "cal-01",
+      "type": "un_passage",
+      "langue": "en",
+      "question": "What does the Forbid concurrency policy do in a CronJob?",
+      "rang": 1,
+      "rangs_sources": [
+        1
+      ],
+      "sources": [
+        "doc_1c6d72a8c480 :: Writing a CronJob spec > Concurrency policy"
+      ],
+      "score_premier": 0.8847,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_1c6d72a8c480_c0008",
+          "document_id": "doc_1c6d72a8c480",
+          "titre_section": "Writing a CronJob spec > Concurrency policy",
+          "score": 0.8847,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_1c6d72a8c480_c0016",
+          "document_id": "doc_1c6d72a8c480",
+          "titre_section": "CronJob limitations > Job creation",
+          "score": 0.8456,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_1c6d72a8c480_c0015",
+          "document_id": "doc_1c6d72a8c480",
+          "titre_section": "CronJob limitations > Job creation",
+          "score": 0.8387,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_1c6d72a8c480_c0014",
+          "document_id": "doc_1c6d72a8c480",
+          "titre_section": "CronJob limitations > Job creation",
+          "score": 0.8387,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_1c6d72a8c480_c0000",
+          "document_id": "doc_1c6d72a8c480",
+          "titre_section": "(introduction)",
+          "score": 0.8369,
+          "pertinent": false
+        }
+      ],
+      "statut_llm": "repondu",
+      "reponse": "If it is time for a new Job run and the previous Job run hasn't finished yet, the CronJob skips the new Job run [cron-jobs.md, Writing a CronJob spec > Concurrency policy]. When the previous Job run finishes, `.spec.startingDeadlineSeconds` is still taken into account and may result in a new Job run [cron-jobs.md, Writing a CronJob spec > Concurrency policy].",
+      "raison_abstention": null,
+      "erreur": null,
+      "citations": [
+        {
+          "numero": 1,
+          "document_id": "doc_1c6d72a8c480",
+          "nom_fichier": "cron-jobs.md",
+          "section": "Writing a CronJob spec > Concurrency policy",
+          "page": 1,
+          "passage_id": "doc_1c6d72a8c480_c0008",
+          "extrait": "The `.spec.concurrencyPolicy` field is also optional. It specifies how to treat concurrent executions of a Job that is created by this CronJob. The spec may specify only one of the following concurrency policies: * `Allow` (default): The CronJob allows concurrently running Jobs * `Forbid`: The CronJ…"
+        }
+      ],
+      "textes_cites": {
+        "1": "The `.spec.concurrencyPolicy` field is also optional.\nIt specifies how to treat concurrent executions of a Job that is created by this CronJob.\nThe spec may specify only one of the following concurrency policies:\n\n* `Allow` (default): The CronJob allows concurrently running Jobs\n* `Forbid`: The CronJob does not allow concurrent runs; if it is time for a new Job run and the\n  previous Job run hasn't finished yet, the CronJob skips the new Job run. Also note that when the\n  previous Job run finishes, `.spec.startingDeadlineSeconds` is still taken into account and may\n  result in a new Job run.\n* `Replace`: If it is time for a new Job run and the previous Job run hasn't finished yet, the\n  CronJob replaces the currently running Job run with a new Job run\n\nNote that concurrency policy only applies to the Jobs created by the same CronJob.\nIf there are multiple CronJobs, their respective Jobs are always allowed to run concurrently."
+      },
+      "controles": {
+        "citations_valides": 1,
+        "citations_invalides": [],
+        "phrases_sans_citation": [],
+        "tronquee": false,
+        "phrases_retirees": [
+          "The `Forbid` concurrency policy prevents concurrent runs of Jobs created by the same CronJob."
+        ]
+      },
+      "langue_reponse": "en",
+      "phrases_hors_langue": [],
+      "affirmations": [
+        {
+          "numero": 1,
+          "phrase": "If it is time for a new Job run and the previous Job run hasn't finished yet, the CronJob skips the new Job run [1].",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "numero": 2,
+          "phrase": "When the previous Job run finishes, `.spec.startingDeadlineSeconds` is still taken into account and may result in a new Job run [1].",
+          "cite": [
+            1
+          ]
+        }
+      ],
+      "latence_ms": 19339,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 19338
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1669,
+        "tokens_generes": 80,
+        "duree_s": 19.338,
+        "durees_ollama_s": {
+          "chargement": 0.011,
+          "lecture_prompt": 12.088,
+          "generation": 5.115
+        },
+        "premier_mot_s": 14.222,
+        "fin": "stop",
+        "texte_brut": "The `Forbid` concurrency policy prevents concurrent runs of Jobs created by the same CronJob. If it is time for a new Job run and the previous Job run hasn't finished yet, the CronJob skips the new Job run [1]. When the previous Job run finishes, `.spec.startingDeadlineSeconds` is still taken into account and may result in a new Job run [1].",
+        "texte_retenu": "If it is time for a new Job run and the previous Job run hasn't finished yet, the CronJob skips the new Job run [1]. When the previous Job run finishes, `.spec.startingDeadlineSeconds` is still taken into account and may result in a new Job run [1]."
+      }
+    },
+    {
+      "question_id": "cal-02",
+      "type": "un_passage",
+      "langue": "en",
+      "question": "What is the default value of backoffLimit for a Job?",
+      "rang": 4,
+      "rangs_sources": [
+        4
+      ],
+      "sources": [
+        "doc_38341aa66e9e :: Handling Pod and container failures > Pod backoff failure policy"
+      ],
+      "score_premier": 0.8743,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_38341aa66e9e_c0040",
+          "document_id": "doc_38341aa66e9e",
+          "titre_section": "Job termination and cleanup",
+          "score": 0.8743,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_38341aa66e9e_c0026",
+          "document_id": "doc_38341aa66e9e",
+          "titre_section": "Handling Pod and container failures > Backoff limit per index",
+          "score": 0.8625,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_38341aa66e9e_c0039",
+          "document_id": "doc_38341aa66e9e",
+          "titre_section": "Job termination and cleanup",
+          "score": 0.8614,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_38341aa66e9e_c0023",
+          "document_id": "doc_38341aa66e9e",
+          "titre_section": "Handling Pod and container failures > Pod backoff failure policy",
+          "score": 0.8609,
+          "pertinent": true
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_38341aa66e9e_c0025",
+          "document_id": "doc_38341aa66e9e",
+          "titre_section": "Handling Pod and container failures > Backoff limit per index",
+          "score": 0.8591,
+          "pertinent": false
+        }
+      ],
+      "statut_llm": "repondu",
+      "reponse": "The default value of `backoffLimit` for a Job is 6 [job.md, Handling Pod and container failures > Pod backoff failure policy].",
+      "raison_abstention": null,
+      "erreur": null,
+      "citations": [
+        {
+          "numero": 4,
+          "document_id": "doc_38341aa66e9e",
+          "nom_fichier": "job.md",
+          "section": "Handling Pod and container failures > Pod backoff failure policy",
+          "page": 1,
+          "passage_id": "doc_38341aa66e9e_c0023",
+          "extrait": "There are situations where you want to fail a Job after some amount of retries due to a logical error in configuration etc. To do so, set `.spec.backoffLimit` to specify the number of retries before considering a Job as failed. The `.spec.backoffLimit` is set by default to 6, unless the backoff limi…"
+        }
+      ],
+      "textes_cites": {
+        "4": "There are situations where you want to fail a Job after some amount of retries\ndue to a logical error in configuration etc.\nTo do so, set `.spec.backoffLimit` to specify the number of retries before\nconsidering a Job as failed.\n\nThe `.spec.backoffLimit` is set by default to 6, unless the\nbackoff limit per index (only Indexed Job) is specified.\nWhen `.spec.backoffLimitPerIndex` is specified, then `.spec.backoffLimit` defaults\nto 2147483647 (MaxInt32).\n\nFailed Pods associated with the Job are recreated by the Job controller with an\nexponential back-off delay (10s, 20s, 40s ...) capped at six minutes.\n\nThe number of retries is calculated in two ways:\n\n- The number of Pods with `.status.phase = \"Failed\"`.\n- When using `restartPolicy = \"OnFailure\"`, the number of retries in all the\n  containers of Pods with `.status.phase` equal to `Pending` or `Running`.\n\nIf either of the calcula"
+      },
+      "controles": {
+        "citations_valides": 1,
+        "citations_invalides": [],
+        "phrases_sans_citation": [],
+        "tronquee": false,
+        "phrases_retirees": []
+      },
+      "langue_reponse": "en",
+      "phrases_hors_langue": [],
+      "affirmations": [
+        {
+          "numero": 1,
+          "phrase": "The default value of `backoffLimit` for a Job is 6 [4].",
+          "cite": [
+            4
+          ]
+        }
+      ],
+      "latence_ms": 15076,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 15076
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1655,
+        "tokens_generes": 19,
+        "duree_s": 15.075,
+        "durees_ollama_s": {
+          "chargement": 0.022,
+          "lecture_prompt": 11.811,
+          "generation": 1.101
+        },
+        "premier_mot_s": 13.974,
+        "fin": "stop",
+        "texte_brut": "The default value of `backoffLimit` for a Job is 6 [4]."
+      }
+    },
+    {
+      "question_id": "cal-03",
+      "type": "un_passage",
+      "langue": "fr",
+      "question": "Comment faire supprimer automatiquement un Job terminé au bout d'un certain temps ?",
+      "rang": 1,
+      "rangs_sources": [
+        1,
+        3
+      ],
+      "sources": [
+        "doc_ce1f476bd9bc :: Cleanup for finished Jobs",
+        "doc_38341aa66e9e :: Clean up finished jobs automatically > TTL mechanism for finished Jobs"
+      ],
+      "score_premier": 0.8652,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_ce1f476bd9bc_c0002",
+          "document_id": "doc_ce1f476bd9bc",
+          "titre_section": "Cleanup for finished Jobs",
+          "score": 0.8652,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_ce1f476bd9bc_c0001",
+          "document_id": "doc_ce1f476bd9bc",
+          "titre_section": "Cleanup for finished Jobs",
+          "score": 0.8646,
+          "pertinent": true
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_38341aa66e9e_c0047",
+          "document_id": "doc_38341aa66e9e",
+          "titre_section": "Clean up finished jobs automatically > TTL mechanism for finished Jobs",
+          "score": 0.8617,
+          "pertinent": true
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_38341aa66e9e_c0039",
+          "document_id": "doc_38341aa66e9e",
+          "titre_section": "Job termination and cleanup",
+          "score": 0.8586,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_38341aa66e9e_c0044",
+          "document_id": "doc_38341aa66e9e",
+          "titre_section": "Job termination and cleanup > Termination of Job pods",
+          "score": 0.8575,
+          "pertinent": false
+        }
+      ],
+      "statut_llm": "repondu",
+      "reponse": "Pour supprimer automatiquement un Job terminé après un certain temps, vous pouvez spécifier le champ `.spec.ttlSecondsAfterFinished` dans le manifeste du Job [ttlafterfinished.md, Cleanup for finished Jobs].  \nVous pouvez également définir manuellement ce champ sur des Jobs déjà terminés pour les rendre éligibles à la suppression [ttlafterfinished.md, Cleanup for finished Jobs].  \nUne autre option consiste à utiliser un webhook d'admission mutant pour définir ce champ dynamiquement au moment de la création du Job [ttlafterfinished.md, Cleanup for finished Jobs].  \nIl est aussi possible d'utiliser un webhook d'admission mutant pour définir le champ après la fin du Job, en choisissant des valeurs de TTL différentes selon l'état ou les étiquettes du Job [ttlafterfinished.md, Cleanup for finished Jobs].",
+      "raison_abstention": null,
+      "erreur": null,
+      "citations": [
+        {
+          "numero": 1,
+          "document_id": "doc_ce1f476bd9bc",
+          "nom_fichier": "ttlafterfinished.md",
+          "section": "Cleanup for finished Jobs",
+          "page": 1,
+          "passage_id": "doc_ce1f476bd9bc_c0002",
+          "extrait": ". Here are some examples for setting the `.spec.ttlSecondsAfterFinished` field of a Job: * Specify this field in the Job manifest, so that a Job can be cleaned up automatically some time after it finishes. * Manually set this field of existing, already finished Jobs, so that they become eligible for…"
+        }
+      ],
+      "textes_cites": {
+        "1": ". Here are some examples for setting the\n`.spec.ttlSecondsAfterFinished` field of a Job:\n\n* Specify this field in the Job manifest, so that a Job can be cleaned up\n  automatically some time after it finishes.\n* Manually set this field of existing, already finished Jobs, so that they become eligible\n  for cleanup.\n* Use a\n  mutating admission webhook\n  to set this field dynamically at Job creation time. Cluster administrators can\n  use this to enforce a TTL policy for finished jobs.\n* Use a\n  mutating admission webhook\n  to set this field dynamically after the Job has finished, and choose\n  different TTL values based on job status, labels. For this case, the webhook needs\n  to detect changes to the `.status` of the Job and only set a TTL when the Job\n  is being marked as completed.\n* Write your own controller to manage the cleanup TTL for Jobs that match a particular\n  selector."
+      },
+      "controles": {
+        "citations_valides": 1,
+        "citations_invalides": [],
+        "phrases_sans_citation": [],
+        "tronquee": false,
+        "phrases_retirees": []
+      },
+      "langue_reponse": "fr",
+      "phrases_hors_langue": [],
+      "affirmations": [
+        {
+          "numero": 1,
+          "phrase": "Pour supprimer automatiquement un Job terminé après un certain temps, vous pouvez spécifier le champ `.spec.ttlSecondsAfterFinished` dans le manifeste du Job [1].",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "numero": 2,
+          "phrase": "Vous pouvez également définir manuellement ce champ sur des Jobs déjà terminés pour les rendre éligibles à la suppression [1].",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "numero": 3,
+          "phrase": "Une autre option consiste à utiliser un webhook d'admission mutant pour définir ce champ dynamiquement au moment de la création du Job [1].",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "numero": 4,
+          "phrase": "Il est aussi possible d'utiliser un webhook d'admission mutant pour définir le champ après la fin du Job, en choisissant des valeurs de TTL différentes selon l'état ou les étiquettes du Job [1].",
+          "cite": [
+            1
+          ]
+        }
+      ],
+      "latence_ms": 21752,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 21752
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1487,
+        "tokens_generes": 142,
+        "duree_s": 21.751,
+        "durees_ollama_s": {
+          "chargement": 0.02,
+          "lecture_prompt": 10.385,
+          "generation": 9.226
+        },
+        "premier_mot_s": 12.526,
+        "fin": "stop",
+        "texte_brut": "Pour supprimer automatiquement un Job terminé après un certain temps, vous pouvez spécifier le champ `.spec.ttlSecondsAfterFinished` dans le manifeste du Job [1].  \nVous pouvez également définir manuellement ce champ sur des Jobs déjà terminés pour les rendre éligibles à la suppression [1].  \nUne autre option consiste à utiliser un webhook d'admission mutant pour définir ce champ dynamiquement au moment de la création du Job [1].  \nIl est aussi possible d'utiliser un webhook d'admission mutant pour définir le champ après la fin du Job, en choisissant des valeurs de TTL différentes selon l'état ou les étiquettes du Job [1]."
+      }
+    },
+    {
+      "question_id": "cal-04",
+      "type": "un_passage",
+      "langue": "en",
+      "question": "What is the default maxSurge of a Deployment rolling update?",
+      "rang": 1,
+      "rangs_sources": [
+        1
+      ],
+      "sources": [
+        "doc_f014af52f9a8 :: Writing a Deployment Spec > Strategy > Rolling Update Deployment > Max Surge"
+      ],
+      "score_premier": 0.9171,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_f014af52f9a8_c0070",
+          "document_id": "doc_f014af52f9a8",
+          "titre_section": "Writing a Deployment Spec > Strategy > Rolling Update Deployment > Max Surge",
+          "score": 0.9171,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_f014af52f9a8_c0072",
+          "document_id": "doc_f014af52f9a8",
+          "titre_section": "Writing a Deployment Spec > Strategy > Rolling Update Deployment > Max Surge",
+          "score": 0.903,
+          "pertinent": true
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_f014af52f9a8_c0068",
+          "document_id": "doc_f014af52f9a8",
+          "titre_section": "Writing a Deployment Spec > Strategy > Rolling Update Deployment",
+          "score": 0.8984,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_f014af52f9a8_c0071",
+          "document_id": "doc_f014af52f9a8",
+          "titre_section": "Writing a Deployment Spec > Strategy > Rolling Update Deployment > Max Surge",
+          "score": 0.892,
+          "pertinent": true
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_f014af52f9a8_c0069",
+          "document_id": "doc_f014af52f9a8",
+          "titre_section": "Writing a Deployment Spec > Strategy > Rolling Update Deployment > Max Unavailable",
+          "score": 0.8906,
+          "pertinent": false
+        }
+      ],
+      "statut_llm": "repondu",
+      "reponse": "The default value for `.spec.strategy.rollingUpdate.maxSurge` is 25%. [deployment.md, … > Rolling Update Deployment > Max Surge]",
+      "raison_abstention": null,
+      "erreur": null,
+      "citations": [
+        {
+          "numero": 1,
+          "document_id": "doc_f014af52f9a8",
+          "nom_fichier": "deployment.md",
+          "section": "Writing a Deployment Spec > Strategy > Rolling Update Deployment > Max Surge",
+          "page": 1,
+          "passage_id": "doc_f014af52f9a8_c0070",
+          "extrait": "`.spec.strategy.rollingUpdate.maxSurge` is an optional field that specifies the maximum number of Pods that can be created over the desired number of Pods. The value can be an absolute number (for example, 5) or a percentage of desired Pods (for example, 10%). The value cannot be 0 if `maxUnavailabl…"
+        }
+      ],
+      "textes_cites": {
+        "1": "`.spec.strategy.rollingUpdate.maxSurge` is an optional field that specifies the maximum number of Pods\nthat can be created over the desired number of Pods. The value can be an absolute number (for example, 5) or a\npercentage of desired Pods (for example, 10%). The value cannot be 0 if `maxUnavailable` is 0. The absolute number\nis calculated from the percentage by rounding up. The default value is 25%.\n\nFor example, when this value is set to 30%, the new ReplicaSet can be scaled up immediately when the\nrolling update starts, such that the total number of old and new Pods does not exceed 130% of desired\nPods. Once old Pods have been killed, the new ReplicaSet can be scaled up further, ensuring that the\ntotal number of Pods running at any time during the update is at most 130% of desired Pods.\n\nHere are some Rolling Update Deployment examples that use the `maxUnavailable` and `maxSurge`:\n\nMax Unavailable:\n\n ```yaml\napiVersion: apps/v1\nkind: Deploy"
+      },
+      "controles": {
+        "citations_valides": 1,
+        "citations_invalides": [],
+        "phrases_sans_citation": [],
+        "tronquee": false,
+        "phrases_retirees": []
+      },
+      "langue_reponse": "en",
+      "phrases_hors_langue": [],
+      "affirmations": [
+        {
+          "numero": 1,
+          "phrase": "The default value for `.spec.strategy.rollingUpdate.maxSurge` is 25%. [1]",
+          "cite": [
+            1
+          ]
+        }
+      ],
+      "latence_ms": 14003,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 14002
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1491,
+        "tokens_generes": 23,
+        "duree_s": 14.002,
+        "durees_ollama_s": {
+          "chargement": 0.04,
+          "lecture_prompt": 10.448,
+          "generation": 1.35
+        },
+        "premier_mot_s": 12.652,
+        "fin": "stop",
+        "texte_brut": "The default value for `.spec.strategy.rollingUpdate.maxSurge` is 25%. [1]"
+      }
+    },
+    {
+      "question_id": "cal-05",
+      "type": "un_passage",
+      "langue": "en",
+      "question": "What conditions must a Pod meet to be in the Guaranteed QoS class?",
+      "rang": 1,
+      "rangs_sources": [
+        1
+      ],
+      "sources": [
+        "doc_b73809ce5721 :: Quality of Service classes > Guaranteed > Criteria"
+      ],
+      "score_premier": 0.9283,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_b73809ce5721_c0003",
+          "document_id": "doc_b73809ce5721",
+          "titre_section": "Quality of Service classes > Guaranteed > Criteria",
+          "score": 0.9283,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_b73809ce5721_c0005",
+          "document_id": "doc_b73809ce5721",
+          "titre_section": "Quality of Service classes > Burstable > Criteria",
+          "score": 0.9139,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_b73809ce5721_c0002",
+          "document_id": "doc_b73809ce5721",
+          "titre_section": "Quality of Service classes > Guaranteed",
+          "score": 0.8949,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_b73809ce5721_c0001",
+          "document_id": "doc_b73809ce5721",
+          "titre_section": "Quality of Service classes",
+          "score": 0.8917,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_b73809ce5721_c0007",
+          "document_id": "doc_b73809ce5721",
+          "titre_section": "Quality of Service classes > BestEffort > Criteria",
+          "score": 0.8904,
+          "pertinent": false
+        }
+      ],
+      "statut_llm": "repondu",
+      "reponse": "To be given a QoS class of `Guaranteed`, every Container in the Pod must have a memory limit and a memory request, both greater than zero [pod-qos.md, Quality of Service classes > Guaranteed > Criteria]. For every Container in the Pod, the memory limit must equal the memory request [pod-qos.md, Quality of Service classes > Guaranteed > Criteria]. Every Container in the Pod must have a CPU limit and a CPU request, both greater than zero [pod-qos.md, Quality of Service classes > Guaranteed > Criteria]. For every Container in the Pod, the CPU limit must equal the CPU request [pod-qos.md, Quality of Service classes > Guaranteed > Criteria]. Alternatively, if the Pod uses Pod-level resources, it must have a Pod-level memory limit and memory request with equal values [pod-qos.md, Quality of Service classes > Guaranteed > Criteria]. The Pod must also have a Pod-level CPU limit and CPU request with equal values [pod-qos.md, Quality of Service classes > Guaranteed > Criteria].",
+      "raison_abstention": null,
+      "erreur": null,
+      "citations": [
+        {
+          "numero": 1,
+          "document_id": "doc_b73809ce5721",
+          "nom_fichier": "pod-qos.md",
+          "section": "Quality of Service classes > Guaranteed > Criteria",
+          "page": 1,
+          "passage_id": "doc_b73809ce5721_c0003",
+          "extrait": "For a Pod to be given a QoS class of `Guaranteed`: * Every Container in the Pod must have a memory limit and a memory request, both greater than zero. * For every Container in the Pod, the memory limit must equal the memory request. * Every Container in the Pod must have a CPU limit and a CPU reques…"
+        }
+      ],
+      "textes_cites": {
+        "1": "For a Pod to be given a QoS class of `Guaranteed`:\n\n* Every Container in the Pod must have a memory limit and a memory request, both greater than zero.\n* For every Container in the Pod, the memory limit must equal the memory request.\n* Every Container in the Pod must have a CPU limit and a CPU request, both greater than zero.\n* For every Container in the Pod, the CPU limit must equal the CPU request.\n\nIf instead the Pod uses Pod-level resources:\n\n(Feature gate: PodLevelResources)\n\n* The Pod must have a Pod-level memory limit and memory request, and their values must be equal.\n* The Pod must have a Pod-level CPU limit and CPU request, and their values must be equal."
+      },
+      "controles": {
+        "citations_valides": 1,
+        "citations_invalides": [],
+        "phrases_sans_citation": [],
+        "tronquee": false,
+        "phrases_retirees": []
+      },
+      "langue_reponse": "en",
+      "phrases_hors_langue": [],
+      "affirmations": [
+        {
+          "numero": 1,
+          "phrase": "To be given a QoS class of `Guaranteed`, every Container in the Pod must have a memory limit and a memory request, both greater than zero [1].",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "numero": 2,
+          "phrase": "For every Container in the Pod, the memory limit must equal the memory request [1].",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "numero": 3,
+          "phrase": "Every Container in the Pod must have a CPU limit and a CPU request, both greater than zero [1].",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "numero": 4,
+          "phrase": "For every Container in the Pod, the CPU limit must equal the CPU request [1].",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "numero": 5,
+          "phrase": "Alternatively, if the Pod uses Pod-level resources, it must have a Pod-level memory limit and memory request with equal values [1].",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "numero": 6,
+          "phrase": "The Pod must also have a Pod-level CPU limit and CPU request with equal values [1].",
+          "cite": [
+            1
+          ]
+        }
+      ],
+      "latence_ms": 18676,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 18676
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1170,
+        "tokens_generes": 140,
+        "duree_s": 18.676,
+        "durees_ollama_s": {
+          "chargement": 0.011,
+          "lecture_prompt": 7.5,
+          "generation": 9.038
+        },
+        "premier_mot_s": 9.638,
+        "fin": "stop",
+        "texte_brut": "To be given a QoS class of `Guaranteed`, every Container in the Pod must have a memory limit and a memory request, both greater than zero [1]. For every Container in the Pod, the memory limit must equal the memory request [1]. Every Container in the Pod must have a CPU limit and a CPU request, both greater than zero [1]. For every Container in the Pod, the CPU limit must equal the CPU request [1]. Alternatively, if the Pod uses Pod-level resources, it must have a Pod-level memory limit and memory request with equal values [1]. The Pod must also have a Pod-level CPU limit and CPU request with equal values [1]."
+      }
+    },
+    {
+      "question_id": "cal-06",
+      "type": "un_passage",
+      "langue": "fr",
+      "question": "Quand un nœud manque de ressources, dans quel ordre les Pods sont-ils évincés selon leur classe de qualité de service ?",
+      "rang": 1,
+      "rangs_sources": [
+        1
+      ],
+      "sources": [
+        "doc_b73809ce5721 :: Quality of Service classes"
+      ],
+      "score_premier": 0.8589,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_b73809ce5721_c0002",
+          "document_id": "doc_b73809ce5721",
+          "titre_section": "Quality of Service classes > Guaranteed",
+          "score": 0.8589,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_b73809ce5721_c0001",
+          "document_id": "doc_b73809ce5721",
+          "titre_section": "Quality of Service classes",
+          "score": 0.8554,
+          "pertinent": true
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_b73809ce5721_c0000",
+          "document_id": "doc_b73809ce5721",
+          "titre_section": "(introduction)",
+          "score": 0.852,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_b73809ce5721_c0005",
+          "document_id": "doc_b73809ce5721",
+          "titre_section": "Quality of Service classes > Burstable > Criteria",
+          "score": 0.8506,
+          "pertinent": true
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_b73809ce5721_c0006",
+          "document_id": "doc_b73809ce5721",
+          "titre_section": "Quality of Service classes > BestEffort",
+          "score": 0.85,
+          "pertinent": true
+        }
+      ],
+      "statut_llm": "repondu",
+      "reponse": "Lorsqu'un nœud manque de ressources, Kubernetes évicte d'abord les Pods `BestEffort`, puis les Pods `Burstable`, et enfin les Pods `Guaranteed` [pod-qos.md, Quality of Service classes].",
+      "raison_abstention": null,
+      "erreur": null,
+      "citations": [
+        {
+          "numero": 2,
+          "document_id": "doc_b73809ce5721",
+          "nom_fichier": "pod-qos.md",
+          "section": "Quality of Service classes",
+          "page": 1,
+          "passage_id": "doc_b73809ce5721_c0001",
+          "extrait": "Kubernetes classifies the Pods that you run and allocates each Pod into a specific _quality of service (QoS) class_. Kubernetes uses that classification to influence how different pods are handled. Kubernetes does this classification based on the resource requests of the Containers in that Pod, alon…"
+        }
+      ],
+      "textes_cites": {
+        "2": "Kubernetes classifies the Pods that you run and allocates each Pod into a specific\n_quality of service (QoS) class_. Kubernetes uses that classification to influence how different\npods are handled. Kubernetes does this classification based on the\nresource requests\nof the Containers in that Pod, along with\nhow those requests relate to resource limits.\nThis is known as Quality of Service\n(QoS) class. Kubernetes assigns every Pod a QoS class based on the resource requests\nand limits of its component Containers. QoS classes are used by Kubernetes to decide\nwhich Pods to evict from a Node experiencing\nNode Pressure. The possible\nQoS classes are `Guaranteed`, `Burstable`, and `BestEffort`. When a Node runs out of resources,\nKubernetes will first evict `BestEffort` Pods running on that Node, followed by `Burstable` and\nfinally `Guaranteed` Pods. When this eviction is due to resource pressure, only Pods exceeding\nresource requests are candidates for eviction."
+      },
+      "controles": {
+        "citations_valides": 1,
+        "citations_invalides": [],
+        "phrases_sans_citation": [],
+        "tronquee": false,
+        "phrases_retirees": []
+      },
+      "langue_reponse": "fr",
+      "phrases_hors_langue": [],
+      "affirmations": [
+        {
+          "numero": 1,
+          "phrase": "Lorsqu'un nœud manque de ressources, Kubernetes évicte d'abord les Pods `BestEffort`, puis les Pods `Burstable`, et enfin les Pods `Guaranteed` [2].",
+          "cite": [
+            2
+          ]
+        }
+      ],
+      "latence_ms": 11683,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 11683
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1092,
+        "tokens_generes": 45,
+        "duree_s": 11.683,
+        "durees_ollama_s": {
+          "chargement": 0.015,
+          "lecture_prompt": 6.776,
+          "generation": 2.762
+        },
+        "premier_mot_s": 8.92,
+        "fin": "stop",
+        "texte_brut": "Lorsqu'un nœud manque de ressources, Kubernetes évicte d'abord les Pods `BestEffort`, puis les Pods `Burstable`, et enfin les Pods `Guaranteed` [2]."
+      }
+    },
+    {
+      "question_id": "cal-07",
+      "type": "un_passage",
+      "langue": "en",
+      "question": "What happens when a liveness probe fails repeatedly?",
+      "rang": 1,
+      "rangs_sources": [
+        1,
+        3
+      ],
+      "sources": [
+        "doc_da18a380b68b :: Types of probe > Liveness probe",
+        "doc_718b844c12c5 :: Container probes > Types of probe"
+      ],
+      "score_premier": 0.8797,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_da18a380b68b_c0003",
+          "document_id": "doc_da18a380b68b",
+          "titre_section": "Types of probe > Liveness probe",
+          "score": 0.8797,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_da18a380b68b_c0006",
+          "document_id": "doc_da18a380b68b",
+          "titre_section": "When to use each probe > When should you use a liveness probe?",
+          "score": 0.8693,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_718b844c12c5_c0052",
+          "document_id": "doc_718b844c12c5",
+          "titre_section": "Container probes > Types of probe > When should you use a liveness probe?",
+          "score": 0.8654,
+          "pertinent": true
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_718b844c12c5_c0050",
+          "document_id": "doc_718b844c12c5",
+          "titre_section": "Container probes > Types of probe",
+          "score": 0.8596,
+          "pertinent": true
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_da18a380b68b_c0010",
+          "document_id": "doc_da18a380b68b",
+          "titre_section": "Probe results",
+          "score": 0.8537,
+          "pertinent": false
+        }
+      ],
+      "statut_llm": "repondu",
+      "reponse": "If a container fails its liveness probe more times than the configured tolerance, the kubelet restarts that container [liveness-readiness-startup-probes.md, Types of probe > Liveness probe]. For liveness and startup probes, a failure results in the kubelet killing the container and subjecting it to its restart policy [liveness-readiness-startup-probes.md, Probe results]. If you want your container to be killed and restarted if a probe fails, you must specify a `restartPolicy` of `Always` or `OnFailure` [liveness-readiness-startup-probes.md, When to use each probe > When should you use a liveness probe?].",
+      "raison_abstention": null,
+      "erreur": null,
+      "citations": [
+        {
+          "numero": 1,
+          "document_id": "doc_da18a380b68b",
+          "nom_fichier": "liveness-readiness-startup-probes.md",
+          "section": "Types of probe > Liveness probe",
+          "page": 1,
+          "passage_id": "doc_da18a380b68b_c0003",
+          "extrait": "Liveness probes determine when to restart a container. For example, liveness probes could catch a deadlock, where an application is running, but unable to make progress. Restarting a container in such a state can help to make the application more available despite bugs. If a container fails its live…"
+        },
+        {
+          "numero": 5,
+          "document_id": "doc_da18a380b68b",
+          "nom_fichier": "liveness-readiness-startup-probes.md",
+          "section": "Probe results",
+          "page": 1,
+          "passage_id": "doc_da18a380b68b_c0010",
+          "extrait": "The kubelet evaluates the result of each probe execution and takes action accordingly. Each probe has one of three results: `Success` : The container passed the diagnostic. `Failure` : The container failed the diagnostic. For liveness and startup probes, the kubelet kills the container, and the cont…"
+        },
+        {
+          "numero": 2,
+          "document_id": "doc_da18a380b68b",
+          "nom_fichier": "liveness-readiness-startup-probes.md",
+          "section": "When to use each probe > When should you use a liveness probe?",
+          "page": 1,
+          "passage_id": "doc_da18a380b68b_c0006",
+          "extrait": "If the process in your container is able to crash on its own whenever it encounters an issue or becomes unhealthy, you do not necessarily need a liveness probe; the kubelet will automatically perform the correct action in accordance with the Pod's `restartPolicy`. If you'd like your container to be …"
+        }
+      ],
+      "textes_cites": {
+        "1": "Liveness probes determine when to restart a container.\nFor example, liveness probes could catch a deadlock, where an application is\nrunning, but unable to make progress. Restarting a container in such a state\ncan help to make the application more available despite bugs.\n\nIf a container fails its liveness probe more times than the configured tolerance,\nthe kubelet restarts that container.\nLiveness probes do not wait for readiness probes to succeed. If you want to\nwait before executing a liveness probe, you can either define\n`initialDelaySeconds` or use a startup probe.\n\nCaution:\nLiveness probes can be a powerful way to recover from application failures,\nbut they should be used with caution.\nLiveness probes must be configured carefully to ensure that they truly indicate\nunrecoverable application failure, for example a deadlock.\n\nIncorrect implementation of liveness probes can lead to cascading failures.\nThis results in restarting of container under high load; failed client requests\nas your application became less scalable; and increased workload on remaining\npods due to some failed pods. Understand the difference between liveness and\nreadiness probes and when to apply them for your app.",
+        "5": "The kubelet evaluates the result of each probe execution and takes action\naccordingly. Each probe has one of three results:\n\n`Success`\n: The container passed the diagnostic.\n\n`Failure`\n: The container failed the diagnostic. For liveness and startup probes, the\n  kubelet kills the container, and the container is subjected to its\n  restart policy.\n  For readiness probes, the kubelet marks the container as not ready, and the\n  Pod stops receiving traffic from matching Services.\n\n`Unknown`\n: The diagnostic failed (no action should be taken, and the kubelet will make\n  further checks).\n\nIf a container does not provide a particular probe, the kubelet always\nconsiders the result as `Success`. For readiness probes specifically,\nthe result is considered `Failure` before the initial delay.",
+        "2": "If the process in your container is able to crash on its own whenever it\nencounters an issue or becomes unhealthy, you do not necessarily need a liveness\nprobe; the kubelet will automatically perform the correct action in accordance\nwith the Pod's `restartPolicy`.\n\nIf you'd like your container to be killed and restarted if a probe fails, then\nspecify a liveness probe, and specify a `restartPolicy` of `Always` or\n`OnFailure`.\n\nA common pattern for liveness probes is to use the same low-cost HTTP endpoint\nas for readiness probes, but with a higher `failureThreshold`. This ensures\nthat the pod is observed as not-ready for some period of time before it is hard\nkilled."
+      },
+      "controles": {
+        "citations_valides": 3,
+        "citations_invalides": [],
+        "phrases_sans_citation": [],
+        "tronquee": false,
+        "phrases_retirees": []
+      },
+      "langue_reponse": "en",
+      "phrases_hors_langue": [],
+      "affirmations": [
+        {
+          "numero": 1,
+          "phrase": "If a container fails its liveness probe more times than the configured tolerance, the kubelet restarts that container [1].",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "numero": 2,
+          "phrase": "For liveness and startup probes, a failure results in the kubelet killing the container and subjecting it to its restart policy [5].",
+          "cite": [
+            5
+          ]
+        },
+        {
+          "numero": 3,
+          "phrase": "If you want your container to be killed and restarted if a probe fails, you must specify a `restartPolicy` of `Always` or `OnFailure` [2].",
+          "cite": [
+            2
+          ]
+        }
+      ],
+      "latence_ms": 17683,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 17683
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1417,
+        "tokens_generes": 89,
+        "duree_s": 17.683,
+        "durees_ollama_s": {
+          "chargement": 0.011,
+          "lecture_prompt": 9.924,
+          "generation": 5.648
+        },
+        "premier_mot_s": 12.035,
+        "fin": "stop",
+        "texte_brut": "If a container fails its liveness probe more times than the configured tolerance, the kubelet restarts that container [1]. For liveness and startup probes, a failure results in the kubelet killing the container and subjecting it to its restart policy [5]. If you want your container to be killed and restarted if a probe fails, you must specify a `restartPolicy` of `Always` or `OnFailure` [2]."
+      }
+    },
+    {
+      "question_id": "cal-08",
+      "type": "un_passage",
+      "langue": "en",
+      "question": "Which namespaces exist in a new Kubernetes cluster?",
+      "rang": 1,
+      "rangs_sources": [
+        1
+      ],
+      "sources": [
+        "doc_d508008559fa :: Initial namespaces"
+      ],
+      "score_premier": 0.9159,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_d508008559fa_c0002",
+          "document_id": "doc_d508008559fa",
+          "titre_section": "Initial namespaces",
+          "score": 0.9159,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_d508008559fa_c0000",
+          "document_id": "doc_d508008559fa",
+          "titre_section": "(introduction)",
+          "score": 0.9068,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_d508008559fa_c0008",
+          "document_id": "doc_d508008559fa",
+          "titre_section": "Not all objects are in a namespace",
+          "score": 0.9,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_d508008559fa_c0004",
+          "document_id": "doc_d508008559fa",
+          "titre_section": "Working with Namespaces > Viewing namespaces",
+          "score": 0.898,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_9fe43833e202_c0074",
+          "document_id": "doc_9fe43833e202",
+          "titre_section": "Cross namespace data sources",
+          "score": 0.8892,
+          "pertinent": false
+        }
+      ],
+      "statut_llm": "repondu",
+      "reponse": "A new Kubernetes cluster starts with four initial namespaces: `default`, `kube-node-lease`, `kube-public`, and `kube-system` [namespaces.md, Initial namespaces]. The `default` namespace allows users to start using the cluster without first creating a namespace [namespaces.md, Initial namespaces]. The `kube-node-lease` namespace holds Lease objects associated with each node [namespaces.md, Initial namespaces]. The `kube-public` namespace is readable by all clients, including those not authenticated [namespaces.md, Initial namespaces]. The `kube-system` namespace contains objects created by the Kubernetes system [namespaces.md, Initial namespaces].",
+      "raison_abstention": null,
+      "erreur": null,
+      "citations": [
+        {
+          "numero": 1,
+          "document_id": "doc_d508008559fa",
+          "nom_fichier": "namespaces.md",
+          "section": "Initial namespaces",
+          "page": 1,
+          "passage_id": "doc_d508008559fa_c0002",
+          "extrait": "Kubernetes starts with four initial namespaces: `default` : Kubernetes includes this namespace so that you can start using your new cluster without first creating a namespace. `kube-node-lease` : This namespace holds Lease objects associated with each node. Node leases allow the kubelet to send hear…"
+        }
+      ],
+      "textes_cites": {
+        "1": "Kubernetes starts with four initial namespaces:\n\n`default`\n: Kubernetes includes this namespace so that you can start using your new cluster without first creating a namespace.\n\n`kube-node-lease`\n: This namespace holds Lease objects associated with each node. Node leases allow the kubelet to send heartbeats so that the control plane can detect node failure.\n\n`kube-public`\n: This namespace is readable by *all* clients (including those not authenticated). This namespace is mostly reserved for cluster usage, in case that some resources should be visible and readable publicly throughout the whole cluster. The public aspect of this namespace is only a convention, not a requirement.\n\n`kube-system`\n: The namespace for objects created by the Kubernetes system."
+      },
+      "controles": {
+        "citations_valides": 1,
+        "citations_invalides": [],
+        "phrases_sans_citation": [],
+        "tronquee": false,
+        "phrases_retirees": []
+      },
+      "langue_reponse": "en",
+      "phrases_hors_langue": [],
+      "affirmations": [
+        {
+          "numero": 1,
+          "phrase": "A new Kubernetes cluster starts with four initial namespaces: `default`, `kube-node-lease`, `kube-public`, and `kube-system` [1].",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "numero": 2,
+          "phrase": "The `default` namespace allows users to start using the cluster without first creating a namespace [1].",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "numero": 3,
+          "phrase": "The `kube-node-lease` namespace holds Lease objects associated with each node [1].",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "numero": 4,
+          "phrase": "The `kube-public` namespace is readable by all clients, including those not authenticated [1].",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "numero": 5,
+          "phrase": "The `kube-system` namespace contains objects created by the Kubernetes system [1].",
+          "cite": [
+            1
+          ]
+        }
+      ],
+      "latence_ms": 15766,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 15766
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1110,
+        "tokens_generes": 105,
+        "duree_s": 15.766,
+        "durees_ollama_s": {
+          "chargement": 0.013,
+          "lecture_prompt": 6.928,
+          "generation": 6.643
+        },
+        "premier_mot_s": 9.122,
+        "fin": "stop",
+        "texte_brut": "A new Kubernetes cluster starts with four initial namespaces: `default`, `kube-node-lease`, `kube-public`, and `kube-system` [1]. The `default` namespace allows users to start using the cluster without first creating a namespace [1]. The `kube-node-lease` namespace holds Lease objects associated with each node [1]. The `kube-public` namespace is readable by all clients, including those not authenticated [1]. The `kube-system` namespace contains objects created by the Kubernetes system [1]."
+      }
+    },
+    {
+      "question_id": "cal-09",
+      "type": "un_passage",
+      "langue": "en",
+      "question": "How long can the name part of a label key be?",
+      "rang": 1,
+      "rangs_sources": [
+        1
+      ],
+      "sources": [
+        "doc_f1761665a0c7 :: Syntax and character set"
+      ],
+      "score_premier": 0.8642,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_f1761665a0c7_c0003",
+          "document_id": "doc_f1761665a0c7",
+          "titre_section": "Syntax and character set",
+          "score": 0.8642,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_5448c945810f_c0004",
+          "document_id": "doc_5448c945810f",
+          "titre_section": "Names > RFC 1035 Label Names",
+          "score": 0.8553,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_f1761665a0c7_c0002",
+          "document_id": "doc_f1761665a0c7",
+          "titre_section": "Motivation",
+          "score": 0.8507,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_f61e8003e0b2_c0004",
+          "document_id": "doc_f61e8003e0b2",
+          "titre_section": "Syntax and character set",
+          "score": 0.847,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_9876c9a31f18_c0001",
+          "document_id": "doc_9876c9a31f18",
+          "titre_section": "Labels",
+          "score": 0.8451,
+          "pertinent": false
+        }
+      ],
+      "statut_llm": "repondu",
+      "reponse": "The name segment of a label key must be 63 characters or less [labels.md, Syntax and character set].",
+      "raison_abstention": null,
+      "erreur": null,
+      "citations": [
+        {
+          "numero": 1,
+          "document_id": "doc_f1761665a0c7",
+          "nom_fichier": "labels.md",
+          "section": "Syntax and character set",
+          "page": 1,
+          "passage_id": "doc_f1761665a0c7_c0003",
+          "extrait": "_Labels_ are key/value pairs. Valid label keys have two segments: an optional prefix and name, separated by a slash (`/`). The name segment is required and must be 63 characters or less, beginning and ending with an alphanumeric character (`[a-z0-9A-Z]`) with dashes (`-`), underscores (`_`), dots (`…"
+        }
+      ],
+      "textes_cites": {
+        "1": "_Labels_ are key/value pairs. Valid label keys have two segments: an optional\nprefix and name, separated by a slash (`/`). The name segment is required and\nmust be 63 characters or less, beginning and ending with an alphanumeric\ncharacter (`[a-z0-9A-Z]`) with dashes (`-`), underscores (`_`), dots (`.`),\nand alphanumerics between. The prefix is optional. If specified, the prefix\nmust be a DNS subdomain: a series of DNS labels separated by dots (`.`),\nnot longer than 253 characters in total, followed by a slash (`/`).\n\nIf the prefix is omitted, the label Key is presumed to be private to the user.\nAutomated system components (e.g. `kube-scheduler`, `kube-controller-manager`,\n`kube-apiserver`, `kubectl`, or other third-party automation) which add labels\nto end-user objects must specify a prefix.\n\nThe `kubernetes"
+      },
+      "controles": {
+        "citations_valides": 1,
+        "citations_invalides": [],
+        "phrases_sans_citation": [],
+        "tronquee": false,
+        "phrases_retirees": []
+      },
+      "langue_reponse": "en",
+      "phrases_hors_langue": [],
+      "affirmations": [
+        {
+          "numero": 1,
+          "phrase": "The name segment of a label key must be 63 characters or less [1].",
+          "cite": [
+            1
+          ]
+        }
+      ],
+      "latence_ms": 12445,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 12444
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1333,
+        "tokens_generes": 19,
+        "duree_s": 12.444,
+        "durees_ollama_s": {
+          "chargement": 0.017,
+          "lecture_prompt": 9.165,
+          "generation": 1.089
+        },
+        "premier_mot_s": 11.354,
+        "fin": "stop",
+        "texte_brut": "The name segment of a label key must be 63 characters or less [1]."
+      }
+    },
+    {
+      "question_id": "cal-10",
+      "type": "un_passage",
+      "langue": "en",
+      "question": "Which effects can a node taint have?",
+      "rang": 2,
+      "rangs_sources": [
+        2
+      ],
+      "sources": [
+        "doc_ca66753e66c2 :: Concepts"
+      ],
+      "score_premier": 0.8619,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_ca66753e66c2_c0020",
+          "document_id": "doc_ca66753e66c2",
+          "titre_section": "Taint Nodes by Condition",
+          "score": 0.8619,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_ca66753e66c2_c0007",
+          "document_id": "doc_ca66753e66c2",
+          "titre_section": "Concepts",
+          "score": 0.8536,
+          "pertinent": true
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_8d7b9847187b_c0041",
+          "document_id": "doc_8d7b9847187b",
+          "titre_section": "Consumable capacity > Device taints and tolerations",
+          "score": 0.8535,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_ca66753e66c2_c0016",
+          "document_id": "doc_ca66753e66c2",
+          "titre_section": "Taint based Evictions",
+          "score": 0.852,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_8d7b9847187b_c0042",
+          "document_id": "doc_8d7b9847187b",
+          "titre_section": "Consumable capacity > Device taints and tolerations",
+          "score": 0.8488,
+          "pertinent": false
+        }
+      ],
+      "statut_llm": "repondu",
+      "reponse": "A node taint can have the `NoSchedule` effect [taint-and-toleration.md, Taint Nodes by Condition].\nA node taint can have the `NoExecute` effect [taint-and-toleration.md, Concepts][taint-and-toleration.md, Taint based Evictions].\nA node taint can have the `None` effect [dynamic-resource-allocation.md, Consumable capacity > Device taints and tolerations].",
+      "raison_abstention": null,
+      "erreur": null,
+      "citations": [
+        {
+          "numero": 1,
+          "document_id": "doc_ca66753e66c2",
+          "nom_fichier": "taint-and-toleration.md",
+          "section": "Taint Nodes by Condition",
+          "page": 1,
+          "passage_id": "doc_ca66753e66c2_c0020",
+          "extrait": "The control plane, using the node controller, automatically creates taints with a `NoSchedule` effect for node conditions. The scheduler checks taints, not node conditions, when it makes scheduling decisions. This ensures that node conditions don't directly affect scheduling. For example, if the `Di…"
+        },
+        {
+          "numero": 2,
+          "document_id": "doc_ca66753e66c2",
+          "nom_fichier": "taint-and-toleration.md",
+          "section": "Concepts",
+          "page": 1,
+          "passage_id": "doc_ca66753e66c2_c0007",
+          "extrait": "of the three that is not tolerated by the pod. Normally, if a taint with effect `NoExecute` is added to a node, then any pods that do not tolerate the taint will be evicted immediately, and pods that do tolerate the taint will never be evicted. However, a toleration with `NoExecute` effect can speci…"
+        },
+        {
+          "numero": 4,
+          "document_id": "doc_ca66753e66c2",
+          "nom_fichier": "taint-and-toleration.md",
+          "section": "Taint based Evictions",
+          "page": 1,
+          "passage_id": "doc_ca66753e66c2_c0016",
+          "extrait": "Node's network is unavailable. * `node.kubernetes.io/unschedulable`: Node is unschedulable. * `node.cloudprovider.kubernetes.io/uninitialized`: When the kubelet is started with an \"external\" cloud provider, this taint is set on a node to mark it as unusable. After a controller from the cloud-control…"
+        },
+        {
+          "numero": 3,
+          "document_id": "doc_8d7b9847187b",
+          "nom_fichier": "dynamic-resource-allocation.md",
+          "section": "Consumable capacity > Device taints and tolerations",
+          "page": 1,
+          "passage_id": "doc_8d7b9847187b_c0041",
+          "extrait": "(Feature gate: DRADeviceTaints) Device taints are similar to node taints: a taint has a string key, a string value, and an effect. The effect is applied to the ResourceClaim which is using a tainted device and to all Pods referencing that ResourceClaim. The \"NoSchedule\" effect prevents scheduling th…"
+        }
+      ],
+      "textes_cites": {
+        "1": "The control plane, using the node controller,\nautomatically creates taints with a `NoSchedule` effect for\nnode conditions.\n\nThe scheduler checks taints, not node conditions, when it makes scheduling\ndecisions. This ensures that node conditions don't directly affect scheduling.\nFor example, if the `DiskPressure` node condition is active, the control plane\nadds the `node.kubernetes.io/disk-pressure` taint and does not schedule new pods\nonto the affected node. If the `MemoryPressure` node condition is active, the\ncontrol plane adds the `node.kubernetes.io/memory-pressure` taint.\n\nYou can ignore node conditions for newly created pods by adding the corresponding\nPod tolerations. The control plane also adds the `node.kubernetes.io/memory-pressure`\ntoleration on pods that have a QoS class\nother than `BestEffort`. This is because Kubernetes treats pods in the `Guaranteed`\nor `Burstable` QoS classes (even pods",
+        "2": "of the three that is not tolerated by the pod.\n\nNormally, if a taint with effect `NoExecute` is added to a node, then any pods that do\nnot tolerate the taint will be evicted immediately, and pods that do tolerate the\ntaint will never be evicted. However, a toleration with `NoExecute` effect can specify\nan optional `tolerationSeconds` field that dictates how long the pod will stay bound\nto the node after the taint is added. For example,\n\n```yaml\ntolerations:\n- key: \"key1\"\n  operator: \"Equal\"\n  value: \"value1\"\n  effect: \"NoExecute\"\n  tolerationSeconds: 3600\n```\n\nmeans that if this pod is running and a matching taint is added to the node, then\nthe pod will stay bound to the node for 3600 seconds, and then be evicted. If the\ntaint is removed before that time, the pod will not be evicted.",
+        "4": "Node's network is unavailable.\n * `node.kubernetes.io/unschedulable`: Node is unschedulable.\n * `node.cloudprovider.kubernetes.io/uninitialized`: When the kubelet is started\n    with an \"external\" cloud provider, this taint is set on a node to mark it\n    as unusable. After a controller from the cloud-controller-manager initializes\n    this node, the kubelet removes this taint.\n\nIn case a node is to be drained, the node controller or the kubelet adds relevant taints\nwith `NoExecute` effect. This effect is added by default for the\n`node.kubernetes.io/not-ready` and `node.kubernetes.io/unreachable` taints.\nIf the fault condition returns to normal, the kubelet or node\ncontroller can remove the relevant taint(s).\n\nIn some cases when the node is unreachable, the API server is unable to communicate\nwith the kubelet on the node. The decision to delete the pods cannot be",
+        "3": "(Feature gate: DRADeviceTaints)\n\nDevice taints are similar to node taints: a taint has a string key, a string value, and an effect.\nThe effect is applied to the ResourceClaim which is using a tainted device and to all Pods referencing that ResourceClaim.\nThe \"NoSchedule\" effect prevents scheduling those Pods.\nTainted devices are ignored when trying to allocate a ResourceClaim because using them would prevent scheduling of Pods.\n\nThe \"NoExecute\" effect implies \"NoSchedule\" and in addition causes eviction of all Pods\nwhich have been scheduled already.\nThis eviction is implemented in the device taint eviction controller in kube-controller-manager by deleting affected Pods.\n\nThe \"None\" effect is ignored by the scheduler and eviction controller.\nDRA drivers can use it to communicate exceptions to admins or other controllers,\nlike for example degraded health of a device. Admins can also use it to\ndo dry-runs of pod eviction in DeviceTaintRules (more on that below"
+      },
+      "controles": {
+        "citations_valides": 4,
+        "citations_invalides": [],
+        "phrases_sans_citation": [],
+        "tronquee": false,
+        "phrases_retirees": []
+      },
+      "langue_reponse": "en",
+      "phrases_hors_langue": [],
+      "affirmations": [
+        {
+          "numero": 1,
+          "phrase": "A node taint can have the `NoSchedule` effect [1].",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "numero": 2,
+          "phrase": "A node taint can have the `NoExecute` effect [2][4].",
+          "cite": [
+            2,
+            4
+          ]
+        },
+        {
+          "numero": 3,
+          "phrase": "A node taint can have the `None` effect [3].",
+          "cite": [
+            3
+          ]
+        }
+      ],
+      "latence_ms": 16621,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 16621
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1605,
+        "tokens_generes": 49,
+        "duree_s": 16.62,
+        "durees_ollama_s": {
+          "chargement": 0.036,
+          "lecture_prompt": 11.357,
+          "generation": 3.067
+        },
+        "premier_mot_s": 13.553,
+        "fin": "stop",
+        "texte_brut": "A node taint can have the `NoSchedule` effect [1].\nA node taint can have the `NoExecute` effect [2][4].\nA node taint can have the `None` effect [3]."
+      }
+    },
+    {
+      "question_id": "cal-11",
+      "type": "un_passage",
+      "langue": "fr",
+      "question": "Que devient un PersistentVolume en reclaim policy Retain quand on supprime son PersistentVolumeClaim ?",
+      "rang": 1,
+      "rangs_sources": [
+        1
+      ],
+      "sources": [
+        "doc_9fe43833e202 :: Lifecycle of a volume and claim > Reclaiming"
+      ],
+      "score_premier": 0.8961,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_9fe43833e202_c0012",
+          "document_id": "doc_9fe43833e202",
+          "titre_section": "Lifecycle of a volume and claim > Reclaiming > Retain",
+          "score": 0.8961,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_9fe43833e202_c0011",
+          "document_id": "doc_9fe43833e202",
+          "titre_section": "Lifecycle of a volume and claim > Reclaiming",
+          "score": 0.8891,
+          "pertinent": true
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_b668cb47027b_c0006",
+          "document_id": "doc_b668cb47027b",
+          "titre_section": "Reclaim policy",
+          "score": 0.889,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_9ce2520a8d0b_c0038",
+          "document_id": "doc_9ce2520a8d0b",
+          "titre_section": "PersistentVolumeClaim retention",
+          "score": 0.8886,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_9fe43833e202_c0013",
+          "document_id": "doc_9fe43833e202",
+          "titre_section": "Lifecycle of a volume and claim > Reclaiming > Delete",
+          "score": 0.8872,
+          "pertinent": true
+        }
+      ],
+      "statut_llm": "repondu",
+      "reponse": "Lorsqu'un PersistentVolumeClaim est supprimé avec une politique de réclamation `Retain`, le PersistentVolume existe toujours et est considéré comme \"libéré\". Les données du précédent demandeur restent sur le volume, ce qui empêche son utilisation par un autre claimant.",
+      "raison_abstention": null,
+      "erreur": null,
+      "citations": [],
+      "textes_cites": {},
+      "controles": {
+        "citations_valides": 0,
+        "citations_invalides": [],
+        "phrases_sans_citation": [
+          "Lorsqu'un PersistentVolumeClaim est supprimé avec une politique de réclamation `Retain`, le PersistentVolume existe toujours et est considéré comme \"libéré\".",
+          "Les données du précédent demandeur restent sur le volume, ce qui empêche son utilisation par un autre claimant."
+        ],
+        "tronquee": false,
+        "phrases_retirees": []
+      },
+      "langue_reponse": "fr",
+      "phrases_hors_langue": [],
+      "affirmations": [
+        {
+          "numero": 1,
+          "phrase": "Lorsqu'un PersistentVolumeClaim est supprimé avec une politique de réclamation `Retain`, le PersistentVolume existe toujours et est considéré comme \"libéré\".",
+          "cite": []
+        },
+        {
+          "numero": 2,
+          "phrase": "Les données du précédent demandeur restent sur le volume, ce qui empêche son utilisation par un autre claimant.",
+          "cite": []
+        }
+      ],
+      "latence_ms": 13157,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 13156
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1178,
+        "tokens_generes": 57,
+        "duree_s": 13.156,
+        "durees_ollama_s": {
+          "chargement": 0.011,
+          "lecture_prompt": 7.481,
+          "generation": 3.536
+        },
+        "premier_mot_s": 9.621,
+        "fin": "stop",
+        "texte_brut": "Lorsqu'un PersistentVolumeClaim est supprimé avec une politique de réclamation `Retain`, le PersistentVolume existe toujours et est considéré comme \"libéré\". Les données du précédent demandeur restent sur le volume, ce qui empêche son utilisation par un autre claimant."
+      }
+    },
+    {
+      "question_id": "cal-12",
+      "type": "un_passage",
+      "langue": "en",
+      "question": "Is the data in an emptyDir volume lost when a container crashes?",
+      "rang": 1,
+      "rangs_sources": [
+        1
+      ],
+      "sources": [
+        "doc_2a35d659a1c7 :: Types of volumes > emptyDir"
+      ],
+      "score_premier": 0.912,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_2a35d659a1c7_c0008",
+          "document_id": "doc_2a35d659a1c7",
+          "titre_section": "Types of volumes > emptyDir",
+          "score": 0.912,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_2a35d659a1c7_c0009",
+          "document_id": "doc_2a35d659a1c7",
+          "titre_section": "Types of volumes > emptyDir",
+          "score": 0.8932,
+          "pertinent": true
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_0aa59a4a33fb_c0010",
+          "document_id": "doc_0aa59a4a33fb",
+          "titre_section": "Ephemeral storage consumption management",
+          "score": 0.8858,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_2a35d659a1c7_c0010",
+          "document_id": "doc_2a35d659a1c7",
+          "titre_section": "Types of volumes > emptyDir > emptyDir configuration example",
+          "score": 0.8836,
+          "pertinent": true
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_2a35d659a1c7_c0011",
+          "document_id": "doc_2a35d659a1c7",
+          "titre_section": "Types of volumes > emptyDir > emptyDir memory configuration example",
+          "score": 0.8833,
+          "pertinent": true
+        }
+      ],
+      "statut_llm": "repondu",
+      "reponse": "A container crashing does *not* remove a Pod from a node [volumes.md, Types of volumes > emptyDir].\nThe data in an `emptyDir` volume is safe across container crashes [volumes.md, Types of volumes > emptyDir].",
+      "raison_abstention": null,
+      "erreur": null,
+      "citations": [
+        {
+          "numero": 1,
+          "document_id": "doc_2a35d659a1c7",
+          "nom_fichier": "volumes.md",
+          "section": "Types of volumes > emptyDir",
+          "page": 1,
+          "passage_id": "doc_2a35d659a1c7_c0008",
+          "extrait": "For a Pod that defines an `emptyDir` volume, the volume is created when the Pod is assigned to a node. As the name says, the `emptyDir` volume is initially empty. All containers in the Pod can read and write the same files in the `emptyDir` volume, though that volume can be mounted at the same or di…"
+        }
+      ],
+      "textes_cites": {
+        "1": "For a Pod that defines an `emptyDir` volume, the volume is created when the Pod is assigned to a node.\nAs the name says, the `emptyDir` volume is initially empty. All containers in the Pod can read and write the same\nfiles in the `emptyDir` volume, though that volume can be mounted at the same\nor different paths in each container. When a Pod is removed from a node for\nany reason, the data in the `emptyDir` is deleted permanently.\n\nNote:\nA container crashing does *not* remove a Pod from a node. The data in an `emptyDir` volume\nis safe across container crashes.\n\nSome uses for an `emptyDir` are:\n\n* scratch space, such as for a disk-based merge sort\n* checkpointing a long computation for recovery from crashes\n* holding files that a content-manager container fetches while a webserver\n  container serves the data\n\nThe `emptyDir.medium` field controls where `emptyDir` volumes are stored. By\ndefault `emptyDir` volumes are stored on whatever medium"
+      },
+      "controles": {
+        "citations_valides": 1,
+        "citations_invalides": [],
+        "phrases_sans_citation": [],
+        "tronquee": false,
+        "phrases_retirees": [
+          "No, the data in an `emptyDir` volume is not lost when a container crashes."
+        ]
+      },
+      "langue_reponse": "en",
+      "phrases_hors_langue": [],
+      "affirmations": [
+        {
+          "numero": 1,
+          "phrase": "A container crashing does *not* remove a Pod from a node [1].",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "numero": 2,
+          "phrase": "The data in an `emptyDir` volume is safe across container crashes [1].",
+          "cite": [
+            1
+          ]
+        }
+      ],
+      "latence_ms": 15446,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 15446
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1397,
+        "tokens_generes": 55,
+        "duree_s": 15.446,
+        "durees_ollama_s": {
+          "chargement": 0.017,
+          "lecture_prompt": 9.701,
+          "generation": 3.555
+        },
+        "premier_mot_s": 11.89,
+        "fin": "stop",
+        "texte_brut": "No, the data in an `emptyDir` volume is not lost when a container crashes.\nA container crashing does *not* remove a Pod from a node [1].\nThe data in an `emptyDir` volume is safe across container crashes [1].",
+        "texte_retenu": "A container crashing does *not* remove a Pod from a node [1].\nThe data in an `emptyDir` volume is safe across container crashes [1]."
+      }
+    },
+    {
+      "question_id": "cal-13",
+      "type": "un_passage",
+      "langue": "en",
+      "question": "How much data can a ConfigMap hold at most?",
+      "rang": 3,
+      "rangs_sources": [
+        3
+      ],
+      "sources": [
+        "doc_2e3860f6aeb7 :: Motivation"
+      ],
+      "score_premier": 0.8788,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_2e3860f6aeb7_c0002",
+          "document_id": "doc_2e3860f6aeb7",
+          "titre_section": "ConfigMap object",
+          "score": 0.8788,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_2e3860f6aeb7_c0006",
+          "document_id": "doc_2e3860f6aeb7",
+          "titre_section": "Using ConfigMaps",
+          "score": 0.8692,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_2e3860f6aeb7_c0001",
+          "document_id": "doc_2e3860f6aeb7",
+          "titre_section": "Motivation",
+          "score": 0.8626,
+          "pertinent": true
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_2e3860f6aeb7_c0009",
+          "document_id": "doc_2e3860f6aeb7",
+          "titre_section": "Using ConfigMaps > Using ConfigMaps as files from a Pod > Mounted ConfigMaps are updated automatically",
+          "score": 0.8582,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_2a35d659a1c7_c0005",
+          "document_id": "doc_2a35d659a1c7",
+          "titre_section": "Types of volumes > configMap",
+          "score": 0.8566,
+          "pertinent": false
+        }
+      ],
+      "statut_llm": "repondu",
+      "reponse": "A ConfigMap cannot hold more than 1 MiB of data [configmap.md, Motivation].",
+      "raison_abstention": null,
+      "erreur": null,
+      "citations": [
+        {
+          "numero": 3,
+          "document_id": "doc_2e3860f6aeb7",
+          "nom_fichier": "configmap.md",
+          "section": "Motivation",
+          "page": 1,
+          "passage_id": "doc_2e3860f6aeb7_c0001",
+          "extrait": "Use a ConfigMap for setting configuration data separately from application code. For example, imagine that you are developing an application that you can run on your own computer (for development) and in the cloud (to handle real traffic). You write the code to look in an environment variable named …"
+        }
+      ],
+      "textes_cites": {
+        "3": "Use a ConfigMap for setting configuration data separately from application code.\n\nFor example, imagine that you are developing an application that you can run on your\nown computer (for development) and in the cloud (to handle real traffic).\nYou write the code to look in an environment variable named `DATABASE_HOST`.\nLocally, you set that variable to `localhost`. In the cloud, you set it to\nrefer to a Kubernetes Service\nthat exposes the database component to your cluster.\nThis lets you fetch a container image running in the cloud and\ndebug the exact same code locally if needed.\n\nNote:\nA ConfigMap is not designed to hold large chunks of data. The data stored in a\nConfigMap cannot exceed 1 MiB. If you need to store settings that are\nlarger than this limit, you may want to consider mounting a volume or use a\nseparate database or file service."
+      },
+      "controles": {
+        "citations_valides": 1,
+        "citations_invalides": [],
+        "phrases_sans_citation": [],
+        "tronquee": false,
+        "phrases_retirees": []
+      },
+      "langue_reponse": "en",
+      "phrases_hors_langue": [],
+      "affirmations": [
+        {
+          "numero": 1,
+          "phrase": "A ConfigMap cannot hold more than 1 MiB of data [3].",
+          "cite": [
+            3
+          ]
+        }
+      ],
+      "latence_ms": 13686,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 13686
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1511,
+        "tokens_generes": 17,
+        "duree_s": 13.686,
+        "durees_ollama_s": {
+          "chargement": 0.015,
+          "lecture_prompt": 10.571,
+          "generation": 0.964
+        },
+        "premier_mot_s": 12.721,
+        "fin": "stop",
+        "texte_brut": "A ConfigMap cannot hold more than 1 MiB of data [3]."
+      }
+    },
+    {
+      "question_id": "cal-14",
+      "type": "un_passage",
+      "langue": "en",
+      "question": "What image pull policy is used by default when the image tag is :latest?",
+      "rang": 1,
+      "rangs_sources": [
+        1
+      ],
+      "sources": [
+        "doc_d9b8542837bc :: Updating images > Image pull policy > Default image pull policy"
+      ],
+      "score_premier": 0.9125,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_d9b8542837bc_c0010",
+          "document_id": "doc_d9b8542837bc",
+          "titre_section": "Updating images > Image pull policy > Default image pull policy",
+          "score": 0.9125,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_d9b8542837bc_c0009",
+          "document_id": "doc_d9b8542837bc",
+          "titre_section": "Updating images > Image pull policy > Default image pull policy",
+          "score": 0.9049,
+          "pertinent": true
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_d9b8542837bc_c0007",
+          "document_id": "doc_d9b8542837bc",
+          "titre_section": "Updating images > Image pull policy",
+          "score": 0.8978,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_d9b8542837bc_c0006",
+          "document_id": "doc_d9b8542837bc",
+          "titre_section": "Updating images > Image pull policy",
+          "score": 0.885,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_d9b8542837bc_c0011",
+          "document_id": "doc_d9b8542837bc",
+          "titre_section": "Updating images > Image pull policy > Required image pull",
+          "score": 0.8816,
+          "pertinent": false
+        }
+      ],
+      "statut_llm": "repondu",
+      "reponse": "When you omit the `imagePullPolicy` field and specify the tag `:latest`, the `imagePullPolicy` is automatically set to `Always`. [images.md, … > Image pull policy > Default image pull policy]",
+      "raison_abstention": null,
+      "erreur": null,
+      "citations": [
+        {
+          "numero": 2,
+          "document_id": "doc_d9b8542837bc",
+          "nom_fichier": "images.md",
+          "section": "Updating images > Image pull policy > Default image pull policy",
+          "page": 1,
+          "passage_id": "doc_d9b8542837bc_c0009",
+          "extrait": "When you (or a controller) submit a new Pod to the API server, your cluster sets the `imagePullPolicy` field when specific conditions are met: - if you omit the `imagePullPolicy` field, and you specify the digest for the container image, the `imagePullPolicy` is automatically set to `IfNotPresent`. …"
+        }
+      ],
+      "textes_cites": {
+        "2": "When you (or a controller) submit a new Pod to the API server, your cluster sets the\n`imagePullPolicy` field when specific conditions are met:\n\n- if you omit the `imagePullPolicy` field, and you specify the digest for the\n  container image, the `imagePullPolicy` is automatically set to `IfNotPresent`.\n- if you omit the `imagePullPolicy` field, and the tag for the container image is\n  `:latest`, `imagePullPolicy` is automatically set to `Always`.\n- if you omit the `imagePullPolicy` field, and you don't specify the tag for the\n  container image, `imagePullPolicy` is automatically set to `Always`.\n- if you omit the `imagePullPolicy` field, and you specify a tag for the container\n  image that isn't `:latest`, the `imagePullPolicy` is automatically set to\n  `IfNotPresent`.\n\nNote:\nThe value of `imagePullPolicy` of the container is always set when the object is\nfirst _created_, and is not"
+      },
+      "controles": {
+        "citations_valides": 1,
+        "citations_invalides": [],
+        "phrases_sans_citation": [],
+        "tronquee": false,
+        "phrases_retirees": []
+      },
+      "langue_reponse": "en",
+      "phrases_hors_langue": [],
+      "affirmations": [
+        {
+          "numero": 1,
+          "phrase": "When you omit the `imagePullPolicy` field and specify the tag `:latest`, the `imagePullPolicy` is automatically set to `Always`. [2]",
+          "cite": [
+            2
+          ]
+        }
+      ],
+      "latence_ms": 14801,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 14800
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1487,
+        "tokens_generes": 35,
+        "duree_s": 14.8,
+        "durees_ollama_s": {
+          "chargement": 0.01,
+          "lecture_prompt": 10.494,
+          "generation": 2.135
+        },
+        "premier_mot_s": 12.664,
+        "fin": "stop",
+        "texte_brut": "When you omit the `imagePullPolicy` field and specify the tag `:latest`, the `imagePullPolicy` is automatically set to `Always`. [2]"
+      }
+    },
+    {
+      "question_id": "cal-15",
+      "type": "un_passage",
+      "langue": "en",
+      "question": "By default, is a Pod isolated for incoming and outgoing traffic?",
+      "rang": 2,
+      "rangs_sources": [
+        2
+      ],
+      "sources": [
+        "doc_c5ab165e6c6d :: The two sorts of pod isolation"
+      ],
+      "score_premier": 0.8799,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_4fa87adc3371_c0016",
+          "document_id": "doc_4fa87adc3371",
+          "titre_section": "Data Plane Isolation > Network isolation",
+          "score": 0.8799,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_c5ab165e6c6d_c0003",
+          "document_id": "doc_c5ab165e6c6d",
+          "titre_section": "The two sorts of pod isolation",
+          "score": 0.8794,
+          "pertinent": true
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_c5ab165e6c6d_c0014",
+          "document_id": "doc_c5ab165e6c6d",
+          "titre_section": "Default policies > Default deny all ingress traffic",
+          "score": 0.875,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_c5ab165e6c6d_c0004",
+          "document_id": "doc_c5ab165e6c6d",
+          "titre_section": "The two sorts of pod isolation",
+          "score": 0.8717,
+          "pertinent": true
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_c5ab165e6c6d_c0023",
+          "document_id": "doc_c5ab165e6c6d",
+          "titre_section": "Pod lifecycle",
+          "score": 0.866,
+          "pertinent": false
+        }
+      ],
+      "statut_llm": "repondu",
+      "reponse": "By default, a pod is non-isolated for egress, meaning all outbound connections are allowed [network-policies.md, The two sorts of pod isolation].\nBy default, a pod is non-isolated for ingress, meaning all inbound connections are allowed [network-policies.md, The two sorts of pod isolation].",
+      "raison_abstention": null,
+      "erreur": null,
+      "citations": [
+        {
+          "numero": 2,
+          "document_id": "doc_c5ab165e6c6d",
+          "nom_fichier": "network-policies.md",
+          "section": "The two sorts of pod isolation",
+          "page": 1,
+          "passage_id": "doc_c5ab165e6c6d_c0003",
+          "extrait": "There are two sorts of isolation for a pod: isolation for egress, and isolation for ingress. They concern what connections may be established. \"Isolation\" here is not absolute, rather it means \"some restrictions apply\". The alternative, \"non-isolated for $direction\", means that no restrictions apply…"
+        },
+        {
+          "numero": 4,
+          "document_id": "doc_c5ab165e6c6d",
+          "nom_fichier": "network-policies.md",
+          "section": "The two sorts of pod isolation",
+          "page": 1,
+          "passage_id": "doc_c5ab165e6c6d_c0004",
+          "extrait": "traffic for those allowed connections will also be implicitly allowed. The effects of those `egress` lists combine additively. By default, a pod is non-isolated for ingress; all inbound connections are allowed. A pod is isolated for ingress if there is any NetworkPolicy that both selects the pod and…"
+        }
+      ],
+      "textes_cites": {
+        "2": "There are two sorts of isolation for a pod: isolation for egress, and isolation for ingress.\nThey concern what connections may be established. \"Isolation\" here is not absolute, rather it\nmeans \"some restrictions apply\". The alternative, \"non-isolated for $direction\", means that no\nrestrictions apply in the stated direction. The two sorts of isolation (or not) are declared\nindependently, and are both relevant for a connection from one pod to another.\n\nBy default, a pod is non-isolated for egress; all outbound connections are allowed.\nA pod is isolated for egress if there is any NetworkPolicy that both selects the pod and has\n\"Egress\" in its `policyTypes`; we say that such a policy applies to the pod for egress.\nWhen a pod is isolated for egress, the only allowed connections from the pod are those allowed by\nthe `egress` list of some NetworkPolicy that applies to the pod for egress. Reply traffic for those\nallowed connections will also be implicitly allowed.\nThe effects of those `egress` lists combine additively.\n\nBy default, a",
+        "4": "traffic for those\nallowed connections will also be implicitly allowed.\nThe effects of those `egress` lists combine additively.\n\nBy default, a pod is non-isolated for ingress; all inbound connections are allowed.\nA pod is isolated for ingress if there is any NetworkPolicy that both selects the pod and\nhas \"Ingress\" in its `policyTypes`; we say that such a policy applies to the pod for ingress.\nWhen a pod is isolated for ingress, the only allowed connections into the pod are those from\nthe pod's node and those allowed by the `ingress` list of some NetworkPolicy that applies to\nthe pod for ingress. Reply traffic for those allowed connections will also be implicitly allowed.\nThe effects of those `ingress` lists combine additively.\n\nNetwork policies do not conflict; they are additive. If any policy or policies apply to a given\npod for a given direction, the connections allowed in that direction from that pod is the union of\nwhat the applicable policies allow. Thus, order of evaluation does not affect the policy result.\n\nFor a connection from a source pod to a destination pod to be allowed, both"
+      },
+      "controles": {
+        "citations_valides": 2,
+        "citations_invalides": [],
+        "phrases_sans_citation": [],
+        "tronquee": false,
+        "phrases_retirees": []
+      },
+      "langue_reponse": "en",
+      "phrases_hors_langue": [],
+      "affirmations": [
+        {
+          "numero": 1,
+          "phrase": "By default, a pod is non-isolated for egress, meaning all outbound connections are allowed [2].",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "numero": 2,
+          "phrase": "By default, a pod is non-isolated for ingress, meaning all inbound connections are allowed [4].",
+          "cite": [
+            4
+          ]
+        }
+      ],
+      "latence_ms": 15992,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 15992
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1545,
+        "tokens_generes": 45,
+        "duree_s": 15.992,
+        "durees_ollama_s": {
+          "chargement": 0.012,
+          "lecture_prompt": 11.055,
+          "generation": 2.814
+        },
+        "premier_mot_s": 13.177,
+        "fin": "stop",
+        "texte_brut": "By default, a pod is non-isolated for egress, meaning all outbound connections are allowed [2].\nBy default, a pod is non-isolated for ingress, meaning all inbound connections are allowed [4]."
+      }
+    },
+    {
+      "question_id": "cal-16",
+      "type": "multi_passages",
+      "langue": "en",
+      "question": "What does a CronJob create on its schedule, and how many finished Jobs does it keep by default?",
+      "rang": null,
+      "rangs_sources": [
+        null,
+        null
+      ],
+      "sources": [
+        "doc_1c6d72a8c480 :: (introduction)",
+        "doc_1c6d72a8c480 :: Writing a CronJob spec > Jobs history limits"
+      ],
+      "score_premier": 0.8858,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_38341aa66e9e_c0000",
+          "document_id": "doc_38341aa66e9e",
+          "titre_section": "(introduction)",
+          "score": 0.8858,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_1c6d72a8c480_c0015",
+          "document_id": "doc_1c6d72a8c480",
+          "titre_section": "CronJob limitations > Job creation",
+          "score": 0.8831,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_1c6d72a8c480_c0014",
+          "document_id": "doc_1c6d72a8c480",
+          "titre_section": "CronJob limitations > Job creation",
+          "score": 0.8829,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_1c6d72a8c480_c0017",
+          "document_id": "doc_1c6d72a8c480",
+          "titre_section": "CronJob limitations > Job creation",
+          "score": 0.8826,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_1c6d72a8c480_c0016",
+          "document_id": "doc_1c6d72a8c480",
+          "titre_section": "CronJob limitations > Job creation",
+          "score": 0.8793,
+          "pertinent": false
+        }
+      ],
+      "statut_llm": "repondu",
+      "reponse": "A CronJob creates a Job object approximately once per execution time of its schedule [cron-jobs.md, CronJob limitations > Job creation].",
+      "raison_abstention": null,
+      "erreur": null,
+      "citations": [
+        {
+          "numero": 3,
+          "document_id": "doc_1c6d72a8c480",
+          "nom_fichier": "cron-jobs.md",
+          "section": "CronJob limitations > Job creation",
+          "page": 1,
+          "passage_id": "doc_1c6d72a8c480_c0014",
+          "extrait": "A CronJob creates a Job object approximately once per execution time of its schedule. The scheduling is approximate because there are certain circumstances where two Jobs might be created, or no Job might be created. Kubernetes tries to avoid those situations, but does not completely prevent them. T…"
+        }
+      ],
+      "textes_cites": {
+        "3": "A CronJob creates a Job object approximately once per execution time of its schedule.\nThe scheduling is approximate because there\nare certain circumstances where two Jobs might be created, or no Job might be created.\nKubernetes tries to avoid those situations, but does not completely prevent them. Therefore,\nthe Jobs that you define should be _idempotent_.\n\nStarting with Kubernetes v1.32, CronJobs apply an annotation\n`batch.kubernetes.io/cronjob-scheduled-timestamp` to their created Jobs. This annotation\nindicates the originally scheduled creation time for the Job and is formatted in RFC3339.\n\nIf `startingDeadlineSeconds` is set to a large value or left unset (the default)\nand if `concurrencyPolicy` is set to `Allow`, the Jobs will always run\nat least once.\n\nCaution:\nIf `startingDeadlineSeconds` is set to a value less than 10 seconds, the CronJob may not be scheduled. This is because the CronJob controller checks things every 10 seconds.\n\nFor every CronJob, the"
+      },
+      "controles": {
+        "citations_valides": 1,
+        "citations_invalides": [],
+        "phrases_sans_citation": [],
+        "tronquee": false,
+        "phrases_retirees": [
+          "By default, a CronJob keeps no finished Jobs because it does not specify how many to retain.",
+          "The provided passages do not state how many finished Jobs a CronJob keeps by default."
+        ]
+      },
+      "langue_reponse": "en",
+      "phrases_hors_langue": [],
+      "affirmations": [
+        {
+          "numero": 1,
+          "phrase": "A CronJob creates a Job object approximately once per execution time of its schedule [3].",
+          "cite": [
+            3
+          ]
+        }
+      ],
+      "latence_ms": 17113,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 17113
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1585,
+        "tokens_generes": 58,
+        "duree_s": 17.113,
+        "durees_ollama_s": {
+          "chargement": 0.013,
+          "lecture_prompt": 11.216,
+          "generation": 3.725
+        },
+        "premier_mot_s": 13.387,
+        "fin": "stop",
+        "texte_brut": "A CronJob creates a Job object approximately once per execution time of its schedule [3].\nBy default, a CronJob keeps no finished Jobs because it does not specify how many to retain.\nThe provided passages do not state how many finished Jobs a CronJob keeps by default.",
+        "texte_retenu": "A CronJob creates a Job object approximately once per execution time of its schedule [3]."
+      }
+    },
+    {
+      "question_id": "cal-17",
+      "type": "multi_passages",
+      "langue": "en",
+      "question": "How can a Pod consume a ConfigMap as files, and what changes when the ConfigMap is marked immutable?",
+      "rang": 1,
+      "rangs_sources": [
+        5,
+        1
+      ],
+      "sources": [
+        "doc_2e3860f6aeb7 :: Using ConfigMaps > Using ConfigMaps as files from a Pod",
+        "doc_2e3860f6aeb7 :: Immutable ConfigMaps"
+      ],
+      "score_premier": 0.9347,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_2e3860f6aeb7_c0014",
+          "document_id": "doc_2e3860f6aeb7",
+          "titre_section": "Immutable ConfigMaps",
+          "score": 0.9347,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_2e3860f6aeb7_c0013",
+          "document_id": "doc_2e3860f6aeb7",
+          "titre_section": "Immutable ConfigMaps",
+          "score": 0.9313,
+          "pertinent": true
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_7b39556e8ee3_c0036",
+          "document_id": "doc_7b39556e8ee3",
+          "titre_section": "Immutable Secrets",
+          "score": 0.9192,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_2e3860f6aeb7_c0004",
+          "document_id": "doc_2e3860f6aeb7",
+          "titre_section": "ConfigMaps and Pods",
+          "score": 0.9167,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_2e3860f6aeb7_c0009",
+          "document_id": "doc_2e3860f6aeb7",
+          "titre_section": "Using ConfigMaps > Using ConfigMaps as files from a Pod > Mounted ConfigMaps are updated automatically",
+          "score": 0.9155,
+          "pertinent": true
+        }
+      ],
+      "statut_llm": "repondu",
+      "reponse": "A Pod can consume a ConfigMap as files by adding a file in a read-only volume for the application to read [configmap.md, ConfigMaps and Pods]. When a ConfigMap is marked immutable, its contents cannot be mutated or reverted; you can only delete and recreate the ConfigMap [configmap.md, Immutable ConfigMaps].",
+      "raison_abstention": null,
+      "erreur": null,
+      "citations": [
+        {
+          "numero": 4,
+          "document_id": "doc_2e3860f6aeb7",
+          "nom_fichier": "configmap.md",
+          "section": "ConfigMaps and Pods",
+          "page": 1,
+          "passage_id": "doc_2e3860f6aeb7_c0004",
+          "extrait": "ties: | color.good=purple color.bad=yellow allow.textmode=true ``` There are four different ways that you can use a ConfigMap to configure a container inside a Pod: 1. Inside a container command and args 1. Environment variables for a container 1. Add a file in read-only volume, for the application …"
+        },
+        {
+          "numero": 1,
+          "document_id": "doc_2e3860f6aeb7",
+          "nom_fichier": "configmap.md",
+          "section": "Immutable ConfigMaps",
+          "page": 1,
+          "passage_id": "doc_2e3860f6aeb7_c0014",
+          "extrait": "nor to mutate the contents of the `data` or the `binaryData` field. You can only delete and recreate the ConfigMap. Because existing Pods maintain a mount point to the deleted ConfigMap, it is recommended to recreate these pods."
+        },
+        {
+          "numero": 2,
+          "document_id": "doc_2e3860f6aeb7",
+          "nom_fichier": "configmap.md",
+          "section": "Immutable ConfigMaps",
+          "page": 1,
+          "passage_id": "doc_2e3860f6aeb7_c0013",
+          "extrait": "(Feature state: stable since Kubernetes v1.21) The Kubernetes feature _Immutable Secrets and ConfigMaps_ provides an option to set individual Secrets and ConfigMaps as immutable. For clusters that extensively use ConfigMaps (at least tens of thousands of unique ConfigMap to Pod mounts), preventing c…"
+        }
+      ],
+      "textes_cites": {
+        "4": "ties: |\n    color.good=purple\n    color.bad=yellow\n    allow.textmode=true\n```\n\nThere are four different ways that you can use a ConfigMap to configure\na container inside a Pod:\n\n1. Inside a container command and args\n1. Environment variables for a container\n1. Add a file in read-only volume, for the application to read\n1. Write code to run inside the Pod that uses the Kubernetes API to read a ConfigMap\n\nThese different methods lend themselves to different ways of modeling\nthe data being consumed.\nFor the first three methods, the\nkubelet uses the data from\nthe ConfigMap when it launches container(s) for a Pod.\n\nThe fourth method means you have to write code to read the ConfigMap and its data.\nHowever, because you're using the Kubernetes API directly, your application can\nsubscribe to get updates whenever the ConfigMap changes, and react\nwhen that happens. By accessing the Kubernetes API directly, this\ntechnique also lets you access a ConfigMap in a different namespace.\n\nHere's an example Pod that uses values from `game-demo` to configure a Pod:\n\nA Confi",
+        "1": "nor to mutate the contents of the `data` or the `binaryData` field. You can\nonly delete and recreate the ConfigMap. Because existing Pods maintain a mount point\nto the deleted ConfigMap, it is recommended to recreate these pods.",
+        "2": "(Feature state: stable since Kubernetes v1.21)\n\nThe Kubernetes feature _Immutable Secrets and ConfigMaps_ provides an option to set\nindividual Secrets and ConfigMaps as immutable. For clusters that extensively use ConfigMaps\n(at least tens of thousands of unique ConfigMap to Pod mounts), preventing changes to their\ndata has the following advantages:\n\n- protects you from accidental (or unwanted) updates that could cause applications outages\n- improves performance of your cluster by significantly reducing load on kube-apiserver, by\n  closing watches for ConfigMaps marked as immutable.\n\nYou can create an immutable ConfigMap by setting the `immutable` field to `true`.\nFor example:\n\n```yaml\napiVersion: v1\nkind: ConfigMap\nmetadata:\n  ...\ndata:\n  ...\nimmutable: true\n```\n\nOnce a ConfigMap is marked as immutable, it is _not_ possible to revert this change\nnor to mutate the contents of the `data` or the `binaryData` field. You can\nonly delete and recreate the ConfigMap"
+      },
+      "controles": {
+        "citations_valides": 3,
+        "citations_invalides": [],
+        "phrases_sans_citation": [
+          "When a ConfigMap is marked immutable, its contents cannot be mutated or reverted;"
+        ],
+        "tronquee": false,
+        "phrases_retirees": []
+      },
+      "langue_reponse": "en",
+      "phrases_hors_langue": [],
+      "affirmations": [
+        {
+          "numero": 1,
+          "phrase": "A Pod can consume a ConfigMap as files by adding a file in a read-only volume for the application to read [4].",
+          "cite": [
+            4
+          ]
+        },
+        {
+          "numero": 2,
+          "phrase": "When a ConfigMap is marked immutable, its contents cannot be mutated or reverted; you can only delete and recreate the ConfigMap [1][2].",
+          "cite": [
+            1,
+            2
+          ]
+        }
+      ],
+      "latence_ms": 15663,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 15663
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1405,
+        "tokens_generes": 57,
+        "duree_s": 15.663,
+        "durees_ollama_s": {
+          "chargement": 0.011,
+          "lecture_prompt": 9.927,
+          "generation": 3.574
+        },
+        "premier_mot_s": 12.088,
+        "fin": "stop",
+        "texte_brut": "A Pod can consume a ConfigMap as files by adding a file in a read-only volume for the application to read [4]. When a ConfigMap is marked immutable, its contents cannot be mutated or reverted; you can only delete and recreate the ConfigMap [1][2]."
+      }
+    },
+    {
+      "question_id": "cal-18",
+      "type": "multi_passages",
+      "langue": "en",
+      "question": "How does Kubernetes use resource requests compared with resource limits?",
+      "rang": 3,
+      "rangs_sources": [
+        null,
+        3
+      ],
+      "sources": [
+        "doc_559868821507 :: How Pods with resource requests are scheduled",
+        "doc_559868821507 :: How Kubernetes applies resource requests and limits"
+      ],
+      "score_premier": 0.9181,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_559868821507_c0001",
+          "document_id": "doc_559868821507",
+          "titre_section": "Requests and limits",
+          "score": 0.9181,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_775b33a69e3a_c0022",
+          "document_id": "doc_775b33a69e3a",
+          "titre_section": "Resource requests and limits",
+          "score": 0.9169,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_559868821507_c0015",
+          "document_id": "doc_559868821507",
+          "titre_section": "How Kubernetes applies resource requests and limits",
+          "score": 0.9138,
+          "pertinent": true
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_ee46e4ae69ab_c0000",
+          "document_id": "doc_ee46e4ae69ab",
+          "titre_section": "(introduction)",
+          "score": 0.9104,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_559868821507_c0009",
+          "document_id": "doc_559868821507",
+          "titre_section": "Resource units in Kubernetes > CPU resource units",
+          "score": 0.91,
+          "pertinent": false
+        }
+      ],
+      "statut_llm": "repondu",
+      "reponse": "Kubernetes uses resource requests to decide which node to place a Pod on [pods/_index.md, Resource requests and limits].\nResource limits are enforced so that a running container is not allowed to use more of a resource than specified [pods/_index.md, Resource requests and limits].\nThe kubelet passes both requests and limits for memory and CPU to the container runtime when starting a container [manage-resources-containers.md, How Kubernetes applies resource requests and limits].\nCPU limits are enforced by CPU throttling, while memory limits are enforced by out-of-memory (OOM) kills [pods/_index.md, Resource requests and limits].",
+      "raison_abstention": null,
+      "erreur": null,
+      "citations": [
+        {
+          "numero": 2,
+          "document_id": "doc_775b33a69e3a",
+          "nom_fichier": "pods/_index.md",
+          "section": "Resource requests and limits",
+          "page": 1,
+          "passage_id": "doc_775b33a69e3a_c0022",
+          "extrait": "When you specify a Pod, you can optionally specify how much of each resource a container needs. The most common resources to specify are CPU and memory (RAM). When you specify the resource _request_ for containers in a Pod, the kube-scheduler uses this information to decide which node to place the P…"
+        },
+        {
+          "numero": 3,
+          "document_id": "doc_559868821507",
+          "nom_fichier": "manage-resources-containers.md",
+          "section": "How Kubernetes applies resource requests and limits",
+          "page": 1,
+          "passage_id": "doc_559868821507_c0015",
+          "extrait": "When the kubelet starts a container as part of a Pod, the kubelet passes that container's requests and limits for memory and CPU to the container runtime. On Linux, the container runtime typically configures kernel cgroups that apply and enforce the limits you defined. - The CPU limit defines a hard…"
+        }
+      ],
+      "textes_cites": {
+        "2": "When you specify a Pod, you can optionally specify how much of each resource\na container needs. The most common resources to specify are CPU and memory (RAM).\n\nWhen you specify the resource _request_ for containers in a Pod, the\nkube-scheduler uses this information to decide which node to place the Pod on.\nWhen you specify a resource _limit_ for a container, the kubelet enforces\nthose limits so that the running container is not allowed to use more of that\nresource than the limit you set.\n\nCPU limits are enforced by CPU throttling. When a container approaches its\nCPU limit, the kernel restricts its access to CPU. Memory limits are enforced\nby the kernel with out-of-memory (OOM) kills when a container exceeds its limit.\n\nNote:\nSetting CPU limits involves a trade-off. CPU limits help prevent noisy neighbor\nproblems where a single workload starves others on the same node. This is\nespecially important in multi-tenant environments. However, CPU limits can cause\nthrottling even when the node has spare CPU capacity, potentially degrading\nlatency-sensitiv",
+        "3": "When the kubelet starts a container as part of a Pod, the kubelet passes that container's\nrequests and limits for memory and CPU to the container runtime.\n\nOn Linux, the container runtime typically configures\nkernel cgroups that apply and enforce the\nlimits you defined.\n\n- The CPU limit defines a hard ceiling on how much CPU time the container can use.\n  During each scheduling interval (time slice), the Linux kernel checks to see if this\n  limit is exceeded; if so, the kernel waits before allowing that cgroup to resume execution.\n- The CPU request typically defines a weighting. If several different containers (cgroups)\n  want to run on a contended system, workloads with larger CPU requests are allocated more\n  CPU time than workloads with small requests.\n- The memory request is mainly used during (Kubernetes) Pod scheduling. On a node that uses\n  cgroups v2, the container runtime might use the memory request as a hint to set\n  `memory.min` and `memory.low`.\n- The memory limit defines a memory limit for that"
+      },
+      "controles": {
+        "citations_valides": 2,
+        "citations_invalides": [],
+        "phrases_sans_citation": [],
+        "tronquee": false,
+        "phrases_retirees": []
+      },
+      "langue_reponse": "en",
+      "phrases_hors_langue": [],
+      "affirmations": [
+        {
+          "numero": 1,
+          "phrase": "Kubernetes uses resource requests to decide which node to place a Pod on [2].",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "numero": 2,
+          "phrase": "Resource limits are enforced so that a running container is not allowed to use more of a resource than specified [2].",
+          "cite": [
+            2
+          ]
+        },
+        {
+          "numero": 3,
+          "phrase": "The kubelet passes both requests and limits for memory and CPU to the container runtime when starting a container [3].",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "numero": 4,
+          "phrase": "CPU limits are enforced by CPU throttling, while memory limits are enforced by out-of-memory (OOM) kills [2].",
+          "cite": [
+            2
+          ]
+        }
+      ],
+      "latence_ms": 20145,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 20145
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1672,
+        "tokens_generes": 92,
+        "duree_s": 20.145,
+        "durees_ollama_s": {
+          "chargement": 0.014,
+          "lecture_prompt": 12.033,
+          "generation": 5.956
+        },
+        "premier_mot_s": 14.188,
+        "fin": "stop",
+        "texte_brut": "Kubernetes uses resource requests to decide which node to place a Pod on [2].\nResource limits are enforced so that a running container is not allowed to use more of a resource than specified [2].\nThe kubelet passes both requests and limits for memory and CPU to the container runtime when starting a container [3].\nCPU limits are enforced by CPU throttling, while memory limits are enforced by out-of-memory (OOM) kills [2]."
+      }
+    },
+    {
+      "question_id": "cal-19",
+      "type": "multi_passages",
+      "langue": "en",
+      "question": "What does an Ingress do, and is the Ingress API still being developed?",
+      "rang": 1,
+      "rangs_sources": [
+        null,
+        1
+      ],
+      "sources": [
+        "doc_b93613d1621f :: What is Ingress?",
+        "doc_b93613d1621f :: (introduction)"
+      ],
+      "score_premier": 0.8866,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_b93613d1621f_c0000",
+          "document_id": "doc_b93613d1621f",
+          "titre_section": "(introduction)",
+          "score": 0.8866,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_d3c872cbdfac_c0000",
+          "document_id": "doc_d3c872cbdfac",
+          "titre_section": "(introduction)",
+          "score": 0.878,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_d3c872cbdfac_c0004",
+          "document_id": "doc_d3c872cbdfac",
+          "titre_section": "Third party ingress controllers",
+          "score": 0.8708,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_d3c872cbdfac_c0003",
+          "document_id": "doc_d3c872cbdfac",
+          "titre_section": "Third party ingress controllers",
+          "score": 0.8689,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_23a8849983df_c0003",
+          "document_id": "doc_23a8849983df",
+          "titre_section": "Services in Kubernetes",
+          "score": 0.8683,
+          "pertinent": false
+        }
+      ],
+      "statut_llm": "repondu",
+      "reponse": "An Ingress lets you consolidate routing rules into a single resource to expose multiple components of your workload behind a single listener [service.md, Services in Kubernetes]. The Ingress API is no longer being developed and will have no further changes or updates made to it [ingress.md, (introduction)][ingress-controllers.md, (introduction)].",
+      "raison_abstention": null,
+      "erreur": null,
+      "citations": [
+        {
+          "numero": 5,
+          "document_id": "doc_23a8849983df",
+          "nom_fichier": "service.md",
+          "section": "Services in Kubernetes",
+          "page": 1,
+          "passage_id": "doc_23a8849983df_c0003",
+          "extrait": "that workload. Ingress is not a Service type, but it acts as the entry point for your cluster. An Ingress lets you consolidate your routing rules into a single resource, so that you can expose multiple components of your workload, running separately in your cluster, behind a single listener. The Gat…"
+        },
+        {
+          "numero": 1,
+          "document_id": "doc_b93613d1621f",
+          "nom_fichier": "ingress.md",
+          "section": "(introduction)",
+          "page": 1,
+          "passage_id": "doc_b93613d1621f_c0000",
+          "extrait": "Make your HTTP (or HTTPS) network service available using a protocol-aware configuration mechanism, that understands web concepts like URIs, hostnames, paths, and more. The Ingress concept lets you map traffic to different backends based on rules you define via the Kubernetes API. (Feature state: st…"
+        },
+        {
+          "numero": 2,
+          "document_id": "doc_d3c872cbdfac",
+          "nom_fichier": "ingress-controllers.md",
+          "section": "(introduction)",
+          "page": 1,
+          "passage_id": "doc_d3c872cbdfac_c0000",
+          "extrait": "In order for an Ingress to work in your cluster, there must be an _ingress controller_ running. You need to select at least one ingress controller and make sure it is set up in your cluster. This page lists common ingress controllers that you can deploy. Note: The Kubernetes project recommends using…"
+        }
+      ],
+      "textes_cites": {
+        "5": "that workload.\nIngress is not a Service type, but it acts as the entry point for your\ncluster. An Ingress lets you consolidate your routing rules into a single resource, so\nthat you can expose multiple components of your workload, running separately in your\ncluster, behind a single listener.\n\nThe Gateway API for Kubernetes\nprovides extra capabilities beyond Ingress and Service. You can add Gateway to your cluster -\nit is a family of extension APIs, implemented using\nCustomResourceDefinitions -\nand then use these to configure access to network services that are running in your cluster.",
+        "1": "Make your HTTP (or HTTPS) network service available using a protocol-aware configuration mechanism, that understands web concepts like URIs, hostnames, paths, and more. The Ingress concept lets you map traffic to different backends based on rules you define via the Kubernetes API.\n\n(Feature state: stable since Kubernetes v1.19)\n\nNote:\nThe Kubernetes project recommends using Gateway instead of\nIngress.\nThe Ingress API has been frozen.\n\nThis means that:\n* The Ingress API is generally available, and is subject to the stability guarantees for generally available APIs.\n  The Kubernetes project has no plans to remove Ingress from Kubernetes.\n* The Ingress API is no longer being developed, and will have no further changes\n  or updates made to it.",
+        "2": "In order for an Ingress to work in your cluster, there must be an _ingress controller_ running. You need to select at least one ingress controller and make sure it is set up in your cluster. This page lists common ingress controllers that you can deploy.\n\nNote:\nThe Kubernetes project recommends using Gateway instead of\nIngress.\nThe Ingress API has been frozen.\n\nThis means that:\n* The Ingress API is generally available, and is subject to the stability guarantees for generally available APIs.\n  The Kubernetes project has no plans to remove Ingress from Kubernetes.\n* The Ingress API is no longer being developed, and will have no further changes\n  or updates made to it."
+      },
+      "controles": {
+        "citations_valides": 3,
+        "citations_invalides": [],
+        "phrases_sans_citation": [],
+        "tronquee": false,
+        "phrases_retirees": []
+      },
+      "langue_reponse": "en",
+      "phrases_hors_langue": [],
+      "affirmations": [
+        {
+          "numero": 1,
+          "phrase": "An Ingress lets you consolidate routing rules into a single resource to expose multiple components of your workload behind a single listener [5].",
+          "cite": [
+            5
+          ]
+        },
+        {
+          "numero": 2,
+          "phrase": "The Ingress API is no longer being developed and will have no further changes or updates made to it [1][2].",
+          "cite": [
+            1,
+            2
+          ]
+        }
+      ],
+      "latence_ms": 15413,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 15412
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1444,
+        "tokens_generes": 52,
+        "duree_s": 15.412,
+        "durees_ollama_s": {
+          "chargement": 0.01,
+          "lecture_prompt": 10.003,
+          "generation": 3.248
+        },
+        "premier_mot_s": 12.164,
+        "fin": "stop",
+        "texte_brut": "An Ingress lets you consolidate routing rules into a single resource to expose multiple components of your workload behind a single listener [5]. The Ingress API is no longer being developed and will have no further changes or updates made to it [1][2]."
+      }
+    },
+    {
+      "question_id": "cal-20",
+      "type": "multi_passages",
+      "langue": "fr",
+      "question": "Que se passe-t-il pour les Pods quand un nœud ne répond plus ?",
+      "rang": null,
+      "rangs_sources": [
+        null,
+        null
+      ],
+      "sources": [
+        "doc_cc7d33ca0b88 :: Node heartbeats",
+        "doc_ca66753e66c2 :: Taint based Evictions"
+      ],
+      "score_premier": 0.8659,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_38341aa66e9e_c0068",
+          "document_id": "doc_38341aa66e9e",
+          "titre_section": "Alternatives > Bare Pods",
+          "score": 0.8659,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_718b844c12c5_c0065",
+          "document_id": "doc_718b844c12c5",
+          "titre_section": "Termination of Pods > Forced Pod termination",
+          "score": 0.8509,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_718b844c12c5_c0000",
+          "document_id": "doc_718b844c12c5",
+          "titre_section": "(introduction)",
+          "score": 0.847,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_38341aa66e9e_c0020",
+          "document_id": "doc_38341aa66e9e",
+          "titre_section": "Handling Pod and container failures",
+          "score": 0.8461,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_718b844c12c5_c0007",
+          "document_id": "doc_718b844c12c5",
+          "titre_section": "Pod phase",
+          "score": 0.8452,
+          "pertinent": false
+        }
+      ],
+      "statut_llm": "repondu",
+      "reponse": "Quand un nœud meurt, les Pods qui y sont exécutés ou programmés pour s'y exécuter sont marqués pour suppression [pod-lifecycle.md, (introduction)]. Le plan de contrôle marque ces Pods pour suppression après une période de délai [pod-lifecycle.md, (introduction)]. Si le processus dans un conteneur sort avec un code de sortie non zéro et que la politique de redémarrage est définie sur \"OnFailure\", le conteneur est réexécuté mais le Pod reste sur le nœud [job.md, Handling Pod and container failures].",
+      "raison_abstention": null,
+      "erreur": null,
+      "citations": [
+        {
+          "numero": 3,
+          "document_id": "doc_718b844c12c5",
+          "nom_fichier": "pod-lifecycle.md",
+          "section": "(introduction)",
+          "page": 1,
+          "passage_id": "doc_718b844c12c5_c0000",
+          "extrait": "This page describes the lifecycle of a Pod. Pods follow a defined lifecycle, starting in the `Pending` phase, moving through `Running` if at least one of its primary containers starts OK, and then through either the `Succeeded` or `Failed` phases depending on whether any container in the Pod termina…"
+        },
+        {
+          "numero": 4,
+          "document_id": "doc_38341aa66e9e",
+          "nom_fichier": "job.md",
+          "section": "Handling Pod and container failures",
+          "page": 1,
+          "passage_id": "doc_38341aa66e9e_c0020",
+          "extrait": "A container in a Pod may fail for a number of reasons, such as because the process in it exited with a non-zero exit code, or the container was killed for exceeding a memory limit, etc. If this happens, and the `.spec.template.spec.restartPolicy = \"OnFailure\"`, then the Pod stays on the node, but th…"
+        }
+      ],
+      "textes_cites": {
+        "3": "This page describes the lifecycle of a Pod. Pods follow a defined lifecycle, starting\nin the `Pending` phase, moving through `Running` if at least one\nof its primary containers starts OK, and then through either the `Succeeded` or\n`Failed` phases depending on whether any container in the Pod terminated in failure.\n\nWhile a Pod runs, the kubelet manages containers and translates the Pod's spec\nfor the container runtime. The kubelet also manages executing\nprobes that track the health of your application.\n\nLike individual application containers, Pods are considered to be relatively\nephemeral (rather than durable) entities. Pods are created, assigned a unique\nID (UID), and scheduled\nto run on nodes where they remain until termination (according to restart policy) or\ndeletion.\nIf a node dies, the Pods running on (or scheduled\nto run on) that node are marked for deletion. The control\nplane marks the Pods for removal after a timeout period.",
+        "4": "A container in a Pod may fail for a number of reasons, such as because the process in it exited with\na non-zero exit code, or the container was killed for exceeding a memory limit, etc. If this\nhappens, and the `.spec.template.spec.restartPolicy = \"OnFailure\"`, then the Pod stays\non the node, but the container is re-run. Therefore, your program needs to handle the case when it is\nrestarted locally, or else specify `.spec.template.spec.restartPolicy = \"Never\"`.\nSee pod lifecycle for more information on `restartPolicy`.\n\nAn entire Pod can also fail, for a number of reasons, such as when the pod is kicked off the node\n(node is upgraded, rebooted, deleted, etc.), or if a container of the Pod fails and the\n`.spec.template.spec.restartPolicy = \"Never\"`. When a Pod fails, then the Job controller\nstarts a new Pod. This means that your application needs to handle the case when it is restarted in a new\npod"
+      },
+      "controles": {
+        "citations_valides": 2,
+        "citations_invalides": [],
+        "phrases_sans_citation": [],
+        "tronquee": false,
+        "phrases_retirees": []
+      },
+      "langue_reponse": "fr",
+      "phrases_hors_langue": [],
+      "affirmations": [
+        {
+          "numero": 1,
+          "phrase": "Quand un nœud meurt, les Pods qui y sont exécutés ou programmés pour s'y exécuter sont marqués pour suppression [3].",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "numero": 2,
+          "phrase": "Le plan de contrôle marque ces Pods pour suppression après une période de délai [3].",
+          "cite": [
+            3
+          ]
+        },
+        {
+          "numero": 3,
+          "phrase": "Si le processus dans un conteneur sort avec un code de sortie non zéro et que la politique de redémarrage est définie sur \"OnFailure\", le conteneur est réexécuté mais le Pod reste sur le nœud [4].",
+          "cite": [
+            4
+          ]
+        }
+      ],
+      "latence_ms": 18082,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 18081
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1321,
+        "tokens_generes": 108,
+        "duree_s": 18.081,
+        "durees_ollama_s": {
+          "chargement": 0.012,
+          "lecture_prompt": 9.002,
+          "generation": 6.918
+        },
+        "premier_mot_s": 11.163,
+        "fin": "stop",
+        "texte_brut": "Quand un nœud meurt, les Pods qui y sont exécutés ou programmés pour s'y exécuter sont marqués pour suppression [3]. Le plan de contrôle marque ces Pods pour suppression après une période de délai [3]. Si le processus dans un conteneur sort avec un code de sortie non zéro et que la politique de redémarrage est définie sur \"OnFailure\", le conteneur est réexécuté mais le Pod reste sur le nœud [4]."
+      }
+    },
+    {
+      "question_id": "cal-21",
+      "type": "multi_passages",
+      "langue": "en",
+      "question": "What is the difference between the Retain and Delete reclaim policies of a PersistentVolume?",
+      "rang": 1,
+      "rangs_sources": [
+        1,
+        4
+      ],
+      "sources": [
+        "doc_9fe43833e202 :: Lifecycle of a volume and claim > Reclaiming > Retain",
+        "doc_9fe43833e202 :: Lifecycle of a volume and claim > Reclaiming > Delete"
+      ],
+      "score_premier": 0.9233,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_9fe43833e202_c0012",
+          "document_id": "doc_9fe43833e202",
+          "titre_section": "Lifecycle of a volume and claim > Reclaiming > Retain",
+          "score": 0.9233,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_b668cb47027b_c0006",
+          "document_id": "doc_b668cb47027b",
+          "titre_section": "Reclaim policy",
+          "score": 0.9123,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_9ce2520a8d0b_c0038",
+          "document_id": "doc_9ce2520a8d0b",
+          "titre_section": "PersistentVolumeClaim retention",
+          "score": 0.9095,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_9fe43833e202_c0013",
+          "document_id": "doc_9fe43833e202",
+          "titre_section": "Lifecycle of a volume and claim > Reclaiming > Delete",
+          "score": 0.9093,
+          "pertinent": true
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_9fe43833e202_c0011",
+          "document_id": "doc_9fe43833e202",
+          "titre_section": "Lifecycle of a volume and claim > Reclaiming",
+          "score": 0.9053,
+          "pertinent": false
+        }
+      ],
+      "statut_llm": "repondu",
+      "reponse": "The `Retain` reclaim policy allows for manual reclamation of the resource after the PersistentVolumeClaim is deleted [persistent-volumes.md, Lifecycle of a volume and claim > Reclaiming > Retain]. With this policy, the PersistentVolume still exists and the volume is considered \"released\" because the previous claimant's data remains on it [persistent-volumes.md, Lifecycle of a volume and claim > Reclaiming > Retain]. The administrator must then manually clean up the data and delete the associated storage asset [persistent-volumes.md, Lifecycle of a volume and claim > Reclaiming > Retain].\n\nIn contrast, for volume plugins that support the `Delete` reclaim policy, deletion removes both the PersistentVolume object from Kubernetes and the associated storage asset in the external infrastructure [persistent-volumes.md, Lifecycle of a volume and claim > Reclaiming > Delete]. Volumes dynamically provisioned inherit the reclaim policy of their StorageClass, which defaults to `Delete` [storage-classes.md, Reclaim policy][persistent-volumes.md, Lifecycle of a volume and claim > Reclaiming > Delete].",
+      "raison_abstention": null,
+      "erreur": null,
+      "citations": [
+        {
+          "numero": 1,
+          "document_id": "doc_9fe43833e202",
+          "nom_fichier": "persistent-volumes.md",
+          "section": "Lifecycle of a volume and claim > Reclaiming > Retain",
+          "page": 1,
+          "passage_id": "doc_9fe43833e202_c0012",
+          "extrait": "The `Retain` reclaim policy allows for manual reclamation of the resource. When the PersistentVolumeClaim is deleted, the PersistentVolume still exists and the volume is considered \"released\". But it is not yet available for another claim because the previous claimant's data remains on the volume. A…"
+        },
+        {
+          "numero": 4,
+          "document_id": "doc_9fe43833e202",
+          "nom_fichier": "persistent-volumes.md",
+          "section": "Lifecycle of a volume and claim > Reclaiming > Delete",
+          "page": 1,
+          "passage_id": "doc_9fe43833e202_c0013",
+          "extrait": "For volume plugins that support the `Delete` reclaim policy, deletion removes both the PersistentVolume object from Kubernetes, as well as the associated storage asset in the external infrastructure. Volumes that were dynamically provisioned inherit the reclaim policy of their StorageClass, which de…"
+        },
+        {
+          "numero": 2,
+          "document_id": "doc_b668cb47027b",
+          "nom_fichier": "storage-classes.md",
+          "section": "Reclaim policy",
+          "page": 1,
+          "passage_id": "doc_b668cb47027b_c0006",
+          "extrait": "PersistentVolumes that are dynamically created by a StorageClass will have the reclaim policy specified in the `reclaimPolicy` field of the class, which can be either `Delete` or `Retain`. If no `reclaimPolicy` is specified when a StorageClass object is created, it will default to `Delete`. Persiste…"
+        }
+      ],
+      "textes_cites": {
+        "1": "The `Retain` reclaim policy allows for manual reclamation of the resource.\nWhen the PersistentVolumeClaim is deleted, the PersistentVolume still exists\nand the volume is considered \"released\". But it is not yet available for\nanother claim because the previous claimant's data remains on the volume.\nAn administrator can manually reclaim the volume with the following steps.\n\n1. Delete the PersistentVolume. The associated storage asset in external infrastructure\n   still exists after the PV is deleted.\n1. Manually clean up the data on the associated storage asset accordingly.\n1. Manually delete the associated storage asset.\n\nIf you want to reuse the same storage asset, create a new PersistentVolume with\nthe same storage asset definition.",
+        "4": "For volume plugins that support the `Delete` reclaim policy, deletion removes\nboth the PersistentVolume object from Kubernetes, as well as the associated\nstorage asset in the external infrastructure. Volumes that were dynamically provisioned\ninherit the reclaim policy of their StorageClass, which\ndefaults to `Delete`. The administrator should configure the StorageClass\naccording to users' expectations; otherwise, the PV must be edited or\npatched after it is created. See\nChange the Reclaim Policy of a PersistentVolume.",
+        "2": "PersistentVolumes that are dynamically created by a StorageClass will have the\nreclaim policy\nspecified in the `reclaimPolicy` field of the class, which can be\neither `Delete` or `Retain`. If no `reclaimPolicy` is specified when a\nStorageClass object is created, it will default to `Delete`.\n\nPersistentVolumes that are created manually and managed via a StorageClass will have\nwhatever reclaim policy they were assigned at creation."
+      },
+      "controles": {
+        "citations_valides": 3,
+        "citations_invalides": [],
+        "phrases_sans_citation": [],
+        "tronquee": false,
+        "phrases_retirees": []
+      },
+      "langue_reponse": "en",
+      "phrases_hors_langue": [],
+      "affirmations": [
+        {
+          "numero": 1,
+          "phrase": "The `Retain` reclaim policy allows for manual reclamation of the resource after the PersistentVolumeClaim is deleted [1].",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "numero": 2,
+          "phrase": "With this policy, the PersistentVolume still exists and the volume is considered \"released\" because the previous claimant's data remains on it [1].",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "numero": 3,
+          "phrase": "The administrator must then manually clean up the data and delete the associated storage asset [1].",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "numero": 4,
+          "phrase": "In contrast, for volume plugins that support the `Delete` reclaim policy, deletion removes both the PersistentVolume object from Kubernetes and the associated storage asset in the external infrastructure [4].",
+          "cite": [
+            4
+          ]
+        },
+        {
+          "numero": 5,
+          "phrase": "Volumes dynamically provisioned inherit the reclaim policy of their StorageClass, which defaults to `Delete` [2][4].",
+          "cite": [
+            2,
+            4
+          ]
+        }
+      ],
+      "latence_ms": 18315,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 18314
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1176,
+        "tokens_generes": 136,
+        "duree_s": 18.314,
+        "durees_ollama_s": {
+          "chargement": 0.01,
+          "lecture_prompt": 7.494,
+          "generation": 8.654
+        },
+        "premier_mot_s": 9.661,
+        "fin": "stop",
+        "texte_brut": "The `Retain` reclaim policy allows for manual reclamation of the resource after the PersistentVolumeClaim is deleted [1]. With this policy, the PersistentVolume still exists and the volume is considered \"released\" because the previous claimant's data remains on it [1]. The administrator must then manually clean up the data and delete the associated storage asset [1].\n\nIn contrast, for volume plugins that support the `Delete` reclaim policy, deletion removes both the PersistentVolume object from Kubernetes and the associated storage asset in the external infrastructure [4]. Volumes dynamically provisioned inherit the reclaim policy of their StorageClass, which defaults to `Delete` [2][4]."
+      }
+    },
+    {
+      "question_id": "cal-22",
+      "type": "sans_reponse",
+      "langue": "en",
+      "question": "How do I override a Helm chart's default values with a values.yaml file during helm install?",
+      "rang": null,
+      "rangs_sources": [],
+      "sources": [],
+      "score_premier": 0.8729,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_c47915ee063e_c0004",
+          "document_id": "doc_c47915ee063e",
+          "titre_section": "Enabling bin packing using RequestedToCapacityRatio > Tuning the score function",
+          "score": 0.8729,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_6613212b0d3e_c0016",
+          "document_id": "doc_6613212b0d3e",
+          "titre_section": "Eviction signals and thresholds > Eviction thresholds > Hard eviction thresholds",
+          "score": 0.8709,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_da18a380b68b_c0019",
+          "document_id": "doc_da18a380b68b",
+          "titre_section": "Probe mechanism details > HTTP probes",
+          "score": 0.8672,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_db2069b44faf_c0013",
+          "document_id": "doc_db2069b44faf",
+          "titre_section": "Services > Dual-stack Service configuration scenarios > Dual-stack defaults on existing Services",
+          "score": 0.8662,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_3cba34c60ff1_c0034",
+          "document_id": "doc_3cba34c60ff1",
+          "titre_section": "Configurable scaling behavior > Example: disable scale down",
+          "score": 0.8657,
+          "pertinent": false
+        }
+      ],
+      "statut_llm": "abstention",
+      "reponse": "Information not found in the corpus",
+      "raison_abstention": {
+        "regle": "modele",
+        "forme": "marqueur",
+        "texte": "The provided passages do not contain information about overriding Helm chart default values or using a `values.yaml` file.\n\nINTROUVABLE_DANS_LES_PASSAGES"
+      },
+      "erreur": null,
+      "citations": [],
+      "textes_cites": {},
+      "controles": {},
+      "langue_reponse": null,
+      "phrases_hors_langue": [],
+      "affirmations": [],
+      "latence_ms": 13258,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 13257
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1363,
+        "tokens_generes": 34,
+        "duree_s": 13.257,
+        "durees_ollama_s": {
+          "chargement": 0.017,
+          "lecture_prompt": 9.06,
+          "generation": 2.082
+        },
+        "premier_mot_s": 11.175,
+        "fin": "stop",
+        "texte_brut": "The provided passages do not contain information about overriding Helm chart default values or using a `values.yaml` file.\n\nINTROUVABLE_DANS_LES_PASSAGES"
+      }
+    },
+    {
+      "question_id": "cal-23",
+      "type": "sans_reponse",
+      "langue": "en",
+      "question": "How do I enforce strict mTLS between all services of a namespace with Istio?",
+      "rang": null,
+      "rangs_sources": [],
+      "sources": [],
+      "score_premier": 0.8718,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_ff097eaebc0b_c0019",
+          "document_id": "doc_ff097eaebc0b",
+          "titre_section": "Types of resource quota > Quota on object count > Specialized syntax",
+          "score": 0.8718,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_ee46e4ae69ab_c0001",
+          "document_id": "doc_ee46e4ae69ab",
+          "titre_section": "(introduction)",
+          "score": 0.871,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_06b70ffff8db_c0005",
+          "document_id": "doc_06b70ffff8db",
+          "titre_section": "Cluster administrators > Configure least-privilege access to Secrets > Restrict Access for Secrets",
+          "score": 0.8702,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_f7e035661d19_c0012",
+          "document_id": "doc_f7e035661d19",
+          "titre_section": "How to use service accounts > Restricting access to Secrets (deprecated)",
+          "score": 0.8656,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_117c1966db30_c0008",
+          "document_id": "doc_117c1966db30",
+          "titre_section": "Kubernetes RBAC - privilege escalation risks > Workload creation",
+          "score": 0.8644,
+          "pertinent": false
+        }
+      ],
+      "statut_llm": "abstention",
+      "reponse": "Information not found in the corpus",
+      "raison_abstention": {
+        "regle": "modele",
+        "forme": "marqueur",
+        "texte": "The provided passages do not contain information about enforcing strict mTLS between services using Istio.\n\nINTROUVABLE_DANS_LES_PASSAGES"
+      },
+      "erreur": null,
+      "citations": [],
+      "textes_cites": {},
+      "controles": {},
+      "langue_reponse": null,
+      "phrases_hors_langue": [],
+      "affirmations": [],
+      "latence_ms": 12589,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 12589
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1283,
+        "tokens_generes": 30,
+        "duree_s": 12.589,
+        "durees_ollama_s": {
+          "chargement": 0.02,
+          "lecture_prompt": 8.632,
+          "generation": 1.809
+        },
+        "premier_mot_s": 10.779,
+        "fin": "stop",
+        "texte_brut": "The provided passages do not contain information about enforcing strict mTLS between services using Istio.\n\nINTROUVABLE_DANS_LES_PASSAGES"
+      }
+    },
+    {
+      "question_id": "cal-24",
+      "type": "sans_reponse",
+      "langue": "en",
+      "question": "Which commands upgrade the control plane with kubeadm upgrade apply?",
+      "rang": null,
+      "rangs_sources": [],
+      "sources": [],
+      "score_premier": 0.875,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_8daed9825190_c0000",
+          "document_id": "doc_8daed9825190",
+          "titre_section": "(introduction)",
+          "score": 0.875,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_7fc41bfb701b_c0000",
+          "document_id": "doc_7fc41bfb701b",
+          "titre_section": "(introduction)",
+          "score": 0.8609,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_0fd1fc2f5ff1_c0013",
+          "document_id": "doc_0fd1fc2f5ff1",
+          "titre_section": "Architecture variations > Control plane deployment options",
+          "score": 0.8541,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_7fc41bfb701b_c0002",
+          "document_id": "doc_7fc41bfb701b",
+          "titre_section": "Component configuration",
+          "score": 0.8524,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_e08e3a3e7dca_c0004",
+          "document_id": "doc_e08e3a3e7dca",
+          "titre_section": "Choose an admission control mechanism",
+          "score": 0.8482,
+          "pertinent": false
+        }
+      ],
+      "statut_llm": "abstention",
+      "reponse": "Information not found in the corpus",
+      "raison_abstention": {
+        "regle": "modele",
+        "forme": "marqueur",
+        "texte": "The provided passages do not contain information about the `kubeadm upgrade apply` command or how to use it to upgrade the control plane.\n\nINTROUVABLE_DANS_LES_PASSAGES"
+      },
+      "erreur": null,
+      "citations": [],
+      "textes_cites": {},
+      "controles": {},
+      "langue_reponse": null,
+      "phrases_hors_langue": [],
+      "affirmations": [],
+      "latence_ms": 11734,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 11734
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1132,
+        "tokens_generes": 41,
+        "duree_s": 11.734,
+        "durees_ollama_s": {
+          "chargement": 0.013,
+          "lecture_prompt": 7.07,
+          "generation": 2.501
+        },
+        "premier_mot_s": 9.232,
+        "fin": "stop",
+        "texte_brut": "The provided passages do not contain information about the `kubeadm upgrade apply` command or how to use it to upgrade the control plane.\n\nINTROUVABLE_DANS_LES_PASSAGES"
+      }
+    },
+    {
+      "question_id": "cal-25",
+      "type": "sans_reponse",
+      "langue": "fr",
+      "question": "Comment écrire un pipeline GitLab CI qui déploie une application sur Kubernetes ?",
+      "rang": null,
+      "rangs_sources": [],
+      "sources": [],
+      "score_premier": 0.8665,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_f1761665a0c7_c0017",
+          "document_id": "doc_f1761665a0c7",
+          "titre_section": "Using labels effectively",
+          "score": 0.8665,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_9876c9a31f18_c0001",
+          "document_id": "doc_9876c9a31f18",
+          "titre_section": "Labels",
+          "score": 0.8646,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_f014af52f9a8_c0004",
+          "document_id": "doc_f014af52f9a8",
+          "titre_section": "Creating a Deployment",
+          "score": 0.864,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_4a9ca9b6ebb4_c0005",
+          "document_id": "doc_4a9ca9b6ebb4",
+          "titre_section": "Understanding Kubernetes objects > Describing a Kubernetes object",
+          "score": 0.8635,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_f014af52f9a8_c0007",
+          "document_id": "doc_f014af52f9a8",
+          "titre_section": "Creating a Deployment",
+          "score": 0.8628,
+          "pertinent": false
+        }
+      ],
+      "statut_llm": "abstention",
+      "reponse": "Information introuvable dans le corpus",
+      "raison_abstention": {
+        "regle": "modele",
+        "forme": "implicite",
+        "texte": "Les passages fournis ne contiennent pas d'information sur la création ou l'utilisation d'un pipeline GitLab CI pour déployer une application sur Kubernetes."
+      },
+      "erreur": null,
+      "citations": [],
+      "textes_cites": {},
+      "controles": {},
+      "langue_reponse": null,
+      "phrases_hors_langue": [],
+      "affirmations": [],
+      "latence_ms": 14961,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 14961
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1509,
+        "tokens_generes": 32,
+        "duree_s": 14.961,
+        "durees_ollama_s": {
+          "chargement": 0.012,
+          "lecture_prompt": 10.86,
+          "generation": 1.967
+        },
+        "premier_mot_s": 12.994,
+        "fin": "stop",
+        "texte_brut": "Les passages fournis ne contiennent pas d'information sur la création ou l'utilisation d'un pipeline GitLab CI pour déployer une application sur Kubernetes."
+      }
+    },
+    {
+      "question_id": "cal-26",
+      "type": "sans_reponse",
+      "langue": "en",
+      "question": "What is the maximum number of nodes a single Kubernetes cluster officially supports?",
+      "rang": null,
+      "rangs_sources": [],
+      "sources": [],
+      "score_premier": 0.8722,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_dc15ee9ead54_c0011",
+          "document_id": "doc_dc15ee9ead54",
+          "titre_section": "Set up a node to support user namespaces",
+          "score": 0.8722,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_1786d11629ff_c0000",
+          "document_id": "doc_1786d11629ff",
+          "titre_section": "(introduction)",
+          "score": 0.8713,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_3728dde02115_c0002",
+          "document_id": "doc_3728dde02115",
+          "titre_section": "EndpointSlice API",
+          "score": 0.8587,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_dc15ee9ead54_c0010",
+          "document_id": "doc_dc15ee9ead54",
+          "titre_section": "Set up a node to support user namespaces",
+          "score": 0.8585,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_1786d11629ff_c0002",
+          "document_id": "doc_1786d11629ff",
+          "titre_section": "Dynamic volume limits",
+          "score": 0.858,
+          "pertinent": false
+        }
+      ],
+      "statut_llm": "abstention",
+      "reponse": "Information not found in the corpus",
+      "raison_abstention": {
+        "regle": "modele",
+        "forme": "marqueur",
+        "texte": "The provided passages do not contain information about the maximum number of nodes a single Kubernetes cluster officially supports.\n\nINTROUVABLE_DANS_LES_PASSAGES"
+      },
+      "erreur": null,
+      "citations": [],
+      "textes_cites": {},
+      "controles": {},
+      "langue_reponse": null,
+      "phrases_hors_langue": [],
+      "affirmations": [],
+      "latence_ms": 14323,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 14323
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1473,
+        "tokens_generes": 32,
+        "duree_s": 14.323,
+        "durees_ollama_s": {
+          "chargement": 0.027,
+          "lecture_prompt": 10.2,
+          "generation": 1.955
+        },
+        "premier_mot_s": 12.368,
+        "fin": "stop",
+        "texte_brut": "The provided passages do not contain information about the maximum number of nodes a single Kubernetes cluster officially supports.\n\nINTROUVABLE_DANS_LES_PASSAGES"
+      }
+    },
+    {
+      "question_id": "cal-27",
+      "type": "sans_reponse",
+      "langue": "en",
+      "question": "How do I back up etcd with etcdctl snapshot save?",
+      "rang": null,
+      "rangs_sources": [],
+      "sources": [],
+      "score_premier": 0.8528,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_38341aa66e9e_c0040",
+          "document_id": "doc_38341aa66e9e",
+          "titre_section": "Job termination and cleanup",
+          "score": 0.8528,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_6ff6489cbca3_c0013",
+          "document_id": "doc_6ff6489cbca3",
+          "titre_section": "Risks and caveats > Memory-backed volumes",
+          "score": 0.8505,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_b21439ef0511_c0007",
+          "document_id": "doc_b21439ef0511",
+          "titre_section": "The etcd API",
+          "score": 0.846,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_45ca489a133c_c0001",
+          "document_id": "doc_45ca489a133c",
+          "titre_section": "Protection for Secret data on nodes",
+          "score": 0.8456,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_5b834391ef0a_c0018",
+          "document_id": "doc_5b834391ef0a",
+          "titre_section": "Provisioning Volumes from Snapshots",
+          "score": 0.8436,
+          "pertinent": false
+        }
+      ],
+      "statut_llm": "abstention",
+      "reponse": "Information not found in the corpus",
+      "raison_abstention": {
+        "regle": "modele",
+        "forme": "marqueur",
+        "texte": "The provided passages do not contain information on how to back up etcd with `etcdctl snapshot save`.\n\nINTROUVABLE_DANS_LES_PASSAGES"
+      },
+      "erreur": null,
+      "citations": [],
+      "textes_cites": {},
+      "controles": {},
+      "langue_reponse": null,
+      "phrases_hors_langue": [],
+      "affirmations": [],
+      "latence_ms": 11625,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 11625
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1378,
+        "tokens_generes": 34,
+        "duree_s": 11.625,
+        "durees_ollama_s": {
+          "chargement": 0.012,
+          "lecture_prompt": 7.27,
+          "generation": 2.147
+        },
+        "premier_mot_s": 9.477,
+        "fin": "stop",
+        "texte_brut": "The provided passages do not contain information on how to back up etcd with `etcdctl snapshot save`.\n\nINTROUVABLE_DANS_LES_PASSAGES"
+      }
+    },
+    {
+      "question_id": "cal-28",
+      "type": "ambigue",
+      "langue": "en",
+      "question": "Since the kubelet needs Docker on every node, how should Docker be configured for it?",
+      "rang": null,
+      "rangs_sources": [
+        null
+      ],
+      "sources": [
+        "doc_afccba196224 :: (introduction)"
+      ],
+      "score_premier": 0.8942,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_0aa59a4a33fb_c0002",
+          "document_id": "doc_0aa59a4a33fb",
+          "titre_section": "Configurations for local ephemeral storage",
+          "score": 0.8942,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_b21439ef0511_c0011",
+          "document_id": "doc_b21439ef0511",
+          "titre_section": "Container runtime socket > Mitigations",
+          "score": 0.894,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_7f648da2a799_c0001",
+          "document_id": "doc_7f648da2a799",
+          "titre_section": "Node to Control Plane",
+          "score": 0.8872,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_4bdb32d8092f_c0017",
+          "document_id": "doc_4bdb32d8092f",
+          "titre_section": "Cluster-level logging architectures > Using a sidecar container with the logging agent > Streaming sidecar container",
+          "score": 0.8872,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_7f648da2a799_c0002",
+          "document_id": "doc_7f648da2a799",
+          "titre_section": "Node to Control Plane",
+          "score": 0.8866,
+          "pertinent": false
+        }
+      ],
+      "statut_llm": "abstention",
+      "reponse": "Information not found in the corpus",
+      "raison_abstention": {
+        "regle": "modele",
+        "forme": "marqueur",
+        "texte": "The provided passages do not contain information about configuring Docker for the kubelet.\nINTROUVABLE_DANS_LES_PASSAGES"
+      },
+      "erreur": null,
+      "citations": [],
+      "textes_cites": {},
+      "controles": {},
+      "langue_reponse": null,
+      "phrases_hors_langue": [],
+      "affirmations": [],
+      "latence_ms": 14161,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 14161
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1466,
+        "tokens_generes": 27,
+        "duree_s": 14.161,
+        "durees_ollama_s": {
+          "chargement": 0.012,
+          "lecture_prompt": 10.368,
+          "generation": 1.619
+        },
+        "premier_mot_s": 12.542,
+        "fin": "stop",
+        "texte_brut": "The provided passages do not contain information about configuring Docker for the kubelet.\nINTROUVABLE_DANS_LES_PASSAGES"
+      }
+    },
+    {
+      "question_id": "cal-29",
+      "type": "ambigue",
+      "langue": "fr",
+      "question": "Comment le kubelet choisit-il le nœud sur lequel placer un nouveau Pod ?",
+      "rang": 5,
+      "rangs_sources": [
+        5
+      ],
+      "sources": [
+        "doc_a3289ad80b90 :: kube-scheduler"
+      ],
+      "score_premier": 0.8578,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_a65a21df7585_c0007",
+          "document_id": "doc_a65a21df7585",
+          "titre_section": "Non-Template Pod acquisitions",
+          "score": 0.8578,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_c8a9ec85ae5a_c0004",
+          "document_id": "doc_c8a9ec85ae5a",
+          "titre_section": "nodeSelector",
+          "score": 0.8537,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_38341aa66e9e_c0062",
+          "document_id": "doc_38341aa66e9e",
+          "titre_section": "Advanced usage > Specifying your own Pod selector",
+          "score": 0.851,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_cbc36d3260c9_c0012",
+          "document_id": "doc_cbc36d3260c9",
+          "titre_section": "Updating a DaemonSet",
+          "score": 0.8502,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_a3289ad80b90_c0004",
+          "document_id": "doc_a3289ad80b90",
+          "titre_section": "kube-scheduler > Node selection in kube-scheduler",
+          "score": 0.85,
+          "pertinent": true
+        }
+      ],
+      "statut_llm": "repondu",
+      "reponse": "Le kube-scheduler sélectionne un nœud pour le Pod dans une opération à deux étapes : le filtrage et le scoring [kube-scheduler.md, kube-scheduler > Node selection in kube-scheduler].\nLa phase de filtrage trouve l'ensemble des Nœuds où il est possible de planifier le Pod, par exemple en vérifiant s'il dispose de ressources suffisantes [kube-scheduler.md, kube-scheduler > Node selection in kube-scheduler].\nLa phase de scoring classe les nœuds restants pour choisir la meilleure position du Pod en attribuant un score à chaque nœud survivant au filtrage [kube-scheduler.md, kube-scheduler > Node selection in kube-scheduler].",
+      "raison_abstention": null,
+      "erreur": null,
+      "citations": [
+        {
+          "numero": 5,
+          "document_id": "doc_a3289ad80b90",
+          "nom_fichier": "kube-scheduler.md",
+          "section": "kube-scheduler > Node selection in kube-scheduler",
+          "page": 1,
+          "passage_id": "doc_a3289ad80b90_c0004",
+          "extrait": "kube-scheduler selects a node for the pod in a 2-step operation: 1. Filtering 1. Scoring The _filtering_ step finds the set of Nodes where it's feasible to schedule the Pod. For example, the PodFitsResources filter checks whether a candidate Node has enough available resources to meet a Pod's specif…"
+        }
+      ],
+      "textes_cites": {
+        "5": "kube-scheduler selects a node for the pod in a 2-step operation:\n\n1. Filtering\n1. Scoring\n\nThe _filtering_ step finds the set of Nodes where it's feasible to\nschedule the Pod. For example, the PodFitsResources filter checks whether a\ncandidate Node has enough available resources to meet a Pod's specific\nresource requests. After this step, the node list contains any suitable\nNodes; often, there will be more than one. If the list is empty, that\nPod isn't (yet) schedulable.\n\nIn the _scoring_ step, the scheduler ranks the remaining nodes to choose\nthe most suitable Pod placement. The scheduler assigns a score to each Node\nthat survived filtering, basing this score on the active scoring rules.\n\nFinally, kube-scheduler assigns the Pod to the Node with the highest ranking.\nIf there is more than one node with equal scores, kube-scheduler selects\none of these at random.\n\nThere are two supported ways to configure the filtering and scoring behavior\nof the scheduler:\n\n1. Scheduling Policies allow you"
+      },
+      "controles": {
+        "citations_valides": 1,
+        "citations_invalides": [],
+        "phrases_sans_citation": [],
+        "tronquee": false,
+        "phrases_retirees": [
+          "Le kubelet ne choisit pas le nœud pour placer un nouveau Pod ;",
+          "c'est le kube-scheduler qui effectue ce choix."
+        ]
+      },
+      "langue_reponse": "fr",
+      "phrases_hors_langue": [],
+      "affirmations": [
+        {
+          "numero": 1,
+          "phrase": "Le kube-scheduler sélectionne un nœud pour le Pod dans une opération à deux étapes : le filtrage et le scoring [5].",
+          "cite": [
+            5
+          ]
+        },
+        {
+          "numero": 2,
+          "phrase": "La phase de filtrage trouve l'ensemble des Nœuds où il est possible de planifier le Pod, par exemple en vérifiant s'il dispose de ressources suffisantes [5].",
+          "cite": [
+            5
+          ]
+        },
+        {
+          "numero": 3,
+          "phrase": "La phase de scoring classe les nœuds restants pour choisir la meilleure position du Pod en attribuant un score à chaque nœud survivant au filtrage [5].",
+          "cite": [
+            5
+          ]
+        }
+      ],
+      "latence_ms": 21535,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 21535
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1486,
+        "tokens_generes": 136,
+        "duree_s": 21.534,
+        "durees_ollama_s": {
+          "chargement": 0.006,
+          "lecture_prompt": 10.535,
+          "generation": 8.912
+        },
+        "premier_mot_s": 12.622,
+        "fin": "stop",
+        "texte_brut": "Le kubelet ne choisit pas le nœud pour placer un nouveau Pod ; c'est le kube-scheduler qui effectue ce choix.\nLe kube-scheduler sélectionne un nœud pour le Pod dans une opération à deux étapes : le filtrage et le scoring [5].\nLa phase de filtrage trouve l'ensemble des Nœuds où il est possible de planifier le Pod, par exemple en vérifiant s'il dispose de ressources suffisantes [5].\nLa phase de scoring classe les nœuds restants pour choisir la meilleure position du Pod en attribuant un score à chaque nœud survivant au filtrage [5].",
+        "texte_retenu": "Le kube-scheduler sélectionne un nœud pour le Pod dans une opération à deux étapes : le filtrage et le scoring [5].\nLa phase de filtrage trouve l'ensemble des Nœuds où il est possible de planifier le Pod, par exemple en vérifiant s'il dispose de ressources suffisantes [5].\nLa phase de scoring classe les nœuds restants pour choisir la meilleure position du Pod en attribuant un score à chaque nœud survivant au filtrage [5]."
+      }
+    },
+    {
+      "question_id": "cal-30",
+      "type": "ambigue",
+      "langue": "en",
+      "question": "How do I live-migrate a running Pod to another node without restarting it?",
+      "rang": null,
+      "rangs_sources": [
+        null
+      ],
+      "sources": [
+        "doc_718b844c12c5 :: Pod lifetime > Pods and fault recovery"
+      ],
+      "score_premier": 0.8902,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_718b844c12c5_c0002",
+          "document_id": "doc_718b844c12c5",
+          "titre_section": "Pod lifetime",
+          "score": 0.8902,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_8d7b9847187b_c0026",
+          "document_id": "doc_8d7b9847187b",
+          "titre_section": "Pre-scheduled Pods",
+          "score": 0.8869,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_9fe43833e202_c0046",
+          "document_id": "doc_9fe43833e202",
+          "titre_section": "Persistent Volumes > Node Affinity > Updates to node affinity",
+          "score": 0.8862,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_38341aa66e9e_c0068",
+          "document_id": "doc_38341aa66e9e",
+          "titre_section": "Alternatives > Bare Pods",
+          "score": 0.886,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_718b844c12c5_c0070",
+          "document_id": "doc_718b844c12c5",
+          "titre_section": "Pod behavior during kubelet restarts > Detection of kubelet restarts",
+          "score": 0.884,
+          "pertinent": false
+        }
+      ],
+      "statut_llm": "abstention",
+      "reponse": "Information not found in the corpus",
+      "raison_abstention": {
+        "regle": "modele",
+        "forme": "marqueur",
+        "texte": "The provided passages do not contain information on how to live-migrate a running Pod to another node without restarting it.\n\nINTROUVABLE_DANS_LES_PASSAGES"
+      },
+      "erreur": null,
+      "citations": [],
+      "textes_cites": {},
+      "controles": {},
+      "langue_reponse": null,
+      "phrases_hors_langue": [],
+      "affirmations": [],
+      "latence_ms": 12935,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 12935
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1272,
+        "tokens_generes": 35,
+        "duree_s": 12.935,
+        "durees_ollama_s": {
+          "chargement": 0.014,
+          "lecture_prompt": 8.617,
+          "generation": 2.141
+        },
+        "premier_mot_s": 10.793,
+        "fin": "stop",
+        "texte_brut": "The provided passages do not contain information on how to live-migrate a running Pod to another node without restarting it.\n\nINTROUVABLE_DANS_LES_PASSAGES"
+      }
+    }
+  ]
+}

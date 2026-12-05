@@ -1,0 +1,5 @@
+{
+  "juge": "Claude (Anthropic, modèle claude-opus-5-5), dans la conversation du projet",
+  "date": "2026-12-05",
+  "methode": "notes de la v1 reprises pour les 46 réponses identiques (même texte, élément par élément) ; les 4 réponses qui ont changé (test-12, 17, 20, 29) notées de la même façon : chaque réponse lue avec le texte complet des passages cités. Une phrase sans citation vaut « non » d'office."
+}

@@ -303,3 +303,23 @@ def test_abstention_implicite_formes_observees_en_demo(tmp_path: Path, texte: st
     r = _repondre(tmp_path, "Comment configurer Jenkins ?", LLMFactice(texte))
     assert r.statut == "abstention"
     assert r.reponse == MESSAGES_ABSTENTION["fr"]
+
+
+def test_filtre_des_phrases_sans_citation(tmp_path: Path) -> None:
+    """D35 : avec phrases_sans_citation: retirer, la réponse affichée n'a plus que du cité."""
+    texte = "Forbid prevents concurrent runs of the same CronJob.\nThe new run is skipped [1]."
+    cfg = _cfg(tmp_path)
+    cfg = cfg.model_copy(
+        update={
+            "generation": cfg.generation.model_copy(update={"phrases_sans_citation": "retirer"})
+        }
+    )
+    r = repondre("What does Forbid do?", cfg, _recherche(), LLMFactice(texte), VERSION, NOMS)  # type: ignore[arg-type]
+    assert r.statut == "repondu"
+    assert "prevents concurrent" not in r.reponse and "skipped" in r.reponse
+    assert r.controles["phrases_retirees"] == [
+        "Forbid prevents concurrent runs of the same CronJob."
+    ]
+    assert r.llm is not None and r.llm["texte_retenu"] == "The new run is skipped [1]."
+    garde = _repondre(tmp_path, "What does Forbid do?", LLMFactice(texte))
+    assert "prevents concurrent" in garde.reponse and garde.controles["phrases_retirees"] == []

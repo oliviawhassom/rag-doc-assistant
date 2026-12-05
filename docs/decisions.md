@@ -611,3 +611,34 @@ Sur `retours-v1`, ni p2 ni p3 ne répondent plus « Kubernetes is an add-on » :
 Les trois refus portent sur les questions « ambiguës » à prémisse fausse : la consigne ajoutée pour elles (« dire que la prémisse est contredite, puis répondre ») produit l'effet inverse, et le petit modèle refuse. cal-29, que p2 corrigeait bien (« ce n'est pas le kubelet mais le kube-scheduler »), est désormais refusée.
 
 **Bilan des prompts (D33, D34).** Deux tentatives, deux effets de bord : plus de règles améliorent le fond mais dégradent la discipline des citations (p3) ou la prise en charge des prémisses fausses (p4). Avec qwen3.5:4b, le prompt n'est plus le bon levier. p2 reste. Pistes suivantes, hors prompt : un modèle plus grand (sur une machine qui le permet), ou un contrôle après génération qui retire les phrases sans citation.
+
+## D35 — Retirer les phrases sans citation après la génération
+
+*6 décembre 2026 · EF16, section 7 · statut : **appliquée** (p2 + filtre, configuration v1.1)*
+
+**Idée** (tirée de D33 et D34). Le modèle oublie parfois la citation d'une phrase juste ; les prompts qui le lui rappellent ont des effets de bord. Le contrôle passe donc dans le code : avec `generation.phrases_sans_citation: retirer`, les phrases factuelles sans citation sont retirées de la réponse, à condition qu'au moins une phrase citée reste (sinon la réponse est gardée telle quelle, phrases signalées). Les phrases retirées sont listées dans les contrôles et le journal ; `texte_brut` reste celui du modèle, `texte_retenu` est le texte affiché. Valeur par défaut : `garder` (comportement de la v1).
+
+**Mesure de la coupure au point-virgule.** En préparant le filtre, la règle de D32 est étendue au point-virgule : « Labels are not unique across objects; multiple objects can carry the same label [1][2]. » est une seule phrase citée. Correction de mesure : fidélité de test-v1 0,88 → **0,89** (111 / 125), notes des phrases recollées revues (test-48, cal-17, cal-29).
+
+**Rejeu sans relancer le LLM.** Le filtre ne dépend que du texte du modèle, enregistré dans `resultats.json` : `scripts/rejouer_filtre.py` l'applique à une évaluation existante (dossier `<nom>-filtre`), reprend les notes des éléments inchangés et laisse à noter les autres (exactitude des réponses retouchées comprise).
+
+**Exploration sur calibration-v1** (5 décembre au soir, même machine) :
+
+| calibration-v1 | p2 | p2 + filtre | p3 | p3 + filtre |
+|---|---|---|---|---|
+| Exactitude | 0,91 | 0,87 | 0,91 | 0,91 |
+| Fidélité | 0,82 | 0,87 | 0,84 | **0,93** |
+| Abstentions à tort | 0,04 | 0,04 | 0,08 | 0,08 |
+| Latence p95 | 20,6 s | 20,6 s | 21,5 s | 21,5 s |
+
+Le filtre coûte parfois en lisibilité : une réponse peut commencer par « This allows… » sans antécédent, ou par des citations orphelines (test-50), et p2 + filtre perd cal-30, dont la seule phrase qui corrigeait la prémisse n'était pas citée.
+
+**Mesure déjà faite sur le test, dite ici.** Le rejeu de p2 + filtre sur l'évaluation test-v1 du 5 décembre donne : exactitude 0,87 (inchangée), fidélité **0,93** [0,86 ; 0,98] (111 / 120), citations 0,94, abstentions et latence inchangées (0,05 ; 19,6 s).
+
+**Confirmation, règle fixée avant de lancer le test.** Candidat choisi sur la calibration : **p3 + filtre** (`configs/experiences/prompt-p3-filtre.yaml`), évalué une fois sur test-v1. Il est adopté si, par rapport à la v1.1 (p2, 5 décembre) : la fidélité augmente ; l'exactitude ne baisse pas de plus de 0,05 ; les abstentions à tort restent ≤ 0,10 ; la latence p95 respecte ENF01 (≤ 20 s). Sinon, **p2 + filtre** est adopté, puisqu'il remplit déjà ces conditions sur le test. Dans les deux cas, ce sont les derniers réglages de la v1.1 : le jeu de test ne sert plus à choisir.
+
+**Confirmation** (6 décembre 2026, 00 h 34, `rapports/eval/20261206-003422-test-v1`). p3 + filtre dépasse ENF01 : latence p95 **25,8 s** (> 20 s), abstentions à tort 0,07. **p3 + filtre n'est pas adopté**, sans qu'il soit besoin de noter ses réponses. Conformément à la règle, **p2 + filtre est adopté** : `configs/default.yaml` et `configs/serveur.yaml` passent à `phrases_sans_citation: retirer`, version de configuration v1.1.
+
+**Résultats de la v1.1 sur test-v1** (p2 + filtre, rejeu de l'évaluation du 5 décembre) : Recall@5 0,88 · MRR 0,71 · exactitude 0,87 [0,76 ; 0,97] · **fidélité 0,93 [0,86 ; 0,98]**, objectif de 0,90 atteint · précision des citations 0,94 · abstentions à tort 0,05 · rappel d'abstention 1,00 · latence p95 19,6 s. Le jeu de test ne sert plus à régler la v1.1.
+
+**Correction d'affichage.** Avant toute notation, `rag eval` affichait « fidélité 0.00 » pour cette exécution : les réponses dont toutes les phrases sont sans citation étaient comptées d'office. Une réponse à une question avec référence n'est maintenant comptée qu'une fois son exactitude notée.

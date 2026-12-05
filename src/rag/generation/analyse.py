@@ -161,13 +161,13 @@ def phrases_factuelles(texte: str) -> list[tuple[str, tuple[int, ...]]]:
             fusionnees.append(phrase)
     # « … exposed to Containers: `PostStart` and `PreStop`. [4] » (D28) ou « … supports
     # three modes for namespaces: `enforce`, `audit`, and `warn` [1][2]. » (D32) : une
-    # phrase coupée au deux-points, sans citation, est recollée à sa suite si celle-ci
-    # porte la citation. Les éléments de liste (« - … ») restent à part.
+    # phrase coupée au deux-points ou au point-virgule (D35), sans citation, est recollée
+    # à sa suite si celle-ci porte la citation. Les éléments de liste restent à part.
     recollees: list[str] = []
     for phrase in fusionnees:
         if (
             recollees
-            and recollees[-1].endswith(":")
+            and recollees[-1].endswith((":", ";"))
             and _CITATION.search(recollees[-1]) is None
             and _CITATION.search(phrase) is not None
             and not phrase.lstrip().startswith(("-", "*"))
@@ -192,3 +192,25 @@ def phrases_factuelles(texte: str) -> list[tuple[str, tuple[int, ...]]]:
 def phrases_sans_citation(texte: str) -> list[str]:
     """Phrases factuelles qui ne portent aucune citation (contrôle d'EF16)."""
     return [phrase for phrase, numeros in phrases_factuelles(texte) if not numeros]
+
+
+def retirer_phrases_sans_citation(texte: str) -> tuple[str, list[str]]:
+    """Retire du texte les phrases factuelles sans citation (D35).
+
+    Renvoie le texte et les phrases retirées. Une phrase qu'on ne retrouve pas telle
+    quelle dans le texte (recollée à partir de morceaux) est laissée en place. Si plus
+    aucune citation ne resterait, le texte est rendu inchangé : la réponse n'est pas
+    vidée, elle garde ses phrases signalées.
+    """
+    retirees: list[str] = []
+    resultat = texte
+    for phrase in phrases_sans_citation(texte):
+        if phrase in resultat:
+            resultat = resultat.replace(phrase, "", 1)
+            retirees.append(phrase)
+    if not retirees or not _CITATION.search(resultat):
+        return texte, []
+    resultat = re.sub(r"[ \t]{2,}", " ", resultat)
+    resultat = re.sub(r"[ \t]+\n", "\n", resultat)
+    resultat = re.sub(r"\n{3,}", "\n\n", resultat)
+    return resultat.strip(), retirees

@@ -1,0 +1,94 @@
+# Expérience D35 : identique à default.yaml (prompt p2), avec les phrases sans citation retirées.
+# Configuration d'exécution. Tous les réglages vivent ici, pas dans le code (ENF15).
+# Une clé inconnue fait échouer le chargement : une faute de frappe ne passe pas en silence.
+version: "v0.1"
+
+stockage:
+  # Relatif au dossier depuis lequel la commande est lancée.
+  dossier: store
+
+ingestion:
+  extensions_acceptees: [".pdf", ".txt", ".md"]
+  taille_max_mo: 50              # 1 Mo = 1 048 576 octets
+  # En dessous de ce nombre moyen de caractères par page (après nettoyage),
+  # un PDF est considéré sans couche texte (numérisé) et rejeté.
+  min_caracteres_par_page: 20
+
+  nettoyage:
+    entetes_pieds: true          # retirer les lignes répétées en haut/bas de page (PDF)
+    lignes_bord: 2               # nb de lignes non vides examinées en haut et en bas de chaque page
+    seuil_repetition: 0.5        # part minimale des pages où la ligne doit revenir
+    min_pages_detection: 3       # en dessous, on ne cherche pas d'en-têtes répétés
+    cesures: true                # recoller « infor-\nmation » (PDF uniquement)
+    markdown_hugo: true          # nettoyer front matter et shortcodes Hugo (docs Kubernetes)
+    variables_hugo:              # valeurs des {{< skew … >}} / {{< param … >}}
+      currentVersion: "1.35"
+      latestVersion: "1.35"
+      currentPatchVersion: "1.35.0"
+      version: "v1.35"
+
+decoupage:
+  # « taille_fixe » : fenêtres de N tokens avec chevauchement.
+  # « titres » : paragraphes regroupés jusqu'à N tokens, coupes entre paragraphes.
+  # Dans les deux cas, un passage ne franchit jamais une frontière de section (D5).
+  strategie: taille_fixe
+  taille: 256                    # en tokens ; 256 = taille de comparaison des modèles (D4)
+  chevauchement: 32              # en tokens, taille fixe seulement
+  tokenizer:
+    # Tokenizer XLM-RoBERTa, partagé par bge-m3 et multilingual-e5 (D4).
+    modele: BAAI/bge-m3
+    # Hash du commit Hugging Face, figé pour la reproductibilité (relevé le
+    # 8 novembre 2026). « main » suivrait la dernière version, avec un avertissement.
+    revision: 5617a9f61b028005a4858fdac845db406aefb181
+  sections_exclues:              # avec leurs sous-sections (D7)
+    - "What's next"
+  contexte_section: true         # chemin de section en tête du texte encodé (D5)
+
+embeddings:
+  # Modèle petit et multilingue (D2, D4) ; bge-m3 dans configs/experiences/.
+  modele: intfloat/multilingual-e5-small
+  # Hash du commit Hugging Face, figé pour la reproductibilité (relevé le
+  # 9 novembre 2026). « main » suivrait la dernière version, avec un avertissement.
+  revision: 614241f622f53c4eeff9890bdc4f31cfecc418b3
+  # e5 attend ces préfixes ; sans eux, ses performances baissent (D4).
+  prefixe_requete: "query: "
+  prefixe_passage: "passage: "
+  normaliser: true               # norme 1 : le score de l'index est le cosinus
+  taille_lot: 32                 # textes encodés à la fois (n'entre pas dans l'empreinte)
+
+recherche:
+  k: 5                           # passages renvoyés (EF11)
+  # Abstention sans appeler le LLM si le meilleur score est en dessous (EF18).
+  # Filet de sécurité contre le hors-sujet seulement (D23, D24) : 0,85 refusait à
+  # tort une vraie question française (score 0,8385) ; l'abstention repose sur le LLM.
+  seuil_abstention: 0.80
+  question_max_caracteres: 1000  # ENF10 : au-delà, la question est refusée
+
+generation:
+  fournisseur: ollama            # « api » : prévu au module d'évaluation (juge), non branché
+  mode_local: true               # ENF11 : refuse tout envoi hors de cette machine
+  # Choisi après les séries 2a et 2b (D22) ; l'empreinte des poids mesurés est
+  # vérifiée à chaque génération : un modèle retéléchargé différent est refusé.
+  modele: qwen3.5:4b
+  empreinte_attendue: sha256:d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04
+  url: http://localhost:11434
+  # Fixés explicitement : la valeur par défaut d'Ollama dépend de sa version, et un
+  # prompt plus long que num_ctx est tronqué en silence (D13).
+  num_ctx: 16384                 # tokens ; le pire prompt mesuré (k = 5) en demande ~10 800
+  num_predict: 512               # tokens générés au maximum
+  marge_gabarit: 256             # tokens réservés aux balises de rôles du modèle
+  temperature: 0.0               # déterminisme (ENF06)
+  seed: 42
+  num_gpu: 0                     # ENF04 : calcul sur processeur seul
+  num_thread: null               # null = choix d'Ollama
+  reflexion: false               # « think » désactivé : activé par défaut chez qwen3.5, il
+                                 # consomme num_predict et la réponse reste vide (D21)
+  delai_s: 120                   # au-delà : erreur claire, aucune réponse (ENF14)
+  keep_alive: 30m                # Ollama garde le modèle en mémoire entre deux questions
+  version_prompt: p2             # prompts/p2/ (EF21, D21)
+  langue_defaut: fr              # si la langue de la question est incertaine (EF20)
+  phrases_sans_citation: retirer  # D35 : phrases sans citation retirées de la réponse
+
+journalisation:
+  actif: true                    # EF27 : une ligne JSON par question posée
+  fichier: journal/requetes.jsonl  # relatif au dossier de stockage

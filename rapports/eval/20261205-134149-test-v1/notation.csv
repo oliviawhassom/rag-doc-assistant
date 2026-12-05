@@ -223,11 +223,10 @@ test-47;ambigue;affirmation;2;Vous devez configurer le chiffrement des données 
 test-47;ambigue;affirmation;3;Pour des instructions supplémentaires, consultez la documentation sur le chiffrement des données de Secrets au repos [2].;oui;Renvoi présent dans le passage
 test-47;ambigue;citation;2;[2] secrets-good-practices.md › Cluster administrators > Configure encryption at rest;oui;Section exacte
 test-48;ambigue;exactitude;;réponse équivalente à la référence ?;oui;Corrige la prémisse (pas d'unicité) et renvoie aux sélecteurs de labels.
-test-48;ambigue;affirmation;1;"Labels are not unique across objects;";non;sans citation (non d'office)
-test-48;ambigue;affirmation;2;multiple objects can carry the same label key and value [1][2].;non;Les passages [1] et [2] disent qu'une clé est unique pour un objet, pas que plusieurs objets partagent un label (c'est dans [5], non cité ici)
-test-48;ambigue;affirmation;3;You cannot find an object solely based on a specific label because labels do not provide uniqueness [5].;oui;« labels do not provide uniqueness »
-test-48;ambigue;affirmation;4;To identify a set of objects, you must use a label selector which matches all specified requirements [5].;oui;« all must be satisfied »
-test-48;ambigue;affirmation;5;The API supports equality-based or set-based selectors to filter objects by these labels [4][5].;oui;« equality-based and set-based »
+test-48;ambigue;affirmation;1;"Labels are not unique across objects; multiple objects can carry the same label key and value [1][2].";non;Les passages [1] et [2] disent qu'une clé est unique pour un objet, pas que plusieurs objets partagent un label (phrase recollée au point-virgule, D35)
+test-48;ambigue;affirmation;2;You cannot find an object solely based on a specific label because labels do not provide uniqueness [5].;oui;« labels do not provide uniqueness »
+test-48;ambigue;affirmation;3;To identify a set of objects, you must use a label selector which matches all specified requirements [5].;oui;« all must be satisfied »
+test-48;ambigue;affirmation;4;The API supports equality-based or set-based selectors to filter objects by these labels [4][5].;oui;« equality-based and set-based »
 test-48;ambigue;citation;1;[1] labels.md › Motivation;non;Ne dit pas que plusieurs objets partagent un label
 test-48;ambigue;citation;2;[2] labels.md › (introduction);non;Ne dit pas que plusieurs objets partagent un label
 test-48;ambigue;citation;5;[5] labels.md › Label selectors;oui;Section exacte

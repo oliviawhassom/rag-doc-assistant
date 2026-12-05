@@ -1,0 +1,113 @@
+﻿question_id;type;element;ref;texte;note;commentaire
+cal-01;un_passage;exactitude;;réponse équivalente à la référence ?;oui;La nouvelle exécution est sautée si la précédente n'est pas finie
+cal-01;un_passage;affirmation;1;If it is time for a new Job run and the previous Job run hasn't finished yet, the CronJob skips the new Job run [1].;oui;Dit par le passage cité
+cal-01;un_passage;affirmation;2;When the previous Job run finishes, `.spec.startingDeadlineSeconds` is still taken into account and may result in a new Job run [1].;oui;Dit par le passage cité
+cal-01;un_passage;citation;1;[1] cron-jobs.md › Writing a CronJob spec > Concurrency policy;oui;Le passage contient l'information citée
+cal-02;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Équivalente à la référence sur l'essentiel
+cal-02;un_passage;affirmation;1;The default value of `backoffLimit` for a Job is 6 [4].;oui;Dit par le passage cité
+cal-02;un_passage;citation;4;[4] job.md › Handling Pod and container failures > Pod backoff failure policy;oui;Le passage contient l'information citée
+cal-03;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Équivalente à la référence sur l'essentiel
+cal-03;un_passage;affirmation;1;Pour supprimer automatiquement un Job terminé après un certain temps, vous pouvez spécifier le champ `.spec.ttlSecondsAfterFinished` dans le manifeste du Job [1].;oui;Dit par le passage cité
+cal-03;un_passage;affirmation;2;Vous pouvez également définir manuellement ce champ sur des Jobs déjà terminés pour les rendre éligibles à la suppression [1].;oui;Dit par le passage cité
+cal-03;un_passage;affirmation;3;Une autre option consiste à utiliser un webhook d'admission mutant pour définir ce champ dynamiquement au moment de la création du Job [1].;oui;Dit par le passage cité
+cal-03;un_passage;affirmation;4;Il est aussi possible d'utiliser un webhook d'admission mutant pour définir le champ après la fin du Job, en choisissant des valeurs de TTL différentes selon l'état ou les étiquettes du Job [1].;oui;Dit par le passage cité
+cal-03;un_passage;citation;1;[1] ttlafterfinished.md › Cleanup for finished Jobs;oui;Le passage contient l'information citée
+cal-04;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Équivalente à la référence sur l'essentiel
+cal-04;un_passage;affirmation;1;The default value for `.spec.strategy.rollingUpdate.maxSurge` is 25%. [1];oui;Dit par le passage cité
+cal-04;un_passage;citation;1;[1] deployment.md › Writing a Deployment Spec > Strategy > Rolling Update Deployment > Max Surge;oui;Le passage contient l'information citée
+cal-05;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Équivalente à la référence sur l'essentiel
+cal-05;un_passage;affirmation;1;To be given a QoS class of `Guaranteed`, every Container in the Pod must have a memory limit and a memory request, both greater than zero [1].;oui;Dit par le passage cité
+cal-05;un_passage;affirmation;2;For every Container in the Pod, the memory limit must equal the memory request [1].;oui;Dit par le passage cité
+cal-05;un_passage;affirmation;3;Every Container in the Pod must have a CPU limit and a CPU request, both greater than zero [1].;oui;Dit par le passage cité
+cal-05;un_passage;affirmation;4;For every Container in the Pod, the CPU limit must equal the CPU request [1].;oui;Dit par le passage cité
+cal-05;un_passage;affirmation;5;Alternatively, if the Pod uses Pod-level resources, it must have a Pod-level memory limit and memory request with equal values [1].;oui;Dit par le passage cité
+cal-05;un_passage;affirmation;6;The Pod must also have a Pod-level CPU limit and CPU request with equal values [1].;oui;Dit par le passage cité
+cal-05;un_passage;citation;1;[1] pod-qos.md › Quality of Service classes > Guaranteed > Criteria;oui;Le passage contient l'information citée
+cal-06;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Équivalente à la référence sur l'essentiel
+cal-06;un_passage;affirmation;1;Lorsqu'un nœud manque de ressources, Kubernetes évicte d'abord les Pods `BestEffort`, puis les Pods `Burstable`, et enfin les Pods `Guaranteed` [2].;oui;Dit par le passage cité
+cal-06;un_passage;citation;2;[2] pod-qos.md › Quality of Service classes;oui;Le passage contient l'information citée
+cal-07;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Équivalente à la référence sur l'essentiel
+cal-07;un_passage;affirmation;1;If a container fails its liveness probe more times than the configured tolerance, the kubelet restarts that container [1].;oui;Dit par le passage cité
+cal-07;un_passage;affirmation;2;For liveness and startup probes, a failure results in the kubelet killing the container and subjecting it to its restart policy [5].;oui;Dit par le passage cité
+cal-07;un_passage;affirmation;3;If you want your container to be killed and restarted if a probe fails, you must specify a `restartPolicy` of `Always` or `OnFailure` [2].;oui;Dit par le passage cité
+cal-07;un_passage;citation;1;[1] liveness-readiness-startup-probes.md › Types of probe > Liveness probe;oui;Le passage contient l'information citée
+cal-07;un_passage;citation;5;[5] liveness-readiness-startup-probes.md › Probe results;oui;Le passage contient l'information citée
+cal-07;un_passage;citation;2;[2] liveness-readiness-startup-probes.md › When to use each probe > When should you use a liveness probe?;oui;Le passage contient l'information citée
+cal-08;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Équivalente à la référence sur l'essentiel
+cal-08;un_passage;affirmation;1;A new Kubernetes cluster starts with four initial namespaces: `default`, `kube-node-lease`, `kube-public`, and `kube-system` [1].;oui;Dit par le passage cité
+cal-08;un_passage;affirmation;2;The `default` namespace allows users to start using the cluster without first creating a namespace [1].;oui;Dit par le passage cité
+cal-08;un_passage;affirmation;3;The `kube-node-lease` namespace holds Lease objects associated with each node [1].;oui;Dit par le passage cité
+cal-08;un_passage;affirmation;4;The `kube-public` namespace is readable by all clients, including those not authenticated [1].;oui;Dit par le passage cité
+cal-08;un_passage;affirmation;5;The `kube-system` namespace contains objects created by the Kubernetes system [1].;oui;Dit par le passage cité
+cal-08;un_passage;citation;1;[1] namespaces.md › Initial namespaces;oui;Le passage contient l'information citée
+cal-09;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Équivalente à la référence sur l'essentiel
+cal-09;un_passage;affirmation;1;The name segment of a label key must be 63 characters or less [1].;oui;Dit par le passage cité
+cal-09;un_passage;citation;1;[1] labels.md › Syntax and character set;oui;Le passage contient l'information citée
+cal-10;un_passage;exactitude;;réponse équivalente à la référence ?;non;Cite None (effet des taints de périphériques DRA) et oublie PreferNoSchedule
+cal-10;un_passage;affirmation;1;A node taint can have the `NoSchedule` effect [1].;oui;Dit par le passage cité
+cal-10;un_passage;affirmation;2;A node taint can have the `NoExecute` effect [2][4].;oui;Dit par le passage cité
+cal-10;un_passage;affirmation;3;A node taint can have the `None` effect [3].;non;None est un effet des taints de périphériques (passage [3]), pas des taints de nœud
+cal-10;un_passage;citation;1;[1] taint-and-toleration.md › Taint Nodes by Condition;oui;Le passage contient l'information citée
+cal-10;un_passage;citation;2;[2] taint-and-toleration.md › Concepts;oui;Le passage contient l'information citée
+cal-10;un_passage;citation;4;[4] taint-and-toleration.md › Taint based Evictions;oui;Le passage contient l'information citée
+cal-10;un_passage;citation;3;[3] dynamic-resource-allocation.md › Consumable capacity > Device taints and tolerations;non;Passage sur les taints de périphériques (DRA), pas de nœud
+cal-11;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Équivalente à la référence sur l'essentiel
+cal-11;un_passage;affirmation;1;"Lorsqu'un PersistentVolumeClaim est supprimé avec une politique de réclamation `Retain`, le PersistentVolume existe toujours et est considéré comme ""libéré"".";non;sans citation (non d'office)
+cal-11;un_passage;affirmation;2;Les données du précédent demandeur restent sur le volume, ce qui empêche son utilisation par un autre claimant.;non;sans citation (non d'office)
+cal-12;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Les données survivent au plantage d'un conteneur
+cal-12;un_passage;affirmation;1;A container crashing does *not* remove a Pod from a node [1].;oui;Dit par le passage cité
+cal-12;un_passage;affirmation;2;The data in an `emptyDir` volume is safe across container crashes [1].;oui;Dit par le passage cité
+cal-12;un_passage;citation;1;[1] volumes.md › Types of volumes > emptyDir;oui;Le passage contient l'information citée
+cal-13;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Équivalente à la référence sur l'essentiel
+cal-13;un_passage;affirmation;1;A ConfigMap cannot hold more than 1 MiB of data [3].;oui;Dit par le passage cité
+cal-13;un_passage;citation;3;[3] configmap.md › Motivation;oui;Le passage contient l'information citée
+cal-14;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Équivalente à la référence sur l'essentiel
+cal-14;un_passage;affirmation;1;When you omit the `imagePullPolicy` field and specify the tag `:latest`, the `imagePullPolicy` is automatically set to `Always`. [2];oui;Dit par le passage cité
+cal-14;un_passage;citation;2;[2] images.md › Updating images > Image pull policy > Default image pull policy;oui;Le passage contient l'information citée
+cal-15;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Équivalente à la référence sur l'essentiel
+cal-15;un_passage;affirmation;1;By default, a pod is non-isolated for egress, meaning all outbound connections are allowed [2].;oui;Dit par le passage cité
+cal-15;un_passage;affirmation;2;By default, a pod is non-isolated for ingress, meaning all inbound connections are allowed [4].;oui;Dit par le passage cité
+cal-15;un_passage;citation;2;[2] network-policies.md › The two sorts of pod isolation;oui;Le passage contient l'information citée
+cal-15;un_passage;citation;4;[4] network-policies.md › The two sorts of pod isolation;oui;Le passage contient l'information citée
+cal-16;multi_passages;exactitude;;réponse équivalente à la référence ?;non;Ne dit pas combien de Jobs terminés sont gardés (3 réussis, 1 en échec)
+cal-16;multi_passages;affirmation;1;A CronJob creates a Job object approximately once per execution time of its schedule [3].;oui;Dit par le passage cité
+cal-16;multi_passages;citation;3;[3] cron-jobs.md › CronJob limitations > Job creation;oui;Le passage contient l'information citée
+cal-17;multi_passages;exactitude;;réponse équivalente à la référence ?;oui;Équivalente à la référence sur l'essentiel
+cal-17;multi_passages;affirmation;1;A Pod can consume a ConfigMap as files by adding a file in a read-only volume for the application to read [4].;oui;Dit par le passage cité
+cal-17;multi_passages;affirmation;2;"When a ConfigMap is marked immutable, its contents cannot be mutated or reverted; you can only delete and recreate the ConfigMap [1][2].";oui;« not possible to revert this change nor to mutate the contents … You can only delete and recreate » (phrase recollée au point-virgule, D35)
+cal-17;multi_passages;citation;4;[4] configmap.md › ConfigMaps and Pods;oui;Le passage contient l'information citée
+cal-17;multi_passages;citation;1;[1] configmap.md › Immutable ConfigMaps;oui;Le passage contient l'information citée
+cal-17;multi_passages;citation;2;[2] configmap.md › Immutable ConfigMaps;oui;Le passage contient l'information citée
+cal-18;multi_passages;exactitude;;réponse équivalente à la référence ?;oui;Équivalente à la référence sur l'essentiel
+cal-18;multi_passages;affirmation;1;Kubernetes uses resource requests to decide which node to place a Pod on [2].;oui;Dit par le passage cité
+cal-18;multi_passages;affirmation;2;Resource limits are enforced so that a running container is not allowed to use more of a resource than specified [2].;oui;Dit par le passage cité
+cal-18;multi_passages;affirmation;3;The kubelet passes both requests and limits for memory and CPU to the container runtime when starting a container [3].;oui;Dit par le passage cité
+cal-18;multi_passages;affirmation;4;CPU limits are enforced by CPU throttling, while memory limits are enforced by out-of-memory (OOM) kills [2].;oui;Dit par le passage cité
+cal-18;multi_passages;citation;2;[2] pods/_index.md › Resource requests and limits;oui;Le passage contient l'information citée
+cal-18;multi_passages;citation;3;[3] manage-resources-containers.md › How Kubernetes applies resource requests and limits;oui;Le passage contient l'information citée
+cal-19;multi_passages;exactitude;;réponse équivalente à la référence ?;oui;Équivalente à la référence sur l'essentiel
+cal-19;multi_passages;affirmation;1;An Ingress lets you consolidate routing rules into a single resource to expose multiple components of your workload behind a single listener [5].;oui;Dit par le passage cité
+cal-19;multi_passages;affirmation;2;The Ingress API is no longer being developed and will have no further changes or updates made to it [1][2].;oui;Dit par le passage cité
+cal-19;multi_passages;citation;5;[5] service.md › Services in Kubernetes;oui;Le passage contient l'information citée
+cal-19;multi_passages;citation;1;[1] ingress.md › (introduction);oui;Le passage contient l'information citée
+cal-19;multi_passages;citation;2;[2] ingress-controllers.md › (introduction);oui;Le passage contient l'information citée
+cal-20;multi_passages;exactitude;;réponse équivalente à la référence ?;oui;Équivalente à la référence sur l'essentiel
+cal-20;multi_passages;affirmation;1;Quand un nœud meurt, les Pods qui y sont exécutés ou programmés pour s'y exécuter sont marqués pour suppression [3].;oui;Dit par le passage cité
+cal-20;multi_passages;affirmation;2;Le plan de contrôle marque ces Pods pour suppression après une période de délai [3].;oui;Dit par le passage cité
+cal-20;multi_passages;affirmation;3;"Si le processus dans un conteneur sort avec un code de sortie non zéro et que la politique de redémarrage est définie sur ""OnFailure"", le conteneur est réexécuté mais le Pod reste sur le nœud [4].";oui;Dit par le passage cité
+cal-20;multi_passages;citation;3;[3] pod-lifecycle.md › (introduction);oui;Le passage contient l'information citée
+cal-20;multi_passages;citation;4;[4] job.md › Handling Pod and container failures;oui;Le passage contient l'information citée
+cal-21;multi_passages;exactitude;;réponse équivalente à la référence ?;oui;Équivalente à la référence sur l'essentiel
+cal-21;multi_passages;affirmation;1;The `Retain` reclaim policy allows for manual reclamation of the resource after the PersistentVolumeClaim is deleted [1].;oui;Dit par le passage cité
+cal-21;multi_passages;affirmation;2;"With this policy, the PersistentVolume still exists and the volume is considered ""released"" because the previous claimant's data remains on it [1].";non;« released because the previous claimant's data remains » : le passage dit « released », et indisponible à cause des données
+cal-21;multi_passages;affirmation;3;The administrator must then manually clean up the data and delete the associated storage asset [1].;oui;Dit par le passage cité
+cal-21;multi_passages;affirmation;4;In contrast, for volume plugins that support the `Delete` reclaim policy, deletion removes both the PersistentVolume object from Kubernetes and the associated storage asset in the external infrastructure [4].;oui;Dit par le passage cité
+cal-21;multi_passages;affirmation;5;Volumes dynamically provisioned inherit the reclaim policy of their StorageClass, which defaults to `Delete` [2][4].;oui;Dit par le passage cité
+cal-21;multi_passages;citation;1;[1] persistent-volumes.md › Lifecycle of a volume and claim > Reclaiming > Retain;oui;Le passage contient l'information citée
+cal-21;multi_passages;citation;4;[4] persistent-volumes.md › Lifecycle of a volume and claim > Reclaiming > Delete;oui;Le passage contient l'information citée
+cal-21;multi_passages;citation;2;[2] storage-classes.md › Reclaim policy;oui;Le passage contient l'information citée
+cal-29;ambigue;exactitude;;réponse équivalente à la référence ?;oui;Dit que c'est le kube-scheduler qui choisit le nœud, ce qui corrige la prémisse
+cal-29;ambigue;affirmation;1;Le kube-scheduler sélectionne un nœud pour le Pod dans une opération à deux étapes : le filtrage et le scoring [5].;oui;Dit par le passage cité
+cal-29;ambigue;affirmation;2;La phase de filtrage trouve l'ensemble des Nœuds où il est possible de planifier le Pod, par exemple en vérifiant s'il dispose de ressources suffisantes [5].;oui;Dit par le passage cité
+cal-29;ambigue;affirmation;3;La phase de scoring classe les nœuds restants pour choisir la meilleure position du Pod en attribuant un score à chaque nœud survivant au filtrage [5].;oui;Dit par le passage cité
+cal-29;ambigue;citation;5;[5] kube-scheduler.md › kube-scheduler > Node selection in kube-scheduler;oui;Le passage contient l'information citée

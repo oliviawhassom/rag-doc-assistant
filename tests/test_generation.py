@@ -640,3 +640,26 @@ def test_p4_etend_p3_et_renforce_les_citations() -> None:
     assert p4.gabarit == p3.gabarit
     assert "End EVERY sentence with the citation" in p4.systeme
     assert "never write it about Y" in p4.systeme
+
+
+def test_retirer_phrases_sans_citation() -> None:
+    """D35 : les phrases factuelles sans citation sont retirées, pas les citées."""
+    from rag.generation.analyse import retirer_phrases_sans_citation
+
+    texte = (
+        "No, the data in an emptyDir volume is not lost.\n"
+        "A container crashing does not remove a Pod from a node [1].\n"
+        "The data is safe across container crashes [1]."
+    )
+    filtre, retirees = retirer_phrases_sans_citation(texte)
+    assert retirees == ["No, the data in an emptyDir volume is not lost."]
+    assert filtre == (
+        "A container crashing does not remove a Pod from a node [1].\n"
+        "The data is safe across container crashes [1]."
+    )
+    # Rien de cité : la réponse n'est pas vidée.
+    seul = "Le PersistentVolume existe toujours et est considéré comme libéré par Kubernetes."
+    assert retirer_phrases_sans_citation(seul) == (seul, [])
+    # Point-virgule : la proposition sans citation est recollée à la suite citée (D35).
+    pv = "Labels are not unique across objects; many objects can carry the same label [1]."
+    assert retirer_phrases_sans_citation(pv) == (pv, [])

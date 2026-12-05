@@ -44,6 +44,7 @@ from rag.generation.analyse import (
     convertir_citations,
     extraire_citations,
     phrases_sans_citation,
+    retirer_phrases_sans_citation,
 )
 from rag.generation.langue import Langue, langue_question
 from rag.generation.llm import (
@@ -231,6 +232,13 @@ def repondre(
         resultat.raison_abstention = {"regle": "modele", "forme": "implicite", "texte": texte}
         return terminer()
 
+    # D35 : les phrases sans citation sont retirées si la configuration le demande.
+    retirees: list[str] = []
+    if cfg.generation.phrases_sans_citation == "retirer":
+        texte, retirees = retirer_phrases_sans_citation(texte)
+        if retirees:
+            resultat.llm["texte_retenu"] = texte
+
     # Réponse citée.
     etiquettes = {
         i: etiquette(p, noms.get(p.document_id, p.document_id))
@@ -255,6 +263,7 @@ def repondre(
         "citations_valides": len(citations.valides),
         "citations_invalides": list(citations.invalides),
         "phrases_sans_citation": sans_citation,
+        "phrases_retirees": retirees,
         "tronquee": reponse_llm.tronquee,
     }
     return terminer()

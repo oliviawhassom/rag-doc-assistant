@@ -1,6 +1,6 @@
 # Configuration d'exécution. Tous les réglages vivent ici, pas dans le code (ENF15).
 # Une clé inconnue fait échouer le chargement : une faute de frappe ne passe pas en silence.
-version: "v0.1"
+version: "v1.1"
 
 stockage:
   # Relatif au dossier depuis lequel la commande est lancée.
@@ -86,6 +86,7 @@ generation:
   keep_alive: 30m                # Ollama garde le modèle en mémoire entre deux questions
   version_prompt: p2             # prompts/p2/ (EF21, D21)
   langue_defaut: fr              # si la langue de la question est incertaine (EF20)
+  phrases_sans_citation: retirer  # D35 : phrases sans citation retirées (adopté, v1.1)
 
 journalisation:
   actif: true                    # EF27 : une ligne JSON par question posée

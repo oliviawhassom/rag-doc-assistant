@@ -415,3 +415,19 @@ def test_commande_eval_jeu_illisible(tmp_path: Path, capsys: pytest.CaptureFixtu
     (tmp_path / "jeu.jsonl").write_text("{pas du json}\n", encoding="utf-8")
     assert main(["eval", "--dataset", str(tmp_path / "jeu.jsonl"), "--config", str(config)]) == 2
     assert main(["eval", "--rapport", str(tmp_path)]) == 2
+
+
+def test_fidelite_pas_a_zero_avant_la_notation() -> None:
+    """Une réponse dont toutes les phrases sont sans citation n'est pas comptée avant d'être lue."""
+    from rag.evaluation.metriques import paires_par_metrique
+
+    d = {
+        "question_id": "q1", "type": "un_passage", "langue": "fr", "statut_llm": "repondu",
+        "score_premier": 0.9, "rang": 1, "langue_reponse": "fr", "citations": [],
+        "controles": {"citations_valides": 0, "citations_invalides": []},
+        "affirmations": [{"numero": 1, "phrase": "Une phrase sans citation ici.", "cite": []}],
+    }  # fmt: skip
+    auto = {("q1", "affirmation", "1"): False}
+    assert paires_par_metrique([d], 0.8, auto)["fidelite"] == []
+    lue = {**auto, ("q1", "exactitude", ""): True}
+    assert paires_par_metrique([d], 0.8, lue)["fidelite"] == [(0.0, 1.0)]

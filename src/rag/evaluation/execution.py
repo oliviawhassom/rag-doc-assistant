@@ -90,7 +90,8 @@ def _detail(
     r: Resultat,
     trouves: list[tuple[Passage, float]],
 ) -> dict[str, Any]:
-    texte = (r.llm or {}).get("texte_brut", "") if r.statut == "repondu" else ""
+    llm = r.llm or {}
+    texte = llm.get("texte_retenu", llm.get("texte_brut", "")) if r.statut == "repondu" else ""
     langue_reponse = detecter_langue(r.reponse) if r.statut == "repondu" else None
     return {
         "question_id": question_id,

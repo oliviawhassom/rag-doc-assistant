@@ -44,25 +44,27 @@ question ──► embedding ──► 5 passages les plus proches ──► sco
 | Mesure | Résultat | IC 95 % | Objectif |
 |---|---|---|---|
 | Bonne source parmi les 5 passages (Recall@5) | **0,88** | [0,78 ; 0,97] | ≥ 0,80 ✅ |
-| Rang de la bonne source (MRR) | **0,72** | [0,61 ; 0,84] | ≥ 0,60 ✅ |
+| Rang de la bonne source (MRR) | **0,71** | [0,59 ; 0,83] | ≥ 0,60 ✅ |
 | Réponses exactes | **0,87** | [0,76 ; 0,97] | ≥ 0,70 ✅ |
 | Citations pertinentes | **0,94** | [0,88 ; 0,99] | ≥ 0,90 ✅ |
-| Phrases fidèles aux passages cités | 0,88 | [0,81 ; 0,94] | ≥ 0,90 ❌ |
+| Phrases fidèles aux passages cités | **0,93** | [0,86 ; 0,98] | ≥ 0,90 ✅ |
 | Questions hors sujet refusées | **10 / 10** | | ≥ 0,80 ✅ |
 | Refus à tort | 2 / 40 | | ≤ 10 % ✅ |
-| Temps de réponse (p95, processeur seul) | **17,7 s** | | ≤ 20 s ✅ |
+| Temps de réponse (p95, processeur seul) | **19,6 s** | | ≤ 20 s ✅ |
+
+Version 1.1 (configuration `configs/default.yaml`, 6 décembre 2026) : définition des pages gardée à l'import (D31), phrases sans citation retirées (D35). La v1 faisait 0,88 · 0,72 · 0,87 · 0,94 · 0,89 · 17,7 s ; le détail de chaque changement, mesuré avant / après, est dans le [journal des décisions](docs/decisions.md).
 
 Exactitude, fidélité et citations ont été notées par un juge IA, avec une justification pour chaque note. Un humain a vérifié un échantillon de 8 questions tirées au hasard (D27) : accord sur 49 éléments sur 49. C'est une indication, pas une validation : l'échantillon est petit, presque toutes les notes sont « oui », et la note du juge était visible pendant la vérification.
 
 ## Limites connues
 
-- **Fidélité sous l'objectif (0,88).** Le petit modèle ajoute parfois un détail que le passage cité ne dit pas. C'est la piste d'amélioration principale : prompt plus strict ou modèle plus grand.
+- **Fidélité : atteinte grâce à un filtre (v1.1, D35).** Le petit modèle ajoute parfois une phrase juste mais sans citation, ou un détail absent de la source. Les phrases sans citation sont maintenant retirées de la réponse (fidélité 0,89 → 0,93). Contrepartie : une réponse peut perdre une phrase utile ou devenir moins fluide. Les prompts plus stricts essayés (D33, D34) avaient des effets de bord.
 - **Le français est moins bien servi** (Recall@5 de 0,75 contre 0,91 en anglais), car la documentation est en anglais. Les deux refus à tort sont des questions en français. Piste : un modèle d'embeddings plus fort en multilingue, ou une recherche hybride.
 - **Échantillon de vérification réduit** (8 questions, vérification non aveugle) : l'accord de 100 % entre le juge et l'humain est une indication, pas une validation. Le cahier des charges demande 50 réponses notées à l'aveugle.
 
 ## Démarche
 
-Le projet suit un cahier des charges (exigences EF/ENF), module par module. Chaque choix est daté et justifié dans le [journal des décisions](docs/decisions.md) (D1 à D34). Le choix du LLM, du seuil d'abstention et du prompt s'est fait sur un jeu de calibration séparé, jamais sur le jeu de test. Documentation par module : [ingestion](docs/01-ingestion.md), [découpage](docs/02-decoupage.md), [embeddings et index](docs/03-embeddings-index.md), [génération](docs/04-generation.md), [évaluation](docs/05-evaluation.md).
+Le projet suit un cahier des charges (exigences EF/ENF), module par module. Chaque choix est daté et justifié dans le [journal des décisions](docs/decisions.md) (D1 à D35). Le choix du LLM, du seuil d'abstention et du prompt s'est fait sur un jeu de calibration séparé, jamais sur le jeu de test. Documentation par module : [ingestion](docs/01-ingestion.md), [découpage](docs/02-decoupage.md), [embeddings et index](docs/03-embeddings-index.md), [génération](docs/04-generation.md), [évaluation](docs/05-evaluation.md).
 
 | Module | Exigences | État |
 |---|---|---|
@@ -191,6 +193,7 @@ scripts/mesurer_llm.py      mesure des LLM candidats (D13, D19)
 scripts/mesurer_rappel.py   Recall@k et MRR de la recherche (D20)
 scripts/preparer_verification.py  vérification humaine d'un juge IA (D27)
 scripts/demarrer_serveur.sh  démarrage de la démo dans Docker (D29)
+scripts/rejouer_filtre.py   rejoue une évaluation avec le filtre des citations (D35)
 Dockerfile, docker-compose.yml  image de la démo en ligne (D29)
 .github/workflows/image.yml  tests et publication de l'image à chaque push (D30)
 src/rag/

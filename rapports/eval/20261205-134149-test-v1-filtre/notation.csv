@@ -1,0 +1,240 @@
+﻿question_id;type;element;ref;texte;note;commentaire
+test-01;un_passage;exactitude;;réponse équivalente à la référence ?;non;Les opérateurs =, == et != et l'absence des opérateurs ensemblistes sont justes, mais la réponse ajoute une erreur : Gt et Lt ne s'utilisent pas avec les sélecteurs de champs (ce sont des opérateurs d'affinité de nœud). Tu avais noté « oui » : à revoir.
+test-01;un_passage;affirmation;1;You can use the `=`, `==`, and `!=` operators with field selectors [1].;oui;Le passage liste exactement =, == et !=
+test-01;un_passage;affirmation;2;Set-based operators such as `in`, `notin`, and `exists` are not supported for field selectors [1].;oui;Le passage dit que in, notin et exists ne sont pas acceptés
+test-01;un_passage;affirmation;3;The `Gt` and `Lt` operators can also be used, but they require integer values [5].;non;Le passage [5] parle des opérateurs de l'affinité de nœud, pas des sélecteurs de champs
+test-01;un_passage;citation;1;[1] field-selectors.md › Supported operators;oui;C'est la section « Supported operators » des sélecteurs de champs
+test-01;un_passage;citation;5;[5] assign-pod-node.md › Operators;non;Hors sujet : affinité de nœud, pas sélecteurs de champs
+test-02;un_passage;exactitude;;réponse équivalente à la référence ?;non;"La question porte sur tous les types de ressources ; la réponse ne parle que des ressources personnalisées (custom resources)."
+test-02;un_passage;affirmation;1;For every custom resource type, the `metadata.name` and `metadata.namespace` fields can be used in field selectors [1][2].;oui;Les deux passages disent que toutes les ressources personnalisées acceptent metadata.name et metadata.namespace
+test-02;un_passage;affirmation;2;Additionally, any other fields declared in a CustomResourceDefinition's `spec.versions[*].selectableFields` may also be used if included there [1][2].;oui;Les deux passages parlent de spec.versions[*].selectableFields
+test-02;un_passage;citation;1;[1] custom-resources.md › Custom resource field selectors;oui;Le passage contient l'information citée
+test-02;un_passage;citation;2;[2] field-selectors.md › Supported fields > Custom resources fields;oui;Le passage contient l'information citée
+test-03;un_passage;exactitude;;réponse équivalente à la référence ?;non;"La référence parle des seuils HighThresholdPercent / LowThresholdPercent ; la réponse ne les mentionne pas et parle des seuils d'éviction."
+test-03;un_passage;affirmation;1;Le kubelet supprime les images inutilisées lorsque le système de fichiers dédié `imagefs` atteint les seuils d'éviction configurés [4][5].;oui;Les passages disent : si imagefs atteint les seuils d'éviction, le kubelet supprime les images inutilisées
+test-03;un_passage;affirmation;2;Cette suppression se produit également si le système de fichiers `nodefs` ou `containerfs` atteint ces seuils, mais uniquement dans des configurations spécifiques où un `imagefs` dédié est présent [4][5].;non;Les passages disent que nodefs/containerfs déclenchent le nettoyage des Pods et conteneurs morts, pas des images
+test-03;un_passage;affirmation;3;Le kubelet effectue aussi une collecte automatique de déchets toutes les cinq minutes pour les images inutilisées, indépendamment des limites de disque [1].;non;Le passage dit « toutes les cinq minutes », mais pas « indépendamment des limites de disque »
+test-03;un_passage;citation;4;[4] node-pressure-eviction.md › Node conditions > Reclaiming node level resources > With imagefs;oui;Contient la règle imagefs
+test-03;un_passage;citation;5;[5] node-pressure-eviction.md › Node conditions > Reclaiming node level resources > With imagefs and containerfs;oui;Contient la règle imagefs
+test-03;un_passage;citation;1;[1] garbage-collection.md › Garbage collection of unused containers and images;oui;Contient « toutes les cinq minutes »
+test-05;un_passage;exactitude;;réponse équivalente à la référence ?;oui;10Mi et 5, comme la référence.
+test-05;un_passage;affirmation;1;The default value for `containerLogMaxSize` is 10Mi [1].;oui;« containerLogMaxSize (default 10Mi) »
+test-05;un_passage;affirmation;2;The default value for `containerLogMaxFiles` is 5 [1].;oui;« containerLogMaxFiles (default 5) »
+test-05;un_passage;citation;1;[1] logging.md › Pod and container logs > Log rotation;oui;Section exacte
+test-06;un_passage;exactitude;;réponse équivalente à la référence ?;oui;100, et le paramètre --max-endpoints-per-slice.
+test-06;un_passage;affirmation;1;By default, an EndpointSlice holds at most 100 endpoints [3].;oui;« no more than 100 endpoints each »
+test-06;un_passage;affirmation;2;This limit can be configured up to a maximum of 1000 using the `--max-endpoints-per-slice` flag for kube-controller-manager [3].;oui;« --max-endpoints-per-slice … up to a maximum of 1000 »
+test-06;un_passage;citation;3;[3] endpoint-slices.md › EndpointSlice API;oui;Section exacte
+test-07;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Même définition que la référence : contraindre limits et requests par objet dans un namespace.
+test-07;un_passage;affirmation;1;A LimitRange is a policy used to constrain resource allocations (limits and requests) for objects like Pods or PersistentVolumeClaims within a namespace [2].;oui;Repris du passage
+test-07;un_passage;affirmation;2;It enforces minimum and maximum compute resources usage per Pod or Container in a namespace [2].;oui;Liste du passage
+test-07;un_passage;affirmation;3;Additionally, it can enforce minimum and maximum storage request per PersistentVolumeClaim in a namespace [2].;oui;Liste du passage
+test-07;un_passage;citation;2;[2] limit-range.md › (introduction);oui;Section exacte
+test-08;un_passage;exactitude;;réponse équivalente à la référence ?;oui;PostStart et PreStop, avec leur rôle.
+test-08;un_passage;affirmation;1;Two lifecycle hooks are exposed to Containers: `PostStart` and `PreStop`. [4];oui;"« There are two hooks that are exposed to Containers: PostStart … PreStop » (phrase coupée au deux-points, comptée à tort sans citation ; corrigé, D28)"
+test-08;un_passage;affirmation;2;The `PostStart` hook runs immediately after a container is created concurrently with its entrypoint. [4][5];oui;Le passage dit que PostStart s'exécute juste après la création, en même temps que l'ENTRYPOINT
+test-08;un_passage;affirmation;3;The `PreStop` hook is called immediately before a container is terminated due to an API request or management event. [4];oui;Le passage dit que PreStop est appelé juste avant l'arrêt
+test-08;un_passage;citation;4;[4] container-lifecycle-hooks.md › Container hooks;oui;Section exacte
+test-08;un_passage;citation;5;[5] container-lifecycle-hooks.md › Container hooks > Hook handler execution;oui;Détaille l'exécution de PostStart
+test-09;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Demande d'instantané par un utilisateur, comparable à un PVC : comme la référence.
+test-09;un_passage;affirmation;1;A `VolumeSnapshot` represents a snapshot of a volume on a storage system [1].;oui;Phrase du passage
+test-09;un_passage;affirmation;2;It is a request for a snapshot of a volume by a user, similar to a PersistentVolumeClaim [2].;oui;Phrase du passage
+test-09;un_passage;affirmation;3;These objects are CRDs, not part of the core API [3].;oui;« are CRDs, not part of the core API »
+test-09;un_passage;citation;1;[1] volume-snapshots.md › (introduction);oui;Contient la définition
+test-09;un_passage;citation;2;[2] volume-snapshots.md › Introduction;oui;Contient la comparaison avec le PVC
+test-09;un_passage;citation;3;[3] volume-snapshots.md › Introduction;oui;Contient la mention CRD
+test-10;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Les trois profils et leur description.
+test-10;un_passage;affirmation;1;The three Pod Security Standards profiles are Privileged, Baseline, and Restricted [1].;oui;Tableau du passage
+test-10;un_passage;affirmation;2;The Privileged profile provides unrestricted permissions, while the Baseline profile minimally restricts known privilege escalations [1].;oui;Descriptions du tableau
+test-10;un_passage;affirmation;3;The Restricted profile heavily restricts settings following current hardening best practices [1].;oui;Description du tableau
+test-10;un_passage;citation;1;[1] pod-security-standards.md › (introduction);oui;Section exacte
+test-11;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Placés devant les Pods moins prioritaires, sans préempter, en attente de ressources.
+test-11;un_passage;affirmation;1;Setting `preemptionPolicy` to `Never` makes pods in that PriorityClass non-preempting [1].;oui;« will be non-preempting »
+test-11;un_passage;affirmation;2;These pods are placed ahead of lower-priority pods in the scheduling queue but cannot preempt other running pods [3].;oui;Phrase du passage
+test-11;un_passage;affirmation;3;They will remain in the queue until sufficient cluster resources naturally become free [1].;oui;« as soon as sufficient cluster resources naturally become free »
+test-11;un_passage;affirmation;4;Non-preempting pods can still be preempted by other high-priority pods [3].;oui;« may still be preempted by other, high-priority pods »
+test-11;un_passage;citation;1;[1] pod-priority-preemption.md › Non-preempting PriorityClass;oui;Section exacte
+test-11;un_passage;citation;3;[3] pod-priority-preemption.md › Non-preempting PriorityClass;oui;Section exacte
+test-12;un_passage;exactitude;;réponse équivalente à la référence ?;oui;enforce, audit, warn et leur effet.
+test-12;un_passage;affirmation;1;Pod Security Admission supports three modes for namespaces: `enforce`, `audit`, and `warn` [1][2].;oui;« Mode | Description … enforce … audit … warn » : les trois modes (phrase recollée au deux-points, D32)
+test-12;un_passage;affirmation;2;These modes determine how the control plane reacts when a potential policy violation is detected [1].;oui;« what action the control plane takes if a potential violation is detected »
+test-12;un_passage;affirmation;3;The `enforce` mode rejects pods with violations, while `audit` and `warn` allow them but record warnings or audit annotations [1].;oui;Tableau des modes
+test-12;un_passage;affirmation;4;A namespace can configure any combination of these modes using specific labels [1].;oui;"« can configure any or all modes » ; les labels sont décrits juste avant (« Kubernetes defines a set of labels »)"
+test-12;un_passage;citation;1;[1] pod-security-admission.md › Pod Security Admission labels for namespaces;oui;Section exacte
+test-12;un_passage;citation;2;[2] pod-security-admission.md › Pod Security Admission labels for namespaces;oui;Même section
+test-13;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Les seuils par défaut restent listés
+test-13;un_passage;affirmation;1;- `memory.available<100Mi` pour les nœuds Linux [1].;oui;Liste du passage
+test-13;un_passage;affirmation;2;- `memory.available<500Mi` pour les nœuds Windows [1].;oui;Liste du passage
+test-13;un_passage;affirmation;3;- `nodefs.inodesFree<5%` pour les nœuds Linux [1].;oui;Liste du passage
+test-13;un_passage;affirmation;4;- `imagefs.inodesFree<5%` pour les nœuds Linux [1].;oui;Liste du passage
+test-13;un_passage;citation;1;[1] node-pressure-eviction.md › Eviction signals and thresholds > Eviction thresholds > Hard eviction thresholds;oui;Section exacte
+test-14;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Le ServiceAccount « default », comme la référence.
+test-14;un_passage;affirmation;1;When no ServiceAccount is specified for a Pod, Kubernetes uses the `default` ServiceAccount [1].;non;Le passage cité ne dit pas explicitement que « default » est utilisé quand rien n'est précisé (c'est dans une autre section, que la recherche n'a pas trouvée)
+test-14;un_passage;affirmation;2;By default, credentials for this assigned ServiceAccount are automatically provided to the Pod [1].;oui;« Kubernetes provides the Pod with the credentials for an assigned ServiceAccount »
+test-14;un_passage;citation;1;[1] service-accounts.md › How to use service accounts > Assign a ServiceAccount to a Pod;oui;Soutient au moins la seconde phrase
+test-15;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Différents runtimes ou réglages, équilibre performance / sécurité.
+test-15;un_passage;affirmation;1;You can use a RuntimeClass to specify different container runtimes for different Pods based on isolation levels or runtime features [1].;oui;Phrase du passage
+test-15;un_passage;affirmation;2;It allows you to balance performance versus security by scheduling Pods with high security needs into runtimes that use hardware virtualization [3].;oui;Exemple de la virtualisation matérielle
+test-15;un_passage;affirmation;3;You may also use it to run different Pods with the same container runtime but with different settings [3].;oui;Dernière phrase du passage
+test-15;un_passage;citation;1;[1] advanced-pod-config.md › RuntimeClasses;oui;Section RuntimeClasses
+test-15;un_passage;citation;3;[3] runtime-class.md › Motivation;oui;Section Motivation
+test-16;un_passage;exactitude;;réponse équivalente à la référence ?;oui;L'élection d'un leader : une seule instance active, les autres en attente.
+test-16;un_passage;affirmation;1;Control plane components use Leases to ensure only one instance of a component is running at any given time [1].;oui;Phrase du passage
+test-16;un_passage;affirmation;2;They perform leader election among multiple instances in a high-availability cluster [5].;oui;Phrase du passage
+test-16;un_passage;affirmation;3;This allows only one instance to act as the leader while others remain on standby [1].;oui;« other instances are on stand-by »
+test-16;un_passage;affirmation;4;Compatible control plane components automatically use the Lease API for this purpose when specific feature gates and API groups are enabled [4].;oui;Le passage décrit l'activation par feature gate et groupe d'API
+test-16;un_passage;citation;1;[1] leases.md › Leader election;oui;Section exacte
+test-16;un_passage;citation;5;[5] coordinated-leader-election.md › Leader selection for Kubernetes components;oui;Section exacte
+test-16;un_passage;citation;4;[4] coordinated-leader-election.md › Component configuration;oui;Section de configuration
+test-17;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Non, le plan de contrôle ne tourne que sous Linux.
+test-17;un_passage;affirmation;1;Non, le plan de contrôle Kubernetes ne peut être exécuté que sur Linux [1].;oui;« you can only run the control plane on Linux »
+test-17;un_passage;affirmation;2;Les nœuds travailleurs peuvent fonctionner sous Windows ou Linux, mais la composante de contrôle doit rester sur un système d'exploitation Linux [1].;oui;Reformulation fidèle : « you can deploy worker nodes running either Windows or Linux », plan de contrôle sous Linux
+test-17;un_passage;citation;1;[1] intro.md › Windows nodes in Kubernetes;oui;Section exacte
+test-18;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Les cinq critères de la référence.
+test-18;un_passage;affirmation;1;Use a ConfigMap if you have an existing configuration file format like `mysql.cnf` or `pom.xml` [1].;oui;Liste du passage
+test-18;un_passage;affirmation;2;Choose a ConfigMap when you want to store the entire configuration in one key [1].;oui;Liste du passage
+test-18;un_passage;affirmation;3;Use it if the main purpose is for a program running in a Pod to consume the file [1].;oui;Liste du passage
+test-18;un_passage;affirmation;4;Select a ConfigMap if consumers prefer consuming via file in a Pod or environment variable rather than the Kubernetes API [1].;oui;Liste du passage
+test-18;un_passage;affirmation;5;Also use a ConfigMap when you want to perform rolling updates via Deployment when the file is updated [1].;oui;Liste du passage
+test-18;un_passage;citation;1;[1] custom-resources.md › Should I use a ConfigMap or a custom resource?;oui;Section exacte
+test-19;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Ressources de l'infrastructure du Pod, fixées à l'admission selon la RuntimeClass, comptées pour la planification.
+test-19;un_passage;affirmation;1;Pod overhead refers to the system resources consumed by the Pod infrastructure in addition to those needed for containers inside the Pod [1].;oui;Phrase du passage
+test-19;un_passage;affirmation;2;It allows accounting for these extra resources when scheduling Pods, sizing cgroups, or performing eviction ranking [1].;oui;Planification, cgroup, classement d'éviction
+test-19;un_passage;affirmation;3;This overhead is defined within a `RuntimeClass` using the `overhead` field [3].;oui;« defined in RuntimeClass through the overhead field »
+test-19;un_passage;affirmation;4;The specific values are set at admission time based on the associated `RuntimeClass` [1].;oui;« set at admission time »
+test-19;un_passage;citation;1;[1] pod-overhead.md › (introduction);oui;Section exacte
+test-19;un_passage;citation;3;[3] runtime-class.md › Scheduling > Pod Overhead;oui;Section exacte
+test-20;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Un Deployment qui configure un ReplicaSet, déclaratif et côté serveur : comme la référence (mieux que la v1).
+test-20;un_passage;affirmation;1;A `Deployment` that configures a `ReplicaSet` is now the recommended way to set up replication [2].;oui;Note du passage
+test-20;un_passage;affirmation;2;If you want rolling update functionality, `Deployment` is recommended because it is declarative, server-side, and has additional features [5].;oui;« Deployments are recommended if you want the rolling update functionality, because they are declarative, server-side »
+test-20;un_passage;affirmation;3;For pods that provide a machine-level function, use a `DaemonSet` instead of a ReplicationController [3].;oui;« Use a DaemonSet instead of a ReplicationController for pods that provide a machine-level function »
+test-20;un_passage;citation;2;[2] replicationcontroller.md › (introduction);oui;Section exacte
+test-20;un_passage;citation;5;[5] replicationcontroller.md › Alternatives to ReplicationController > Deployment (Recommended);oui;Section « Deployment (Recommended) » : contient la phrase
+test-20;un_passage;citation;3;[3] replicationcontroller.md › Alternatives to ReplicationController > DaemonSet;oui;Contient la phrase
+test-21;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Garde l'essentiel (les conteneurs redémarrent sans perdre la configuration réseau), mais « This » ne renvoie plus à rien : réponse moins lisible
+test-21;un_passage;affirmation;1;This allows worker containers to crash or restart without losing networking configuration [1].;oui;Phrase du passage
+test-21;un_passage;citation;1;[1] intro.md › Pause container;oui;Section exacte
+test-22;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Degré de déséquilibre permis, supérieur à zéro, différence avec le minimum global.
+test-22;un_passage;affirmation;1;In a `topologySpreadConstraints` entry, `maxSkew` describes the degree to which Pods may be unevenly distributed across the cluster [1].;oui;Phrase du passage
+test-22;un_passage;affirmation;2;You must specify this field with a value greater than zero [1].;oui;Phrase du passage
+test-22;un_passage;affirmation;3;The actual skew is calculated as the difference between the number of matching Pods in the target topology and the global minimum [2].;oui;L'exemple calcule l'écart réel (3 - 1)
+test-22;un_passage;affirmation;4;For example, if `maxSkew` is set to 1, the maximum permitted difference between zones is 1 [1]. [1];oui;Définition et exemple du passage
+test-22;un_passage;citation;1;[1] topology-spread-constraints.md › topologySpreadConstraints field > Spread constraint definition;oui;Section exacte
+test-22;un_passage;citation;2;[2] topology-spread-constraints.md › Topology spread constraint examples > Example: one topology spread constraint;oui;Contient l'exemple
+test-23;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Contrôler la suppression par des tâches de nettoyage, liste de clés comme des annotations.
+test-23;un_passage;affirmation;1;Un finalizer permet de contrôler la collecte des déchets d'objets en alertant les contrôleurs pour qu'ils exécutent des tâches de nettoyage spécifiques avant la suppression de la ressource [1].;oui;Phrase du passage
+test-23;un_passage;affirmation;2;Il s'agit généralement d'une liste de clés sur une ressource spécifique, similaire aux annotations [1].;oui;Phrase du passage
+test-23;un_passage;affirmation;3;Le serveur API modifie l'objet en ajoutant un champ `metadata.deletionTimestamp` et empêche sa suppression tant que tous les finalizers ne sont pas supprimés [3].;oui;Liste du passage
+test-23;un_passage;affirmation;4;Une fois le champ `finalizers` vidé, un objet avec un `deletionTimestamp` défini est automatiquement supprimé [3].;oui;Phrase du passage
+test-23;un_passage;citation;1;[1] finalizers.md › (introduction);oui;Section exacte
+test-23;un_passage;citation;3;[3] finalizers.md › How finalizers work;oui;Section exacte
+test-24;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Les labels identifient et sélectionnent, les annotations non.
+test-24;un_passage;affirmation;1;Annotations are not used to identify or select objects, unlike labels which can be used for both purposes [1].;oui;Phrase du passage
+test-24;un_passage;affirmation;2;Annotations can contain larger amounts of structured or unstructured data, including characters not permitted by labels [1].;oui;« small or large, structured or unstructured »
+test-24;un_passage;affirmation;3;While labels are intended for identifying attributes and organizing object subsets, non-identifying information should be recorded using annotations [3].;oui;Phrase du passage
+test-24;un_passage;affirmation;4;Both annotations and labels function as key/value maps where keys and values must be strings [1][3].;oui;Le passage sur les annotations dit que clés et valeurs sont des chaînes
+test-24;un_passage;citation;1;[1] annotations.md › Attaching metadata to objects;oui;Section exacte
+test-24;un_passage;citation;3;[3] labels.md › (introduction);oui;Section exacte
+test-25;un_passage;exactitude;;réponse équivalente à la référence ?;oui;ClusterFirst, et « Default » n'est pas la valeur par défaut.
+test-25;un_passage;affirmation;1;"If `dnsPolicy` is not explicitly specified, the Pod uses the `""ClusterFirst""` policy [3].";oui;Phrase du passage
+test-25;un_passage;affirmation;2;This applies to all pods in a Kubernetes cluster unless otherwise configured [4].;non;Le passage [4] parle d'isolation réseau, pas de politique DNS
+test-25;un_passage;affirmation;3;"The default DNS policy is not `""Default""`, but rather `""ClusterFirst""` [3].";oui;Note du passage
+test-25;un_passage;citation;3;[3] dns-pod-service.md › Pods > Pod's DNS Policy;oui;Section exacte
+test-25;un_passage;citation;4;[4] multi-tenancy.md › Data Plane Isolation > Network isolation;non;Hors sujet : isolation réseau multi-locataire
+test-26;multi_passages;exactitude;;réponse équivalente à la référence ?;oui;Différence volontaire / involontaire, et le PDB limite les perturbations volontaires. La nuance « supprimer un Deployment contourne le PDB » manque, mais n'est pas essentielle.
+test-26;multi_passages;affirmation;1;Involuntary disruptions are unavoidable cases like hardware failures or kernel panics [1].;oui;Exemples du passage
+test-26;multi_passages;affirmation;2;Voluntary disruptions include actions initiated by application owners, such as deleting a deployment, or cluster administrators, such as draining a node [1][2].;oui;Exemples du passage
+test-26;multi_passages;affirmation;3;A PodDisruptionBudget limits the number of pods down simultaneously due to voluntary disruptions [5].;oui;Phrase du passage
+test-26;multi_passages;affirmation;4;Involuntary disruptions cannot be prevented by PDBs but do count against the budget [4].;oui;"« cannot be prevented by PDBs; however they do count against the budget »"
+test-26;multi_passages;citation;1;[1] disruptions.md › Voluntary and involuntary disruptions;oui;Section exacte
+test-26;multi_passages;citation;2;[2] disruptions.md › Voluntary and involuntary disruptions;oui;Suite de la même section
+test-26;multi_passages;citation;5;[5] disruptions.md › Pod disruption budgets;oui;Section exacte
+test-26;multi_passages;citation;4;[4] disruptions.md › Pod disruption budgets;oui;Suite de la même section
+test-27;multi_passages;exactitude;;réponse équivalente à la référence ?;oui;"Objet de portée cluster qui associe un nom à une priorité ; préemption des Pods moins prioritaires."
+test-27;multi_passages;affirmation;1;A _PriorityClass_ is a cluster-scoped API object that maps a priority class name to an integer priority value [1].;oui;Phrase du passage
+test-27;multi_passages;affirmation;2;When a high-priority Pod cannot be scheduled due to a lack of resources, the kube-scheduler tries to preempt lower priority Pods to make scheduling possible [1][2].;oui;Phrase des deux passages
+test-27;multi_passages;affirmation;3;If the Pod has `preemptionPolicy: Never`, it will not discard existing work but will wait in the scheduling queue until sufficient resources naturally become free [3][4].;oui;Section des PriorityClass non préemptives (phrase recollée : le deux-points de `preemptionPolicy: Never` la coupait, D32)
+test-27;multi_passages;citation;1;[1] advanced-pod-config.md › PriorityClasses;oui;Contient la définition
+test-27;multi_passages;citation;2;[2] pod-priority-preemption.md › (introduction);oui;Contient la préemption
+test-27;multi_passages;citation;3;[3] pod-priority-preemption.md › Non-preempting PriorityClass;oui;Contient preemptionPolicy: Never
+test-27;multi_passages;citation;4;[4] pod-priority-preemption.md › Non-preempting PriorityClass;oui;Même section
+test-28;multi_passages;exactitude;;réponse équivalente à la référence ?;oui;L'annotation is-default-class, et Delete par défaut.
+test-28;multi_passages;affirmation;1;To make a StorageClass the default, add the `storageclass.kubernetes.io/is-default-class` annotation to it [2].;oui;Phrase du passage
+test-28;multi_passages;affirmation;2;If no reclaim policy is specified when creating a StorageClass, its dynamically provisioned volumes default to `Delete` [1].;oui;Phrase du passage
+test-28;multi_passages;citation;2;[2] dynamic-provisioning.md › Defaulting Behavior;oui;Contient l'annotation
+test-28;multi_passages;citation;1;[1] storage-classes.md › Reclaim policy;oui;Section exacte
+test-29;multi_passages;exactitude;;réponse équivalente à la référence ?;oui;"Un opérateur agit comme contrôleur de ressources personnalisées ; une ressource personnalisée étend l'API."
+test-29;multi_passages;affirmation;1;Un opérateur est une extension logicielle de Kubernetes qui utilise des ressources personnalisées pour gérer les applications et leurs composants [5].;oui;« Operators are software extensions to Kubernetes that make use of custom resources »
+test-29;multi_passages;affirmation;2;Une ressource personnalisée est une extension de l'API Kubernetes qui n'est pas nécessairement disponible dans une installation par défaut [4].;oui;Phrase du passage
+test-29;multi_passages;affirmation;3;Les opérateurs agissent comme contrôleurs pour ces ressources personnalisées en utilisant l'API Kubernetes [2][5].;oui;« Operators are clients of the Kubernetes API that act as controllers for a Custom Resource »
+test-29;multi_passages;citation;5;[5] operator.md › (introduction);oui;Contient la définition
+test-29;multi_passages;citation;4;[4] custom-resources.md › Custom resources;oui;Section exacte
+test-29;multi_passages;citation;2;[2] operator.md › Operators in Kubernetes;oui;Section exacte
+test-30;multi_passages;exactitude;;réponse équivalente à la référence ?;oui;kubectl rollout undo, --to-revision, 10 anciens ReplicaSets.
+test-30;multi_passages;affirmation;1;To roll back a Deployment to the previous version, run the command `kubectl rollout undo deployment/nginx-deployment` [3].;oui;Commande du passage
+test-30;multi_passages;affirmation;2;You can also specify a specific revision using `--to-revision=2` [3].;oui;Commande du passage
+test-30;multi_passages;affirmation;3;By default, 10 old ReplicaSets are kept in the system [1][4].;oui;« By default, 10 old ReplicaSets will be kept »
+test-30;multi_passages;citation;3;[3] deployment.md › Rolling Back a Deployment > Rolling Back to a Previous Revision;oui;Section exacte
+test-30;multi_passages;citation;1;[1] deployment.md › Writing a Deployment Spec > Revision History Limit;oui;Section exacte
+test-30;multi_passages;citation;4;[4] deployment.md › Clean up Policy;oui;« By default, it is 10 »
+test-31;multi_passages;exactitude;;réponse équivalente à la référence ?;oui;Les deux : variables d'environnement et DNS (sans citer FOO_SERVICE_HOST, mais l'essentiel y est).
+test-31;multi_passages;affirmation;1;A container can find the address of a Service through environment variables or through DNS [5].;oui;« two primary modes … environment variables and DNS »
+test-31;multi_passages;affirmation;2;When using environment variables, the Service must be created before the client Pods exist [1].;oui;« you must create the Service before the client Pods »
+test-31;multi_passages;affirmation;3;Alternatively, if the DNS addon is enabled, Services are available via DNS [2].;oui;« available to the Container via DNS, if DNS addon is enabled »
+test-31;multi_passages;affirmation;4;For cross-namespace access, the service name must include the namespace qualifier (e.g., `my-service.my-ns`) [4].;oui;« Pods in other namespaces must qualify the name as my-service.my-ns »
+test-31;multi_passages;citation;5;[5] service.md › Discovering services;oui;Section exacte
+test-31;multi_passages;citation;1;[1] service.md › Discovering services > Environment variables;oui;Section exacte
+test-31;multi_passages;citation;2;[2] container-environment.md › Container environment > Cluster information;oui;Section exacte
+test-31;multi_passages;citation;4;[4] service.md › Discovering services > DNS;oui;Section exacte
+test-33;multi_passages;exactitude;;réponse équivalente à la référence ?;oui;"Pas de garanties, jamais redémarrés, pas de ports ni de sondes, API dédiée ; utiles pour le dépannage."
+test-33;multi_passages;affirmation;1;Ephemeral containers lack guarantees for resources or execution and will never be automatically restarted [1].;oui;Phrase du passage
+test-33;multi_passages;affirmation;2;They differ from regular containers because fields like `ports`, `livenessProbe`, `readinessProbe`, and `resources` are disallowed [1].;oui;Liste du passage
+test-33;multi_passages;affirmation;3;Ephemeral containers are created using a special `ephemeralcontainers` handler in the API rather than by adding them directly to `pod.spec` [1].;oui;Phrase du passage
+test-33;multi_passages;affirmation;4;They are useful for interactive troubleshooting when `kubectl exec` is insufficient, such as when a container has crashed or lacks debugging utilities [2].;oui;Phrase du passage
+test-33;multi_passages;affirmation;5;This is particularly helpful for distroless images that do not include a shell or debugging tools [2].;oui;Phrase du passage
+test-33;multi_passages;citation;1;[1] ephemeral-containers.md › Understanding ephemeral containers > What is an ephemeral container?;oui;Section exacte
+test-33;multi_passages;citation;2;[2] ephemeral-containers.md › Uses for ephemeral containers;oui;Section exacte
+test-34;multi_passages;exactitude;;réponse équivalente à la référence ?;oui;"Volume qui regroupe plusieurs sources, dont serviceAccountToken ; jeton qui expire et tourne. L'audience manque, ce n'est pas essentiel."
+test-34;multi_passages;affirmation;1;A `projected` volume maps several existing volume sources into the same directory [2].;oui;Phrase du passage
+test-34;multi_passages;affirmation;2;It can provide a service account token by including a `serviceAccountToken` source within the Pod specification [2][3].;oui;"serviceAccountToken est une source ; le passage [3] parle de projection dans la spec du Pod"
+test-34;multi_passages;affirmation;3;The kubelet then adds this token to the Pod as a projected volume, which expires automatically and rotates before expiration [3][5].;oui;« Projected tokens expire automatically, and the kubelet rotates the token before it expires »
+test-34;multi_passages;citation;2;[2] projected-volumes.md › Introduction;oui;Section exacte
+test-34;multi_passages;citation;3;[3] service-accounts.md › How to use service accounts > Assign a ServiceAccount to a Pod > Manually retrieve ServiceAccount credentials;oui;Contient la projection du jeton
+test-34;multi_passages;citation;5;[5] secret.md › Types of Secret > ServiceAccount token Secrets;oui;Parle des jetons de courte durée en volume projeté
+test-35;multi_passages;exactitude;;réponse équivalente à la référence ?;oui;Correcte selon pod-hostname.md (enregistrements A/AAAA quand hostname et subdomain sont définis, FQDN, cas du subdomain seul). Elle ne parle pas de l'ancien schéma kube-dns de la référence : cas limite, à vérifier.
+test-35;multi_passages;affirmation;1;A Pod can obtain A and/or AAAA records if it has both `hostname` and `subdomain` fields set [4].;oui;« When both hostname and subdomain are set, the cluster's DNS server will create A and/or AAAA records »
+test-35;multi_passages;affirmation;2;The `hostname` field overrides the Pod's name as observed from within the container [4], while the `subdomain` field indicates the Pod belongs to a subdomain within its namespace [4].;oui;Phrases du passage
+test-35;multi_passages;affirmation;3;When both are configured, the fully qualified domain name (FQDN) is constructed by combining them with the namespace and cluster domain suffixes [4].;oui;Exemple foo.bar.my-namespace.svc…
+test-35;multi_passages;affirmation;4;If only the `subdomain` is set without a `hostname`, DNS records are created for the headless Service instead of the Pod's specific FQDN [5].;oui;« A Pod with no hostname but with subdomain will only create the A or AAAA record for the headless Service »
+test-35;multi_passages;citation;4;[4] pod-hostname.md › Hostname with pod's hostname and subdomain fields;oui;Contient l'information
+test-35;multi_passages;citation;5;[5] dns-pod-service.md › Pods > Pod's hostname and subdomain fields;oui;Contient l'information
+test-46;ambigue;exactitude;;réponse équivalente à la référence ?;non;Question piège : la réponse accepte la prémisse fausse (elle explique comment mettre Always sur les Pods d'un Job) au lieu de dire que ce n'est pas permis.
+test-46;ambigue;affirmation;1;To set `restartPolicy: Always` on a Job's Pods, you must enable the `SidecarContainers` feature gate [3].;non;Le passage dit que la feature gate permet Always pour les conteneurs d'initialisation, pas pour les Pods d'un Job
+test-46;ambigue;affirmation;2;This allows you to specify `restartPolicy: Always` for init containers, treating them as sidecars that run during the entire Pod lifetime [3].;oui;Le passage dit que Always fait des conteneurs d'initialisation des sidecars
+test-46;ambigue;affirmation;3;You can also define this policy for app containers within the Pod specification [5].;non;Le passage montre des restartPolicy Never et OnFailure par conteneur, pas Always
+test-46;ambigue;citation;3;[3] pods/_index.md › Pods with multiple containers;oui;Contient l'information sur les sidecars
+test-46;ambigue;citation;5;[5] pod-lifecycle.md › How Pods handle problems with containers > Container restarts > Individual container restart policy and rules;non;Ne montre pas Always pour les conteneurs d'application
+test-47;ambigue;exactitude;;réponse équivalente à la référence ?;oui;"Corrige la prémisse (non chiffrés par défaut) et dit d'activer le chiffrement ; RBAC et gestionnaire externe manquent, mais l'essentiel y est."
+test-47;ambigue;affirmation;1;Non, les Secrets ne sont pas chiffrés par défaut dans `etcd` [2].;oui;« stored unencrypted in etcd »
+test-47;ambigue;affirmation;2;Vous devez configurer le chiffrement des données de vos Secrets dans `etcd` [2].;oui;« You should configure encryption »
+test-47;ambigue;affirmation;3;Pour des instructions supplémentaires, consultez la documentation sur le chiffrement des données de Secrets au repos [2].;oui;Renvoi présent dans le passage
+test-47;ambigue;citation;2;[2] secrets-good-practices.md › Cluster administrators > Configure encryption at rest;oui;Section exacte
+test-48;ambigue;exactitude;;réponse équivalente à la référence ?;oui;Corrige la prémisse (pas d'unicité) et renvoie aux sélecteurs de labels.
+test-48;ambigue;affirmation;1;"Labels are not unique across objects; multiple objects can carry the same label key and value [1][2].";non;Les passages [1] et [2] disent qu'une clé est unique pour un objet, pas que plusieurs objets partagent un label (phrase recollée au point-virgule, D35)
+test-48;ambigue;affirmation;2;You cannot find an object solely based on a specific label because labels do not provide uniqueness [5].;oui;« labels do not provide uniqueness »
+test-48;ambigue;affirmation;3;To identify a set of objects, you must use a label selector which matches all specified requirements [5].;oui;« all must be satisfied »
+test-48;ambigue;affirmation;4;The API supports equality-based or set-based selectors to filter objects by these labels [4][5].;oui;« equality-based and set-based »
+test-48;ambigue;citation;1;[1] labels.md › Motivation;non;Ne dit pas que plusieurs objets partagent un label
+test-48;ambigue;citation;2;[2] labels.md › (introduction);non;Ne dit pas que plusieurs objets partagent un label
+test-48;ambigue;citation;5;[5] labels.md › Label selectors;oui;Section exacte
+test-48;ambigue;citation;4;[4] labels.md › Label selectors > Equality-based requirement;oui;Section exacte
+test-49;ambigue;exactitude;;réponse équivalente à la référence ?;oui;Une ConfigMap ne chiffre rien, utiliser un Secret
+test-49;ambigue;affirmation;1;ConfigMaps do not provide secrecy or encryption [1].;oui;Phrase du passage
+test-49;ambigue;affirmation;2;Confidential data should be stored in a Secret instead of a ConfigMap [1].;oui;Phrase du passage
+test-49;ambigue;affirmation;3;Secrets stored within etcd are encrypted at rest, but this applies to the Secret API, not ConfigMaps [5].;non;La liste de contrôle dit que les Secrets « devraient » être chiffrés, pas qu'ils le sont
+test-49;ambigue;citation;1;[1] configmap.md › (introduction);oui;Section exacte
+test-49;ambigue;citation;5;[5] security-checklist.md › Secrets;oui;Parle bien du chiffrement des Secrets au repos
+test-50;ambigue;exactitude;;réponse équivalente à la référence ?;non;"Question piège : la prémisse n'est pas corrigée ; la réponse commence maintenant par des citations orphelines"
+test-50;ambigue;affirmation;1;[1][3] They explain that Pods are ephemeral and can be replaced by new ones, but they do not specify the duration of this process. [1];oui;Les passages disent que les Pods sont éphémères et peuvent être remplacés
+test-50;ambigue;citation;1;[1] pod-lifecycle.md › Pod lifetime > Pods and fault recovery;oui;Contient « replaced by a new, near-identical Pod »
+test-50;ambigue;citation;3;[3] pods/_index.md › Working with Pods;oui;Contient « ephemeral, disposable entities »

@@ -68,7 +68,8 @@ def recalculer_affirmations(details: list[dict[str, Any]]) -> None:
     déjà faites, sans relancer le LLM ; ``resultats.json`` reste tel qu'enregistré.
     """
     for d in details:
-        texte = (d.get("llm") or {}).get("texte_brut")
+        llm = d.get("llm") or {}
+        texte = llm.get("texte_retenu", llm.get("texte_brut"))
         if d.get("statut_llm") == "repondu" and texte:
             d["affirmations"] = [
                 {"numero": n, "phrase": phrase, "cite": list(numeros)}

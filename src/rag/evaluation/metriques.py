@@ -241,7 +241,13 @@ def paires_par_metrique(
         qid = d["question_id"]
         citees = [a for a in d["affirmations"] if a["cite"]]
         notes_aff = [notes.get((qid, "affirmation", str(a["numero"]))) for a in citees]
-        note_quelque_chose = any(cle[0] == qid for cle in notes)
+        # Une réponse à une question avec référence n'est comptée qu'une fois lue (son
+        # exactitude notée) : sinon une réponse dont toutes les phrases sont sans citation
+        # sortirait à 0, d'office, avant toute lecture.
+        if d["type"] in AVEC_REFERENCE:
+            note_quelque_chose = (qid, "exactitude", "") in notes
+        else:
+            note_quelque_chose = any(cle[0] == qid for cle in notes)
         if d["affirmations"] and all(n is not None for n in notes_aff) and note_quelque_chose:
             soutenues = sum(1 for n in notes_aff if n)
             p["fidelite"].append((float(soutenues), float(len(d["affirmations"]))))

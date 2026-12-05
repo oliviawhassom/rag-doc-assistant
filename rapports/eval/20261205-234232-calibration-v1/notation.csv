@@ -95,9 +95,8 @@ cal-16;multi_passages;citation;2;[2] cron-jobs.md › CronJob limitations > Job 
 cal-16;multi_passages;citation;5;[5] cron-jobs.md › CronJob limitations > Job creation;oui;Le passage contient l'information citée
 cal-17;multi_passages;exactitude;;réponse équivalente à la référence ?;oui;Équivalente à la référence sur l'essentiel
 cal-17;multi_passages;affirmation;1;A Pod can consume a ConfigMap as files by adding it as a read-only volume for the application to read [4].;oui;Dit par le passage cité
-cal-17;multi_passages;affirmation;2;"When a ConfigMap is marked immutable, its contents cannot be mutated or reverted;";non;sans citation (non d'office)
-cal-17;multi_passages;affirmation;3;you can only delete and recreate the ConfigMap [1][2].;oui;Dit par le passage cité
-cal-17;multi_passages;affirmation;4;If the ConfigMap is updated while consumed in a volume, projected keys are eventually updated, but containers using subPath volume mounts will not receive these updates [5].;oui;Dit par le passage cité
+cal-17;multi_passages;affirmation;2;"When a ConfigMap is marked immutable, its contents cannot be mutated or reverted; you can only delete and recreate the ConfigMap [1][2].";oui;« not possible to revert this change nor to mutate the contents … You can only delete and recreate » (phrase recollée au point-virgule, D35)
+cal-17;multi_passages;affirmation;3;If the ConfigMap is updated while consumed in a volume, projected keys are eventually updated, but containers using subPath volume mounts will not receive these updates [5].;oui;Dit par le passage cité
 cal-17;multi_passages;citation;4;[4] configmap.md › ConfigMaps and Pods;oui;Le passage contient l'information citée
 cal-17;multi_passages;citation;1;[1] configmap.md › Immutable ConfigMaps;oui;Le passage contient l'information citée
 cal-17;multi_passages;citation;2;[2] configmap.md › Immutable ConfigMaps;oui;Le passage contient l'information citée
@@ -131,11 +130,10 @@ cal-21;multi_passages;affirmation;4;With `Delete`, volumes are removed from Kube
 cal-21;multi_passages;citation;1;[1] persistent-volumes.md › Lifecycle of a volume and claim > Reclaiming > Retain;oui;Le passage contient l'information citée
 cal-21;multi_passages;citation;4;[4] persistent-volumes.md › Lifecycle of a volume and claim > Reclaiming > Delete;oui;Le passage contient l'information citée
 cal-29;ambigue;exactitude;;réponse équivalente à la référence ?;oui;Équivalente à la référence sur l'essentiel
-cal-29;ambigue;affirmation;1;"Le kubelet ne choisit pas le nœud pour un nouveau Pod ;";non;sans citation (non d'office)
-cal-29;ambigue;affirmation;2;c'est le kube-scheduler qui sélectionne le nœud dans une opération en deux étapes [5].;oui;Dit par le passage cité
-cal-29;ambigue;affirmation;3;La première étape est le filtrage, qui trouve l'ensemble des nœuds où il est possible de planifier le Pod [5].;oui;Dit par le passage cité
-cal-29;ambigue;affirmation;4;La deuxième étape est le scoring, qui classe les nœuds restants pour choisir la meilleure position [5].;oui;Dit par le passage cité
-cal-29;ambigue;affirmation;5;Le kube-scheduler attribue ensuite le Pod au nœud avec le classement le plus élevé [5].;oui;Dit par le passage cité
+cal-29;ambigue;affirmation;1;"Le kubelet ne choisit pas le nœud pour un nouveau Pod ; c'est le kube-scheduler qui sélectionne le nœud dans une opération en deux étapes [5].";oui;Le passage dit que c'est kube-scheduler qui choisit le nœud (phrase recollée au point-virgule, D35)
+cal-29;ambigue;affirmation;2;La première étape est le filtrage, qui trouve l'ensemble des nœuds où il est possible de planifier le Pod [5].;oui;Dit par le passage cité
+cal-29;ambigue;affirmation;3;La deuxième étape est le scoring, qui classe les nœuds restants pour choisir la meilleure position [5].;oui;Dit par le passage cité
+cal-29;ambigue;affirmation;4;Le kube-scheduler attribue ensuite le Pod au nœud avec le classement le plus élevé [5].;oui;Dit par le passage cité
 cal-29;ambigue;citation;5;[5] kube-scheduler.md › kube-scheduler > Node selection in kube-scheduler;oui;Le passage contient l'information citée
 cal-30;ambigue;exactitude;;réponse équivalente à la référence ?;oui;Équivalente à la référence sur l'essentiel
 cal-30;ambigue;affirmation;1;You cannot live-migrate a running Pod to another node without restarting it based on the provided text.;non;sans citation (non d'office)

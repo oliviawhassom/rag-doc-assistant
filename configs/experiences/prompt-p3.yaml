@@ -87,6 +87,7 @@ generation:
   keep_alive: 30m                # Ollama garde le modèle en mémoire entre deux questions
   version_prompt: p3                # D33 : prompt de fidélité, à comparer à p2
   langue_defaut: fr              # si la langue de la question est incertaine (EF20)
+  phrases_sans_citation: garder   # D35 : « retirer » enlève les phrases sans citation
 
 journalisation:
   actif: true                    # EF27 : une ligne JSON par question posée
