@@ -1,0 +1,15 @@
+﻿question_id;type;element;ref;texte;note;commentaire
+retour-01;un_passage;exactitude;;réponse équivalente à la référence ?;;
+retour-01;un_passage;affirmation;1;Kubernetes is a portable, extensible, open source platform for managing containerized workloads and services [4].;;
+retour-01;un_passage;affirmation;2;It facilitates both declarative configuration and automation [4].;;
+retour-01;un_passage;affirmation;3;The node problem detector runs on Linux nodes and reports system issues as either Events or Node conditions [1].;;
+retour-01;un_passage;affirmation;4;Networking is a central part of Kubernetes that addresses challenges like container-to-container communications and pod-to-pod communications [2].;;
+retour-01;un_passage;citation;4;[4] overview/_index.md › (introduction);;
+retour-01;un_passage;citation;1;[1] addons.md › Infrastructure;;
+retour-01;un_passage;citation;2;[2] networking.md › (introduction);;
+retour-02;un_passage;exactitude;;réponse équivalente à la référence ?;;
+retour-02;un_passage;affirmation;1;Kubernetes est une plateforme open source portable et extensible pour gérer des charges de travail et services conteneurisés [1].;;
+retour-02;un_passage;affirmation;2;Il facilite la configuration déclarative et l'automatisation [1].;;
+retour-02;un_passage;affirmation;3;Son nom signifie en grec capitaine ou pilote [1].;;
+retour-02;un_passage;affirmation;4;Il combine plus de 15 ans d'expérience de Google avec les idées et pratiques de la communauté [1].;;
+retour-02;un_passage;citation;1;[1] overview/_index.md › (introduction);;

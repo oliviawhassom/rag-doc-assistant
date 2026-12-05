@@ -621,3 +621,13 @@ def test_phrase_coupee_au_deux_points_suite_longue() -> None:
     # Une introduction déjà citée n'absorbe pas la suite : chacune garde ses citations.
     cite = "Kubernetes defines three modes for each namespace [1]:\n\nenforce rejects the Pod [2]."
     assert [c for _, c in phrases_factuelles(cite)] == [(1,), (2,)]
+
+
+def test_p2_publiee_reste_identique_et_p3_l_etend() -> None:
+    """Une version publiée ne se modifie jamais (prompts/README.md) ; p3 (D33) = p2 + règles."""
+    p2, p3 = charger_version("p2"), charger_version("p3")
+    assert p2.empreinte_systeme.startswith("c26e5f2e8866")  # empreinte des rapports v1
+    assert p3.gabarit == p2.gabarit
+    assert "never write it about Y" in p3.systeme
+    for regle in p2.systeme.splitlines():
+        assert regle in p3.systeme

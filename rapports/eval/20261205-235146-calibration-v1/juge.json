@@ -1,0 +1,5 @@
+{
+  "juge": "Claude (Anthropic, modèle claude-opus-5-5), dans la conversation du projet",
+  "date": "2026-12-06",
+  "methode": "chaque réponse lue avec le texte complet des passages cités ; mêmes critères pour p2 et p3 (D33). Une phrase sans citation vaut « non » d'office."
+}

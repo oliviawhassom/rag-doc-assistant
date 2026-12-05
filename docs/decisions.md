@@ -567,3 +567,33 @@ Sur les jeux existants, rien ne bouge au-delà du bruit : leurs questions porten
 **Décision.** Une phrase terminée par un deux-points et sans citation est recollée à la suivante si celle-ci porte une citation, quelle que soit sa longueur (les éléments de liste restent à part). `rag eval --rapport` redécoupe les affirmations (D28) : les deux exécutions sont recalculées, les notes des phrases inchangées reprises telles quelles, les phrases recollées notées de nouveau.
 
 **Effet.** C'est une correction de la **mesure**, pas du système : fidélité de la v1 0,86 → **0,88** [0,81 ; 0,94] (111 / 126), toujours sous l'objectif de 0,90. Exactitude et précision des citations inchangées.
+
+## D33 — Prompt p3 pour la fidélité (version 1.1)
+
+*5 décembre 2026 · EF21, section 7 · statut : **rejetée** (p2 reste)*
+
+**Constat.** Fidélité de 0,88 sur test-v1 (D32), sous l'objectif de 0,90. Les phrases notées « non » ajoutent une raison ou une condition absente du passage, ou attribuent à un objet ce que le passage dit d'un autre (retour d'utilisation : « Kubernetes is an add-on to run virtual machines », dit de KubeVirt dans `addons.md`).
+
+**Expérience.** `prompts/p3` reprend p2 mot pour mot et ajoute à la règle 1 quatre consignes : ne dire que ce que les passages cités disent explicitement, près de leur formulation ; ne jamais attribuer à Y ce que le passage dit de X ; pas de raisons, conditions, exemples ou conséquences absents ; réponse partielle si les passages ne couvrent qu'une partie. Configuration `configs/experiences/prompt-p3.yaml` (seul le prompt change).
+
+**Mesure**, sur `calibration-v1` et `retours-v1` uniquement (le jeu de test reste réservé à la mesure finale) : `rag eval` avec p2 puis p3, même graine, notation de toutes les réponses selon la méthode de D27.
+
+**Règle de décision, fixée avant la mesure.** p3 remplace p2 si, sur calibration-v1 : la fidélité augmente ; l'exactitude ne baisse pas de plus de 0,05 ; les abstentions à tort restent ≤ 0,10 ; la latence p95 reste ≤ 20 s. Sinon p2 reste, et le résultat est documenté ici.
+
+**Résultat** (6 décembre 2026, calibration-v1, même index, même graine ; toutes les réponses notées selon D27).
+
+| calibration-v1 | p2 | p3 |
+|---|---|---|
+| Exactitude (réponses données) | 0,91 (21/23) | 0,91 (20/22) |
+| Fidélité | 0,80 [0,71 ; 0,89] (61/76) | 0,82 [0,71 ; 0,92] (51/62) |
+| dont phrases notées « non » à la lecture | 9 | **2** |
+| dont phrases sans citation (« non » d'office) | 6 | 9 |
+| Précision des citations | 0,98 | 0,97 |
+| Abstentions à tort | 0,04 (1/24) | 0,08 (2/24) |
+| Latence p95 | 20,6 s | 21,5 s |
+
+**Verdict selon la règle fixée avant la mesure : p3 est rejetée.** La fidélité monte (0,80 → 0,82, dans le bruit), l'exactitude tient et les abstentions à tort restent sous 0,10, mais la latence p95 dépasse 20 s (21,5 s). p2 la dépasse aussi ce soir-là (20,6 s) : la machine était plus lente qu'au 29 novembre, ce qui ne change pas la règle.
+
+**Ce que la mesure apprend.** p3 fait exactement ce qu'on lui demande sur le fond : les déformations (cause inventée, condition ajoutée, sujet changé) passent de 9 à 2. Mais elle oublie plus souvent la citation en fin de phrase (6 → 9 phrases sans citation), surtout pour des phrases justes (« No, the data in an `emptyDir` volume is not lost… »), et elle a refusé une question à prémisse fausse (cal-30) que p2 traitait correctement. Prochaine piste : garder les consignes de p3 en renforçant la règle 3 (une citation à la fin de chaque phrase, même une phrase de conclusion), puis mesurer de la même façon.
+
+Sur `retours-v1`, ni p2 ni p3 ne répondent plus « Kubernetes is an add-on » : avec D31, la définition est dans les passages retrouvés. p3 cite encore une phrase de `addons.md` (le node problem detector), juste mais hors sujet.

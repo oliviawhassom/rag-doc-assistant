@@ -1,0 +1,66 @@
+# Fiche de notation
+
+À lire à côté de `notation.csv` (s'ouvre dans Excel). Pour chaque ligne du CSV, écrire **oui** ou **non** dans la colonne « note » :
+
+- **exactitude** : la réponse de l'assistant est-elle équivalente à la référence ? Une réponse incomplète sur un point essentiel, ou qui ajoute une erreur, vaut non. Pour une question piège, la réponse doit corriger la prémisse fausse.
+- **affirmation n** : la phrase est-elle soutenue par au moins un des passages qu'elle cite (texte complet ci-dessous) ? Juger sur le passage, pas sur ses connaissances. Les phrases sans citation sont déjà notées non.
+- **citation [n]** : le passage [n] contient-il bien l'information pour laquelle il est cité ?
+
+Les cases vides ne comptent pas : on peut noter en plusieurs fois.
+
+
+## retour-01 · un_passage · en
+
+**Question** : What is Kubernetes and what problem does it solve?
+
+**Référence** : A portable, extensible, open source platform for managing containerized workloads and services, with declarative configuration and automation. It runs distributed systems resiliently in production: scaling and failover, self-healing, service discovery and load balancing, rollouts and rollbacks, storage orchestration.
+
+**Réponse de l'assistant** :
+
+> Kubernetes is a portable, extensible, open source platform for managing containerized workloads and services [overview/_index.md, (introduction)]. It facilitates both declarative configuration and automation [overview/_index.md, (introduction)]. The node problem detector runs on Linux nodes and reports system issues as either Events or Node conditions [addons.md, Infrastructure]. Networking is a central part of Kubernetes that addresses challenges like container-to-container communications and pod-to-pod communications [networking.md, (introduction)].
+
+**Affirmations** :
+
+1. Kubernetes is a portable, extensible, open source platform for managing containerized workloads and services [4]. — cite : [4]
+2. It facilitates both declarative configuration and automation [4]. — cite : [4]
+3. The node problem detector runs on Linux nodes and reports system issues as either Events or Node conditions [1]. — cite : [1]
+4. Networking is a central part of Kubernetes that addresses challenges like container-to-container communications and pod-to-pod communications [2]. — cite : [2]
+
+**Passages cités** :
+
+- **[4] overview/_index.md › (introduction)**
+
+  > Kubernetes is a portable, extensible, open source platform for managing containerized workloads and services that facilitate both declarative configuration and automation. It has a large, rapidly growing ecosystem. Kubernetes services, support, and tools are widely available. This page is an overview of Kubernetes. The name Kubernetes originates from Greek, meaning helmsman or pilot. K8s as an abbreviation results from counting the eight letters between the "K" and the "s". Google open sourced the Kubernetes project in 2014. Kubernetes combines over 15 years of Google's experience running production workloads at scale with best-of-breed ideas and practices from the community.
+
+- **[1] addons.md › Infrastructure**
+
+  > * KubeVirt is an add-on to run virtual machines on Kubernetes. Usually run on bare-metal clusters. * The node problem detector runs on Linux nodes and reports system issues as either Events or Node conditions.
+
+- **[2] networking.md › (introduction)**
+
+  > Networking is a central part of Kubernetes, but it can be challenging to understand exactly how it is expected to work. There are 4 distinct networking problems to address: 1. Highly-coupled container-to-container communications: this is solved by Pods and `localhost` communications. 2. Pod-to-Pod communications: this is the primary focus of this document. 3. Pod-to-Service communications: this is covered by Services. 4. External-to-Service communications: this is also covered by Services. Kubernetes is all about sharing machines among applications. Typically, sharing machines requires ensuring that two applications do not try to use the same ports. Coordinating ports across multiple developers is very difficult to do at scale and exposes users to cluster-level issues outside of their control. Dynamic port allocation brings a lot of complications to the system - every application has to take ports as flags, the API servers have to know how to insert dynamic port numbers into configuration blocks, services have to know how to find each other, etc. Rather than deal with this, Kubernetes takes a different approach. To learn about the Kubernetes networking model, see here.
+
+
+## retour-02 · un_passage · fr
+
+**Question** : Qu'est-ce que Kubernetes et à quoi sert-il ?
+
+**Référence** : Une plateforme open source, portable et extensible, pour gérer des charges de travail et des services conteneurisés, par configuration déclarative et automatisation. Elle fait tourner des systèmes distribués de façon résiliente : mise à l'échelle, reprise après panne, auto-réparation, découverte de services et répartition de charge, déploiements progressifs.
+
+**Réponse de l'assistant** :
+
+> Kubernetes est une plateforme open source portable et extensible pour gérer des charges de travail et services conteneurisés [overview/_index.md, (introduction)]. Il facilite la configuration déclarative et l'automatisation [overview/_index.md, (introduction)]. Son nom signifie en grec capitaine ou pilote [overview/_index.md, (introduction)]. Il combine plus de 15 ans d'expérience de Google avec les idées et pratiques de la communauté [overview/_index.md, (introduction)].
+
+**Affirmations** :
+
+1. Kubernetes est une plateforme open source portable et extensible pour gérer des charges de travail et services conteneurisés [1]. — cite : [1]
+2. Il facilite la configuration déclarative et l'automatisation [1]. — cite : [1]
+3. Son nom signifie en grec capitaine ou pilote [1]. — cite : [1]
+4. Il combine plus de 15 ans d'expérience de Google avec les idées et pratiques de la communauté [1]. — cite : [1]
+
+**Passages cités** :
+
+- **[1] overview/_index.md › (introduction)**
+
+  > Kubernetes is a portable, extensible, open source platform for managing containerized workloads and services that facilitate both declarative configuration and automation. It has a large, rapidly growing ecosystem. Kubernetes services, support, and tools are widely available. This page is an overview of Kubernetes. The name Kubernetes originates from Greek, meaning helmsman or pilot. K8s as an abbreviation results from counting the eight letters between the "K" and the "s". Google open sourced the Kubernetes project in 2014. Kubernetes combines over 15 years of Google's experience running production workloads at scale with best-of-breed ideas and practices from the community.
+

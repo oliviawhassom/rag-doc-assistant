@@ -1,0 +1,389 @@
+{
+  "contexte": {
+    "jeu": "retours-v1",
+    "chemin_jeu": "data/jeux/retours-v1.jsonl",
+    "empreinte_jeu": "e49d5f369838858660f0b857d59f05c815378a6f0e8829354c112590ee6c7498",
+    "nb_questions": 2,
+    "date": "2026-12-06T00:00:20",
+    "commit": "e9aef10",
+    "graine": 42,
+    "chemin_config": "configs/default.yaml",
+    "version_config": "v0.1",
+    "configuration": {
+      "version": "v0.1",
+      "stockage": {
+        "dossier": "store"
+      },
+      "ingestion": {
+        "extensions_acceptees": [
+          ".pdf",
+          ".txt",
+          ".md"
+        ],
+        "taille_max_mo": 50.0,
+        "min_caracteres_par_page": 20,
+        "nettoyage": {
+          "entetes_pieds": true,
+          "lignes_bord": 2,
+          "seuil_repetition": 0.5,
+          "min_pages_detection": 3,
+          "cesures": true,
+          "markdown_hugo": true,
+          "variables_hugo": {
+            "currentVersion": "1.35",
+            "latestVersion": "1.35",
+            "currentPatchVersion": "1.35.0",
+            "version": "v1.35"
+          }
+        }
+      },
+      "decoupage": {
+        "strategie": "taille_fixe",
+        "taille": 256,
+        "chevauchement": 32,
+        "tokenizer": {
+          "modele": "BAAI/bge-m3",
+          "revision": "5617a9f61b028005a4858fdac845db406aefb181"
+        },
+        "sections_exclues": [
+          "What's next"
+        ],
+        "contexte_section": true
+      },
+      "embeddings": {
+        "modele": "intfloat/multilingual-e5-small",
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "prefixe_requete": "query: ",
+        "prefixe_passage": "passage: ",
+        "normaliser": true,
+        "taille_lot": 32
+      },
+      "recherche": {
+        "k": 5,
+        "seuil_abstention": 0.8,
+        "question_max_caracteres": 1000
+      },
+      "generation": {
+        "fournisseur": "ollama",
+        "mode_local": true,
+        "modele": "qwen3.5:4b",
+        "empreinte_attendue": "sha256:d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "url": "http://localhost:11434",
+        "num_ctx": 16384,
+        "num_predict": 512,
+        "marge_gabarit": 256,
+        "temperature": 0.0,
+        "seed": 42,
+        "num_gpu": 0,
+        "num_thread": null,
+        "reflexion": false,
+        "delai_s": 120.0,
+        "keep_alive": "30m",
+        "version_prompt": "p2",
+        "langue_defaut": "fr"
+      },
+      "journalisation": {
+        "actif": true,
+        "fichier": "journal\\requetes.jsonl"
+      }
+    },
+    "k": 5,
+    "seuil_abstention": 0.8,
+    "modele": "qwen3.5:4b",
+    "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "version_ollama": "0.40.16",
+    "version_prompt": "p2",
+    "empreinte_systeme": "c26e5f2e88660a08a90ec3f548d3ecbea25ab4671b52b588fc8385a9f56ad976",
+    "empreinte_gabarit": "28f6b26970e259e49da273c94542371cb51fe2cfb22c9d222d4e770a16245b11",
+    "embeddings": "intfloat/multilingual-e5-small@614241f622",
+    "decoupage": "taille_fixe-256-32-2c3c46d0"
+  },
+  "chauffe": {
+    "duree_s": 18.464,
+    "chargement_s": 0.012
+  },
+  "details": [
+    {
+      "question_id": "retour-01",
+      "type": "un_passage",
+      "langue": "en",
+      "question": "What is Kubernetes and what problem does it solve?",
+      "rang": 4,
+      "rangs_sources": [
+        4,
+        null
+      ],
+      "sources": [
+        "doc_57da3db16f0e :: (introduction)",
+        "doc_57da3db16f0e :: Why you need Kubernetes and what it can do"
+      ],
+      "score_premier": 0.8995,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_00ca113e3b15_c0008",
+          "document_id": "doc_00ca113e3b15",
+          "titre_section": "Infrastructure",
+          "score": 0.8995,
+          "pertinent": false
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_f6085aaac222_c0000",
+          "document_id": "doc_f6085aaac222",
+          "titre_section": "(introduction)",
+          "score": 0.8961,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_57da3db16f0e_c0004",
+          "document_id": "doc_57da3db16f0e",
+          "titre_section": "What Kubernetes is not",
+          "score": 0.892,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_57da3db16f0e_c0000",
+          "document_id": "doc_57da3db16f0e",
+          "titre_section": "(introduction)",
+          "score": 0.8901,
+          "pertinent": true
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_b76ea992ac2c_c0004",
+          "document_id": "doc_b76ea992ac2c",
+          "titre_section": "Securing a cluster",
+          "score": 0.8895,
+          "pertinent": false
+        }
+      ],
+      "statut_llm": "repondu",
+      "reponse": "Kubernetes is a portable, extensible, open source platform for managing containerized workloads and services [overview/_index.md, (introduction)]. It facilitates both declarative configuration and automation while supporting a diverse variety of workloads including stateless, stateful, and data-processing tasks [overview/_index.md, What Kubernetes is not][overview/_index.md, (introduction)]. The platform solves the challenge of coordinating ports across multiple developers to avoid cluster-level issues when sharing machines among applications [networking.md, (introduction)].",
+      "raison_abstention": null,
+      "erreur": null,
+      "citations": [
+        {
+          "numero": 4,
+          "document_id": "doc_57da3db16f0e",
+          "nom_fichier": "overview/_index.md",
+          "section": "(introduction)",
+          "page": 1,
+          "passage_id": "doc_57da3db16f0e_c0000",
+          "extrait": "Kubernetes is a portable, extensible, open source platform for managing containerized workloads and services that facilitate both declarative configuration and automation. It has a large, rapidly growing ecosystem. Kubernetes services, support, and tools are widely available. This page is an overvie…"
+        },
+        {
+          "numero": 3,
+          "document_id": "doc_57da3db16f0e",
+          "nom_fichier": "overview/_index.md",
+          "section": "What Kubernetes is not",
+          "page": 1,
+          "passage_id": "doc_57da3db16f0e_c0004",
+          "extrait": "Kubernetes is not a traditional, all-inclusive PaaS (Platform as a Service) system. Since Kubernetes operates at the container level rather than at the hardware level, it provides some generally applicable features common to PaaS offerings, such as deployment, scaling, load balancing, and lets users…"
+        },
+        {
+          "numero": 2,
+          "document_id": "doc_f6085aaac222",
+          "nom_fichier": "networking.md",
+          "section": "(introduction)",
+          "page": 1,
+          "passage_id": "doc_f6085aaac222_c0000",
+          "extrait": "Networking is a central part of Kubernetes, but it can be challenging to understand exactly how it is expected to work. There are 4 distinct networking problems to address: 1. Highly-coupled container-to-container communications: this is solved by Pods and `localhost` communications. 2. Pod-to-Pod c…"
+        }
+      ],
+      "textes_cites": {
+        "4": "Kubernetes is a portable, extensible, open source platform for managing containerized workloads and services that facilitate both declarative configuration and automation. It has a large, rapidly growing ecosystem. Kubernetes services, support, and tools are widely available.\n\nThis page is an overview of Kubernetes.\n\nThe name Kubernetes originates from Greek, meaning helmsman or pilot. K8s as an abbreviation\nresults from counting the eight letters between the \"K\" and the \"s\". Google open sourced the\nKubernetes project in 2014. Kubernetes combines\nover 15 years of Google's experience running\nproduction workloads at scale with best-of-breed ideas and practices from the community.",
+        "3": "Kubernetes is not a traditional, all-inclusive PaaS (Platform as a Service) system.\nSince Kubernetes operates at the container level rather than at the hardware level,\nit provides some generally applicable features common to PaaS offerings, such as\ndeployment, scaling, load balancing, and lets users integrate their logging, monitoring,\nand alerting solutions. However, Kubernetes is not monolithic, and these default solutions\nare optional and pluggable. Kubernetes provides the building blocks for building developer\nplatforms, but preserves user choice and flexibility where it is important.\n\nKubernetes:\n\n* Does not limit the types of applications supported. Kubernetes aims to support an\n  extremely diverse variety of workloads, including stateless, stateful, and data-processing\n  workloads. If an application can run in a container, it should run great on Kubernetes.\n* Does not deploy source code and does not build your application. Continuous Integration,\n  Delivery, and Deployment (CI/CD) workflows are determined by organization cultures and\n  preferences as well as technical requirements.\n* Does not provide application-",
+        "2": "Networking is a central part of Kubernetes, but it can be challenging to\nunderstand exactly how it is expected to work. There are 4 distinct networking\nproblems to address:\n\n1. Highly-coupled container-to-container communications: this is solved by\n   Pods and `localhost` communications.\n2. Pod-to-Pod communications: this is the primary focus of this document.\n3. Pod-to-Service communications: this is covered by Services.\n4. External-to-Service communications: this is also covered by Services.\n\nKubernetes is all about sharing machines among applications. Typically,\nsharing machines requires ensuring that two applications do not try to use the\nsame ports. Coordinating ports across multiple developers is very difficult to\ndo at scale and exposes users to cluster-level issues outside of their control.\n\nDynamic port allocation brings a lot of complications to the system - every\napplication has to take ports as flags, the API servers have to know how to\ninsert dynamic port numbers into configuration blocks, services have to know\nhow to find each other, etc. Rather than deal with this, Kubernetes takes a\ndifferent approach.\n\nTo learn about the Kubernetes networking model, see here."
+      },
+      "controles": {
+        "citations_valides": 3,
+        "citations_invalides": [],
+        "phrases_sans_citation": [],
+        "tronquee": false
+      },
+      "langue_reponse": "en",
+      "phrases_hors_langue": [],
+      "affirmations": [
+        {
+          "numero": 1,
+          "phrase": "Kubernetes is a portable, extensible, open source platform for managing containerized workloads and services [4].",
+          "cite": [
+            4
+          ]
+        },
+        {
+          "numero": 2,
+          "phrase": "It facilitates both declarative configuration and automation while supporting a diverse variety of workloads including stateless, stateful, and data-processing tasks [3][4].",
+          "cite": [
+            3,
+            4
+          ]
+        },
+        {
+          "numero": 3,
+          "phrase": "The platform solves the challenge of coordinating ports across multiple developers to avoid cluster-level issues when sharing machines among applications [2].",
+          "cite": [
+            2
+          ]
+        }
+      ],
+      "latence_ms": 17098,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 17097
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 1290,
+        "tokens_generes": 80,
+        "duree_s": 17.097,
+        "durees_ollama_s": {
+          "chargement": 0.012,
+          "lecture_prompt": 9.812,
+          "generation": 5.123
+        },
+        "premier_mot_s": 11.974,
+        "fin": "stop",
+        "texte_brut": "Kubernetes is a portable, extensible, open source platform for managing containerized workloads and services [4]. It facilitates both declarative configuration and automation while supporting a diverse variety of workloads including stateless, stateful, and data-processing tasks [3][4]. The platform solves the challenge of coordinating ports across multiple developers to avoid cluster-level issues when sharing machines among applications [2]."
+      }
+    },
+    {
+      "question_id": "retour-02",
+      "type": "un_passage",
+      "langue": "fr",
+      "question": "Qu'est-ce que Kubernetes et à quoi sert-il ?",
+      "rang": 1,
+      "rangs_sources": [
+        1,
+        null
+      ],
+      "sources": [
+        "doc_57da3db16f0e :: (introduction)",
+        "doc_57da3db16f0e :: Why you need Kubernetes and what it can do"
+      ],
+      "score_premier": 0.8835,
+      "passages": [
+        {
+          "rang": 1,
+          "passage_id": "doc_57da3db16f0e_c0000",
+          "document_id": "doc_57da3db16f0e",
+          "titre_section": "(introduction)",
+          "score": 0.8835,
+          "pertinent": true
+        },
+        {
+          "rang": 2,
+          "passage_id": "doc_00640b33ddd6_c0000",
+          "document_id": "doc_00640b33ddd6",
+          "titre_section": "(introduction)",
+          "score": 0.8744,
+          "pertinent": false
+        },
+        {
+          "rang": 3,
+          "passage_id": "doc_00ca113e3b15_c0008",
+          "document_id": "doc_00ca113e3b15",
+          "titre_section": "Infrastructure",
+          "score": 0.8726,
+          "pertinent": false
+        },
+        {
+          "rang": 4,
+          "passage_id": "doc_1ddb2aa884aa_c0002",
+          "document_id": "doc_1ddb2aa884aa",
+          "titre_section": "Operators in Kubernetes",
+          "score": 0.8714,
+          "pertinent": false
+        },
+        {
+          "rang": 5,
+          "passage_id": "doc_12051903c398_c0000",
+          "document_id": "doc_12051903c398",
+          "titre_section": "(introduction)",
+          "score": 0.8712,
+          "pertinent": false
+        }
+      ],
+      "statut_llm": "repondu",
+      "reponse": "Kubernetes est une plateforme open source portable et extensible pour gérer des charges de travail et services conteneurisés [overview/_index.md, (introduction)]. Il facilite la configuration déclarative et l'automatisation [overview/_index.md, (introduction)]. Son nom signifie en grec capitaine ou pilote [overview/_index.md, (introduction)]. Il combine plus de 15 ans d'expérience de Google avec les meilleures idées de la communauté [overview/_index.md, (introduction)].",
+      "raison_abstention": null,
+      "erreur": null,
+      "citations": [
+        {
+          "numero": 1,
+          "document_id": "doc_57da3db16f0e",
+          "nom_fichier": "overview/_index.md",
+          "section": "(introduction)",
+          "page": 1,
+          "passage_id": "doc_57da3db16f0e_c0000",
+          "extrait": "Kubernetes is a portable, extensible, open source platform for managing containerized workloads and services that facilitate both declarative configuration and automation. It has a large, rapidly growing ecosystem. Kubernetes services, support, and tools are widely available. This page is an overvie…"
+        }
+      ],
+      "textes_cites": {
+        "1": "Kubernetes is a portable, extensible, open source platform for managing containerized workloads and services that facilitate both declarative configuration and automation. It has a large, rapidly growing ecosystem. Kubernetes services, support, and tools are widely available.\n\nThis page is an overview of Kubernetes.\n\nThe name Kubernetes originates from Greek, meaning helmsman or pilot. K8s as an abbreviation\nresults from counting the eight letters between the \"K\" and the \"s\". Google open sourced the\nKubernetes project in 2014. Kubernetes combines\nover 15 years of Google's experience running\nproduction workloads at scale with best-of-breed ideas and practices from the community."
+      },
+      "controles": {
+        "citations_valides": 1,
+        "citations_invalides": [],
+        "phrases_sans_citation": [],
+        "tronquee": false
+      },
+      "langue_reponse": "fr",
+      "phrases_hors_langue": [],
+      "affirmations": [
+        {
+          "numero": 1,
+          "phrase": "Kubernetes est une plateforme open source portable et extensible pour gérer des charges de travail et services conteneurisés [1].",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "numero": 2,
+          "phrase": "Il facilite la configuration déclarative et l'automatisation [1].",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "numero": 3,
+          "phrase": "Son nom signifie en grec capitaine ou pilote [1].",
+          "cite": [
+            1
+          ]
+        },
+        {
+          "numero": 4,
+          "phrase": "Il combine plus de 15 ans d'expérience de Google avec les meilleures idées de la communauté [1].",
+          "cite": [
+            1
+          ]
+        }
+      ],
+      "latence_ms": 13461,
+      "durees_ms": {
+        "recherche": 0,
+        "generation": 13461
+      },
+      "llm": {
+        "modele": "qwen3.5:4b",
+        "empreinte_modele": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "tokens_prompt": 981,
+        "tokens_generes": 75,
+        "duree_s": 13.46,
+        "durees_ollama_s": {
+          "chargement": 0.012,
+          "lecture_prompt": 6.596,
+          "generation": 4.699
+        },
+        "premier_mot_s": 8.761,
+        "fin": "stop",
+        "texte_brut": "Kubernetes est une plateforme open source portable et extensible pour gérer des charges de travail et services conteneurisés [1]. Il facilite la configuration déclarative et l'automatisation [1]. Son nom signifie en grec capitaine ou pilote [1]. Il combine plus de 15 ans d'expérience de Google avec les meilleures idées de la communauté [1]."
+      }
+    }
+  ]
+}
