@@ -92,7 +92,13 @@ _ABSTENTION_IMPLICITE = re.compile(
     r"|not\s+(mentioned|available|provided|found|included)\s+in\s+the\s+(provided\s+)?passages"
     r"|n['’](est|sont)\s+pas\s+(disponibles?|mentionnée?s?|fournie?s?|présente?s?|indiquée?s?)"
     r"\s+dans\s+les\s+(passages|documents)"
-    r"|passages\s+(fournis\s+)?ne\s+(contiennent|mentionnent|fournissent|précisent)\s+pas",
+    r"|passages\s+(fournis\s+)?ne\s+(contiennent|mentionnent|fournissent|précisent)\s+pas"
+    # D29 : formes observées en démo (« Il n'est pas possible de répondre à cette question
+    # en utilisant les passages fournis. … ne contiennent aucune information sur … »).
+    r"|(impossible|pas\s+possible)\s+de\s+répondre"
+    r"|ne\s+(contiennent|contient|mentionnent|mentionne|fournissent|fournit)\s+aucune\s+information"
+    r"|(cannot|can't|unable\s+to)\s+answer\s+(this|the)\s+question"
+    r"|(contain|contains|provide|provides)\s+no\s+information",
     re.IGNORECASE,
 )
 

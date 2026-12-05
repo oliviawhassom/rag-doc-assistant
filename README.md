@@ -62,7 +62,7 @@ Exactitude, fidélité et citations ont été notées par un juge IA, avec une j
 
 ## Démarche
 
-Le projet suit un cahier des charges (exigences EF/ENF), module par module. Chaque choix est daté et justifié dans le [journal des décisions](docs/decisions.md) (D1 à D28). Le choix du LLM, du seuil d'abstention et du prompt s'est fait sur un jeu de calibration séparé, jamais sur le jeu de test. Documentation par module : [ingestion](docs/01-ingestion.md), [découpage](docs/02-decoupage.md), [embeddings et index](docs/03-embeddings-index.md), [génération](docs/04-generation.md), [évaluation](docs/05-evaluation.md).
+Le projet suit un cahier des charges (exigences EF/ENF), module par module. Chaque choix est daté et justifié dans le [journal des décisions](docs/decisions.md) (D1 à D30). Le choix du LLM, du seuil d'abstention et du prompt s'est fait sur un jeu de calibration séparé, jamais sur le jeu de test. Documentation par module : [ingestion](docs/01-ingestion.md), [découpage](docs/02-decoupage.md), [embeddings et index](docs/03-embeddings-index.md), [génération](docs/04-generation.md), [évaluation](docs/05-evaluation.md).
 
 | Module | Exigences | État |
 |---|---|---|
@@ -126,6 +126,16 @@ Relancer la commande ne réimporte que ce qui a changé : les fichiers déjà co
 
 **Expériences** : `configs/experiences/` contient des configurations complètes qui ne diffèrent de la configuration par défaut que par les paramètres étudiés. Chaque configuration a ses propres passages et son propre index dans `store/`.
 
+## Démo web
+
+```bash
+rag serve --config configs/default.yaml            # puis ouvrir http://localhost:8000
+```
+
+Une page pour poser une question et lire la réponse avec ses sources, et une API JSON (`POST /api/ask` avec `{"question": "…"}`). Une génération à la fois, et des questions limitées par adresse (D29).
+
+**En ligne, avec Docker** : à chaque push sur `main`, GitHub Actions lance les tests, puis publie l'image `ghcr.io/oliviawhassom/rag-doc-assistant:latest` (corpus, index et embeddings inclus, D30). `docker-compose.yml` la déploie ; le LLM (3,4 Go) est téléchargé au premier démarrage dans un volume. Il faut au moins 8 Go de mémoire libre ; avec 4 cœurs sans GPU, une réponse prend 20 à 30 s. Pour construire l'image soi-même : `docker build -t rag-doc-assistant .`
+
 ## Mesure des LLM
 
 Le LLM tourne en local avec [Ollama](https://ollama.com). Les mesures qui ont conduit au choix de qwen3.5:4b (D19 à D22) se refont ainsi :
@@ -180,11 +190,15 @@ scripts/download_corpus.py  téléchargement reproductible du corpus
 scripts/mesurer_llm.py      mesure des LLM candidats (D13, D19)
 scripts/mesurer_rappel.py   Recall@k et MRR de la recherche (D20)
 scripts/preparer_verification.py  vérification humaine d'un juge IA (D27)
+scripts/demarrer_serveur.sh  démarrage de la démo dans Docker (D29)
+Dockerfile, docker-compose.yml  image de la démo en ligne (D29)
+.github/workflows/image.yml  tests et publication de l'image à chaque push (D30)
 src/rag/
   config.py                 chargement et validation de la configuration
   models.py                 Document, Page, Passage
   cli.py                    commande « rag »
   journal.py                journal des requêtes, sans secrets (EF27, EF28)
+  web.py, web_page.html     démo web : page, API, limites (D29)
   ingestion/                validation, extraction, nettoyage, stockage
   chunking/                 sections, découpage, tokenizer, stockage des passages
   index/                    encodeur, index FAISS, indexation, recherche

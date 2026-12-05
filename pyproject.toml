@@ -21,6 +21,9 @@ rag = "rag.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+rag = ["web_page.html"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q --cov=src/rag --cov-report=term-missing -m 'not slow'"

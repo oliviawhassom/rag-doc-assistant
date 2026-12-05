@@ -502,3 +502,28 @@ Détails et justifications : [05-evaluation.md](05-evaluation.md#rag-eval--léva
 1. **Une fin de phrase courte qui porte une citation est rattachée à la phrase coupée au deux-points** (`phrases_factuelles`). Les éléments de liste (« - … ») ne sont pas concernés : ils restent à part.
 2. **`rag eval --rapport` redécoupe les affirmations depuis le texte brut du LLM**, avec l'analyse actuelle. La correction s'applique sans relancer le LLM, et `resultats.json` reste tel qu'il a été enregistré.
 3. **Effet sur test-v1** : seule test-08 change (vérifié sur les 50 questions). La phrase est notée « oui » ; elle entre dans l'échantillon de vérification, qui passe à 49 éléments. Fidélité : 0,85 → **0,86** [0,78 ; 0,93] (111/129), toujours sous l'objectif de 0,90.
+
+## D29 — Démo en ligne : `rag serve` et image Docker
+
+*1er décembre 2026 · ENF04, ENF10, ENF11, EF27 · statut : **appliquée** (déploiement à faire)*
+
+**Contexte.** Un informaticien de l'entourage propose d'héberger la démo sur son serveur Coolify. Hugging Face Spaces a été écarté : l'exécution de code y demande désormais une offre payante, et la machine gratuite (2 cœurs) serait trop lente.
+
+**Décisions.**
+
+1. **`rag serve`** : une page web et une API JSON (`POST /api/ask`, format 6.2), avec la bibliothèque standard (`http.server`), sans nouvelle dépendance. La chaîne de réponse est celle de `rag ask`, journal compris ; la page prévient que les questions sont journalisées.
+2. **Protections d'un service public** : une génération à la fois (trois questions en attente au plus, puis 503) ; 4 questions par minute et 30 par heure par adresse (429) ; corps de 8 Ko et question de 1 000 caractères au plus. L'adresse retenue est la dernière de `X-Forwarded-For`, celle qu'ajoute le proxy : les premières viennent du client et se falsifient.
+3. **Une seule image Docker** : Ollama tourne dans le même conteneur, sur `localhost`, donc le mode local (ENF11) reste vérifié tel quel. Corpus, index et modèles d'embeddings sont préparés à la construction ; à l'exécution, plus aucun accès à Hugging Face. Le LLM (3,4 Go) n'est pas dans l'image : il est téléchargé au premier démarrage dans un volume, puis réutilisé, ce qui garde l'image assez petite pour GitHub Actions (D30). Son empreinte reste vérifiée à chaque réponse : si le registre Ollama sert d'autres poids sous le même nom, la démo refuse de répondre au lieu d'utiliser un autre modèle.
+6. **Hébergement** : serveur Coolify mis à disposition par un tiers (16 Go de mémoire, 4 cœurs, pas de GPU), qui déploie `docker-compose.yml` à partir de l'image publiée sur `ghcr.io`. Le sous-domaine doit éviter le tiret bas (`_`), interdit dans les noms d'hôte et refusé par les certificats HTTPS.
+4. **`configs/serveur.yaml`** : identique à `default.yaml`, sauf `keep_alive: 24h` (le modèle reste en mémoire).
+5. **Refus implicites** : deux formes vues en démo (« Il n'est pas possible de répondre… », « ne contiennent aucune information sur… ») et leurs équivalents anglais sont reconnues comme des abstentions, toujours seulement quand la réponse ne cite aucun passage. La question Jenkins affiche donc le message fixe. Les résultats de test-v1 ne changent pas : ils ont été produits avant, et restent ceux du rapport.
+
+**Non testé ici** : la construction de l'image (le poste de développement n'accède ni à ollama.com ni à Hugging Face). Le serveur web, lui, est testé de bout en bout avec un LLM factice (`tests/test_web.py`).
+
+## D30 — Intégration continue : tests et image à chaque push
+
+*2 décembre 2026 · ENF07 · statut : **appliquée***
+
+**Décision.** Un workflow GitHub Actions (`.github/workflows/image.yml`) lance à chaque push et à chaque pull request `ruff` et `pytest -m "not slow"` (torch en version processeur). Sur `main`, si les tests passent, il construit l'image de la démo (D29) et la publie sur `ghcr.io/oliviawhassom/rag-doc-assistant` (étiquettes `latest` et le SHA du commit). L'hébergeur tire `latest` ; le SHA permet de revenir à une version précise.
+
+**Conséquence.** Une modification qui casse les tests n'est jamais publiée. Les tests lents (vrais modèles) restent à lancer à la main.

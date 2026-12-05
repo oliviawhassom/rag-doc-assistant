@@ -15,6 +15,10 @@
 ``rag eval --rapport <dossier>``
     Recalcule le rapport après notation, sans relancer le LLM.
 
+``rag serve --config <fichier> [--hote H] [--port P]``
+    Démo web : une page et une API JSON (``POST /api/ask``), une génération à la
+    fois, questions limitées par adresse (D29, ``rag.web``).
+
 ``compare`` viendra avec les expériences (V2).
 
 Codes de sortie :
@@ -109,7 +113,34 @@ def _parser() -> argparse.ArgumentParser:
     ev.add_argument(
         "--sortie", type=Path, default=Path("rapports/eval"), help="dossier des évaluations"
     )
+    serve = sous.add_parser("serve", help="démo web : page et API JSON (D29)")
+    serve.add_argument("--config", type=Path, required=True, help="fichier de configuration YAML")
+    serve.add_argument("--hote", default="0.0.0.0", help="adresse d'écoute (défaut : 0.0.0.0)")
+    serve.add_argument("--port", type=int, default=8000, help="port (défaut : 8000)")
     return parser
+
+
+def _cmd_serve(args: argparse.Namespace) -> int:
+    from rag.web import ServiceIndisponible, charger_assistant, creer_serveur
+
+    cfg = _charger_config(args.config)
+    if cfg is None:
+        return 2
+    print("Chargement de l'index et des modèles…", flush=True)
+    try:
+        assistant = charger_assistant(cfg)
+    except ServiceIndisponible as exc:
+        print(f"Démarrage impossible : {exc}", file=sys.stderr)
+        return 2
+    serveur = creer_serveur(assistant, args.hote, args.port)
+    print(f"Démo prête : http://{args.hote}:{args.port}/", flush=True)
+    try:
+        serveur.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        serveur.server_close()
+    return 0
 
 
 def _charger_config(chemin: Path) -> Config | None:
@@ -448,6 +479,8 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_ask(args.question, args.config, args.k, args)
     if args.commande == "eval":
         return _cmd_eval(args)
+    if args.commande == "serve":
+        return _cmd_serve(args)
     return 2  # inaccessible : argparse exige une sous-commande
 
 

@@ -1,0 +1,19 @@
+# Démo en ligne (D29). Pour Coolify : ressource « Docker Compose » pointant sur ce fichier.
+# L'image est construite par GitHub Actions et publiée sur ghcr.io à chaque push sur main.
+services:
+  assistant:
+    image: ghcr.io/oliviawhassom/rag-doc-assistant:latest
+    expose:
+      - "8000"                          # Coolify relie le sous-domaine à ce port
+    volumes:
+      - ollama:/root/.ollama            # le modèle, téléchargé une seule fois
+      - journal:/app/store/journal      # journal des questions, gardé entre deux déploiements
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 12g                   # modèle ~3,5 Go + contexte 16 k + embeddings
+          cpus: "4"
+volumes:
+  ollama:
+  journal:

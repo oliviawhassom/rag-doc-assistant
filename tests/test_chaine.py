@@ -285,3 +285,21 @@ def test_phrases_sans_citation_hors_code_et_listes() -> None:
 )
 def test_abstention_implicite(texte: str, attendu: bool) -> None:
     assert abstention_implicite(texte) is attendu
+
+
+@pytest.mark.parametrize(
+    "texte",
+    [
+        "Il n'est pas possible de répondre à cette question en utilisant les passages fournis. "
+        "Les textes mentionnent des outils comme kubeadm et kubectl, mais ne contiennent aucune "
+        "information sur la configuration de Jenkins.",
+        "I cannot answer this question from the passages.",
+        "The passages contain no information about Jenkins.",
+    ],
+)
+def test_abstention_implicite_formes_observees_en_demo(tmp_path: Path, texte: str) -> None:
+    """D29 : refus écrits sans marqueur ni citation → message fixe (question Jenkins)."""
+    assert abstention_implicite(texte)
+    r = _repondre(tmp_path, "Comment configurer Jenkins ?", LLMFactice(texte))
+    assert r.statut == "abstention"
+    assert r.reponse == MESSAGES_ABSTENTION["fr"]
