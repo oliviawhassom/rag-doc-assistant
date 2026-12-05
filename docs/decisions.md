@@ -553,8 +553,10 @@ Détails et justifications : [05-evaluation.md](05-evaluation.md#rag-eval--léva
 | Exactitude test-v1 | 0,87 | 0,87 |
 | Fidélité test-v1 (après D32) | 0,88 | 0,88 |
 | Latence p95 | 17,7 s | 19,6 s |
+| Recall@5 retours-v1 | 0,50 | **1,00** |
+| MRR retours-v1 | 0,10 | **0,62** |
 
-Sur les jeux existants, rien ne bouge au-delà du bruit : leurs questions portent sur des détails à l'intérieur des pages, pas sur leurs définitions. 46 réponses sur 50 sont identiques mot pour mot ; sur les 4 qui changent, une est meilleure (test-20 : la phrase « You should also use a ReplicationController… » disparaît au profit de la raison de préférer un Deployment). La mesure de `retours-v1` après le correctif reste à faire : avant, retour-01 trouvait la bonne page au rang 5 seulement, retour-02 (en français) pas du tout.
+Sur les jeux existants, rien ne bouge au-delà du bruit : leurs questions portent sur des détails à l'intérieur des pages, pas sur leurs définitions. 46 réponses sur 50 sont identiques mot pour mot ; sur les 4 qui changent, une est meilleure (test-20 : la phrase « You should also use a ReplicationController… » disparaît au profit de la raison de préférer un Deployment). Sur `retours-v1`, le jeu fait pour ce cas, le gain est net : Recall@5 0,50 → **1,00**, MRR 0,10 → **0,62**. La question en français, introuvable avant, trouve la bonne page au rang 1. La question en anglais passe seulement du rang 5 au rang 4 : le premier passage reste `addons.md` (KubeVirt), la réponse peut donc rester fausse. La fidélité (prochaine étape) et la recherche restent à travailler pour ce cas.
 
 ## D32 — Phrases coupées au deux-points : la mesure de fidélité corrigée
 
