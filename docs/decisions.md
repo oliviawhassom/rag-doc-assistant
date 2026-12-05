@@ -597,3 +597,17 @@ Sur les jeux existants, rien ne bouge au-delà du bruit : leurs questions porten
 **Ce que la mesure apprend.** p3 fait exactement ce qu'on lui demande sur le fond : les déformations (cause inventée, condition ajoutée, sujet changé) passent de 9 à 2. Mais elle oublie plus souvent la citation en fin de phrase (6 → 9 phrases sans citation), surtout pour des phrases justes (« No, the data in an `emptyDir` volume is not lost… »), et elle a refusé une question à prémisse fausse (cal-30) que p2 traitait correctement. Prochaine piste : garder les consignes de p3 en renforçant la règle 3 (une citation à la fin de chaque phrase, même une phrase de conclusion), puis mesurer de la même façon.
 
 Sur `retours-v1`, ni p2 ni p3 ne répondent plus « Kubernetes is an add-on » : avec D31, la définition est dans les passages retrouvés. p3 cite encore une phrase de `addons.md` (le node problem detector), juste mais hors sujet.
+
+## D34 — Prompt p4 : les consignes de p3 et une citation à chaque phrase
+
+*6 décembre 2026 · EF21, section 7 · statut : **rejetée** (p2 reste)*
+
+**Expérience.** `prompts/p4` reprend p3 et renforce la règle 3 : une citation à la fin de chaque phrase, y compris la première, un oui ou non et une phrase de conclusion ; une phrase qu'on ne peut pas citer ne s'écrit pas ; si la question repose sur une prémisse que les passages contredisent, le dire en une phrase citée, puis répondre. Configuration `configs/experiences/prompt-p4.yaml`. Mesure sur `calibration-v1` et `retours-v1`, comparée à la mesure p2 du 5 décembre (même soirée, même machine).
+
+**Règle de décision, fixée avant la mesure.** Elle reprend D33, avec un changement pour la latence. En D33, p2 elle-même dépassait 20 s ce soir-là : le seuil absolu mesurait la machine autant que le prompt. La latence est donc jugée **par rapport à p2 mesurée la même soirée** (p95 au plus 1 s de plus que les 20,6 s de p2), et le seuil absolu de 20 s (ENF01) sera vérifié sur le jeu de test au moment de l'adoption. p4 remplace p2 si, sur calibration-v1 : la fidélité augmente ; l'exactitude ne baisse pas de plus de 0,05 ; les abstentions à tort restent ≤ 0,10 ; la latence p95 ne dépasse pas 21,6 s.
+
+**Résultat** (6 décembre 2026, 00 h 14, `rapports/eval/20261206-001437-calibration-v1`). Abstentions à tort : **0,12** (3 / 24 : cal-28, cal-29, cal-30), au-dessus de la limite de 0,10. Avec p2, la même soirée : 0,04 (1 / 24, cal-28). Latence p95 : 19,5 s. **p4 est rejetée** sur ce seul critère, sans qu'il soit besoin de noter les réponses.
+
+Les trois refus portent sur les questions « ambiguës » à prémisse fausse : la consigne ajoutée pour elles (« dire que la prémisse est contredite, puis répondre ») produit l'effet inverse, et le petit modèle refuse. cal-29, que p2 corrigeait bien (« ce n'est pas le kubelet mais le kube-scheduler »), est désormais refusée.
+
+**Bilan des prompts (D33, D34).** Deux tentatives, deux effets de bord : plus de règles améliorent le fond mais dégradent la discipline des citations (p3) ou la prise en charge des prémisses fausses (p4). Avec qwen3.5:4b, le prompt n'est plus le bon levier. p2 reste. Pistes suivantes, hors prompt : un modèle plus grand (sur une machine qui le permet), ou un contrôle après génération qui retire les phrases sans citation.

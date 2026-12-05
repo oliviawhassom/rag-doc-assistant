@@ -631,3 +631,12 @@ def test_p2_publiee_reste_identique_et_p3_l_etend() -> None:
     assert "never write it about Y" in p3.systeme
     for regle in p2.systeme.splitlines():
         assert regle in p3.systeme
+
+
+def test_p4_etend_p3_et_renforce_les_citations() -> None:
+    """D34 : p4 = p3, règle 3 renforcée ; p3 reste identique (version publiée)."""
+    p3, p4 = charger_version("p3"), charger_version("p4")
+    assert p3.empreinte_systeme.startswith("5ee4e70589c9")  # empreinte mesurée en D33
+    assert p4.gabarit == p3.gabarit
+    assert "End EVERY sentence with the citation" in p4.systeme
+    assert "never write it about Y" in p4.systeme

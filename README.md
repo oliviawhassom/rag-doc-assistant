@@ -62,7 +62,7 @@ Exactitude, fidélité et citations ont été notées par un juge IA, avec une j
 
 ## Démarche
 
-Le projet suit un cahier des charges (exigences EF/ENF), module par module. Chaque choix est daté et justifié dans le [journal des décisions](docs/decisions.md) (D1 à D33). Le choix du LLM, du seuil d'abstention et du prompt s'est fait sur un jeu de calibration séparé, jamais sur le jeu de test. Documentation par module : [ingestion](docs/01-ingestion.md), [découpage](docs/02-decoupage.md), [embeddings et index](docs/03-embeddings-index.md), [génération](docs/04-generation.md), [évaluation](docs/05-evaluation.md).
+Le projet suit un cahier des charges (exigences EF/ENF), module par module. Chaque choix est daté et justifié dans le [journal des décisions](docs/decisions.md) (D1 à D34). Le choix du LLM, du seuil d'abstention et du prompt s'est fait sur un jeu de calibration séparé, jamais sur le jeu de test. Documentation par module : [ingestion](docs/01-ingestion.md), [découpage](docs/02-decoupage.md), [embeddings et index](docs/03-embeddings-index.md), [génération](docs/04-generation.md), [évaluation](docs/05-evaluation.md).
 
 | Module | Exigences | État |
 |---|---|---|
