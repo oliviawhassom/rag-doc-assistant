@@ -28,7 +28,14 @@ def _v(x: Any, suffixe: str = "") -> str:
 
 
 def _ic(m: dict[str, Any]) -> str:
-    return f"[{m['ic95'][0]:.2f} ; {m['ic95'][1]:.2f}]" if m.get("ic95") else "—"
+    if not m.get("ic95"):
+        return "—"
+    exacte = " (exact)" if m.get("ic_methode") == "exacte" else ""
+    return f"[{m['ic95'][0]:.2f} ; {m['ic95'][1]:.2f}]{exacte}"
+
+
+def _ic_latence(ic: list[float] | None) -> str:
+    return f"[{ic[0]:.1f} ; {ic[1]:.1f}] s" if ic else "—"
 
 
 def _cible(nom: str) -> str:
@@ -38,6 +45,25 @@ def _cible(nom: str) -> str:
     return f"{'≥' if sens == '>=' else '≤'} {valeur:g}"
 
 
+def _section_aveugle(a: dict[str, Any]) -> list[str]:
+    if not a["elements"]:
+        return [
+            f"Notation humaine à l'aveugle en attente (D38) : {len(a['questions'])} questions "
+            f"({a['elements_a_noter']} éléments), colonne « note_humaine » de "
+            "`verification-aveugle.csv` à remplir.\n"
+        ]
+    kappa = "non défini (notes toutes identiques)" if a["kappa"] is None else f"{a['kappa']:.2f}"
+    return [
+        f"Notation humaine **à l'aveugle** (D38) sur {len(a['questions'])} autres questions : "
+        f"{a['elements']} / {a['elements_a_noter']} éléments notés sans voir la note du juge, "
+        f"accord **{a['accord']:.0%}**, {a['desaccords']} désaccord(s), kappa de Cohen "
+        f"**{kappa}** ; « non » donnés : {a['non_juge']} par le juge, {a['non_humain']} par "
+        "l'humain.\n",
+        "Presque toutes les notes sont « oui » : le kappa dépend alors de très peu "
+        "d'éléments, et les désaccords sur les « non » comptent plus que l'accord global.\n",
+    ]
+
+
 def _section_juge(juge: dict[str, Any]) -> list[str]:
     md = [
         "## Notation : juge IA vérifié par un humain (D27)\n",
@@ -45,8 +71,12 @@ def _section_juge(juge: dict[str, Any]) -> list[str]:
         f"le {juge.get('date', '?')}, chacune avec une justification (colonne « commentaire » de "
         "`notation.csv`). Méthode : " + juge.get("methode", "—") + "\n",
     ]
+    if juge.get("verification_aveugle"):
+        md += _section_aveugle(juge["verification_aveugle"])
     v = juge.get("verification")
     if not v:
+        if juge.get("verification_aveugle"):
+            return md
         md.append(
             "Aucune vérification humaine n'est encore faite : ces trois chiffres sont ceux du "
             "juge seul.\n"
@@ -85,7 +115,7 @@ def _ligne(nom: str, m: dict[str, Any]) -> str:
     detail = f"{round(m['numerateur'], 2):g} / {m['denominateur']:g}"
     return (
         f"| {LIBELLES[nom]} | {_v(m['valeur'])} | {_ic(m)} | {_cible(nom)} | "
-        f"{atteinte(nom, m['valeur'])} | {detail} |"
+        f"{atteinte(nom, m['valeur'], m.get('ic95'))} | {detail} |"
     )
 
 
@@ -116,13 +146,18 @@ def rapport_markdown(
         f"chargement du modèle {_v(execution['chauffe'].get('chargement_s'), ' s')}",
         "",
         "Intervalles à 95 % : bootstrap sur les questions, 1 000 rééchantillonnages (section "
-        "7.3). Cibles de la section 7.2 ; latence : ENF01 révisé à 20 s sur processeur (D22).\n",
+        "7.3) ; « (exact) » : toutes les questions réussissent ou échouent, le bootstrap ne "
+        "donnerait aucune largeur, l'intervalle est celui de Clopper-Pearson. Cibles de la "
+        "section 7.2 ; latence : ENF01 révisé à 20 s sur processeur (D22). Atteinte : « oui » "
+        "si tout l'intervalle respecte la cible, « estimation seulement » si la valeur la "
+        "respecte mais pas tout l'intervalle (D38).\n",
         "## Résultats\n",
         "| Métrique | Valeur | IC 95 % | Cible | Atteinte | Détail |",
         "|---|---|---|---|---|---|",
         *(_ligne(nom, m[nom]) for nom in LIBELLES),
-        f"| Latence p95 (erreurs comprises) | {_v(m['latence_p95_s'], ' s')} | — | ≤ 20 s | "
-        f"{atteinte('latence_p95_s', m['latence_p95_s'])} | médiane "
+        f"| Latence p95 (erreurs comprises) | {_v(m['latence_p95_s'], ' s')} | "
+        f"{_ic_latence(m.get('latence_p95_ic95'))} | ≤ 20 s | "
+        f"{atteinte('latence_p95_s', m['latence_p95_s'], m.get('latence_p95_ic95'))} | médiane "
         f"{_v(m['latence_mediane_s'], ' s')}, max {_v(m['latence_max_s'], ' s')} |",
         "| Coût par question | 0 € | — | mesuré | — | tout est local (ENF11) |",
         "",

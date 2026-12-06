@@ -17,6 +17,10 @@ indication, que le rapport présente comme telle.
 
 Limite : l'humain voit la note du juge avant de se prononcer (vérification, pas
 notation à l'aveugle) ; l'accord peut s'en trouver surestimé.
+
+Notation à l'aveugle (D38) : ``verification-aveugle.csv`` liste les éléments d'autres
+questions, sans la note du juge ; l'humain note lui-même (colonne « note_humaine »,
+oui / non). Ses notes sont ensuite comparées à celles de ``notation.csv``.
 """
 
 from __future__ import annotations
@@ -40,6 +44,9 @@ COLONNES_VERIFICATION = [
 ]
 
 
+COLONNES_AVEUGLE = ["question_id", "element", "ref", "texte", "note_humaine"]
+
+
 def tirer_questions(question_ids: list[str], n: int, graine: int) -> list[str]:
     """Échantillon reproductible, dans l'ordre du jeu."""
     tirees = set(random.Random(graine).sample(sorted(question_ids), min(n, len(question_ids))))
@@ -51,6 +58,38 @@ def ecrire_verification(chemin: Path, lignes: list[dict[str, str]]) -> None:
         ecrivain = csv.DictWriter(f, fieldnames=COLONNES_VERIFICATION, delimiter=";")
         ecrivain.writeheader()
         ecrivain.writerows(lignes)
+
+
+def ecrire_aveugle(chemin: Path, lignes: list[dict[str, str]]) -> None:
+    with chemin.open("w", encoding="utf-8-sig", newline="") as f:
+        ecrivain = csv.DictWriter(f, fieldnames=COLONNES_AVEUGLE, delimiter=";")
+        ecrivain.writeheader()
+        ecrivain.writerows(lignes)
+
+
+def _lignes_csv(chemin: Path) -> list[dict[str, str]]:
+    brut = chemin.read_bytes()
+    try:
+        texte = brut.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        texte = brut.decode("cp1252")
+    entete = texte.splitlines()[0]
+    separateur = ";" if entete.count(";") >= entete.count(",") else ","
+    return list(csv.DictReader(texte.splitlines(), delimiter=separateur))
+
+
+def lire_aveugle(
+    chemin: Path, notes_juge: dict[tuple[str, str, str], bool]
+) -> list[tuple[bool, bool]]:
+    """(note du juge, note humaine) pour chaque élément noté à l'aveugle."""
+    paires = []
+    for numero, ligne in enumerate(_lignes_csv(chemin), 2):
+        humain = _oui_non(ligne.get("note_humaine") or "", numero, "note_humaine")
+        cle = (ligne["question_id"], ligne["element"], (ligne.get("ref") or "").strip())
+        if humain is None or cle not in notes_juge:
+            continue
+        paires.append((notes_juge[cle], humain))
+    return paires
 
 
 def _oui_non(valeur: str, ligne: int, colonne: str) -> bool | None:
@@ -115,5 +154,18 @@ def bilan_juge(dossier: Path) -> dict[str, Any] | None:
             **accord(lire_verification(verification)),
             "questions": sorted({ligne["question_id"] for ligne in lignes}),
             "elements_a_verifier": len(lignes),
+        }
+    aveugle = dossier / "verification-aveugle.csv"
+    if aveugle.exists() and (dossier / "notation.csv").exists():
+        from rag.evaluation.metriques import lire_notation
+
+        lignes = _lignes_csv(aveugle)
+        paires = lire_aveugle(aveugle, lire_notation(dossier / "notation.csv"))
+        juge["verification_aveugle"] = {
+            **accord(paires),
+            "questions": sorted({ligne["question_id"] for ligne in lignes}),
+            "elements_a_noter": len(lignes),
+            "non_juge": sum(1 for j, _ in paires if not j),
+            "non_humain": sum(1 for _, h in paires if not h),
         }
     return dict(juge)

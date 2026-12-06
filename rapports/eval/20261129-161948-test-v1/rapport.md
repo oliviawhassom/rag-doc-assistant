@@ -7,20 +7,20 @@
 - Recherche : intfloat/multilingual-e5-small@614241f622 · découpage taille_fixe-256-32-2c3c46d0
 - Chauffe (non comptée) : 19.39 s, dont chargement du modèle 4.36 s
 
-Intervalles à 95 % : bootstrap sur les questions, 1 000 rééchantillonnages (section 7.3). Cibles de la section 7.2 ; latence : ENF01 révisé à 20 s sur processeur (D22).
+Intervalles à 95 % : bootstrap sur les questions, 1 000 rééchantillonnages (section 7.3) ; « (exact) » : toutes les questions réussissent ou échouent, le bootstrap ne donnerait aucune largeur, l'intervalle est celui de Clopper-Pearson. Cibles de la section 7.2 ; latence : ENF01 révisé à 20 s sur processeur (D22). Atteinte : « oui » si tout l'intervalle respecte la cible, « estimation seulement » si la valeur la respecte mais pas tout l'intervalle (D38).
 
 ## Résultats
 
 | Métrique | Valeur | IC 95 % | Cible | Atteinte | Détail |
 |---|---|---|---|---|---|
-| Recall@5 | 0.88 | [0.78 ; 0.97] | ≥ 0.8 | oui | 35 / 40 |
+| Recall@5 | 0.88 | [0.78 ; 0.97] | ≥ 0.8 | estimation seulement | 35 / 40 |
 | MRR | 0.72 | [0.61 ; 0.84] | ≥ 0.6 | oui | 28.92 / 40 |
 | Exactitude (réponses données) | 0.87 | [0.76 ; 0.97] | ≥ 0.7 | oui | 33 / 38 |
-| Fidélité | 0.88 | [0.81 ; 0.94] | ≥ 0.9 | **non** | 111 / 126 |
-| Précision des citations | 0.94 | [0.88 ; 0.99] | ≥ 0.9 | oui | 76 / 81 |
-| Rappel d'abstention | 1.00 | [1.00 ; 1.00] | ≥ 0.8 | oui | 10 / 10 |
-| Abstentions à tort | 0.05 | [0.00 ; 0.12] | ≤ 0.1 | oui | 2 / 40 |
-| Latence p95 (erreurs comprises) | 17.73 s | — | ≤ 20 s | oui | médiane 12.74 s, max 18.84 s |
+| Fidélité | 0.90 | [0.83 ; 0.95] | ≥ 0.9 | **non** | 112 / 125 |
+| Précision des citations | 0.94 | [0.88 ; 0.99] | ≥ 0.9 | estimation seulement | 76 / 81 |
+| Rappel d'abstention | 1.00 | [0.69 ; 1.00] (exact) | ≥ 0.8 | estimation seulement | 10 / 10 |
+| Abstentions à tort | 0.05 | [0.00 ; 0.12] | ≤ 0.1 | estimation seulement | 2 / 40 |
+| Latence p95 (erreurs comprises) | 17.73 s | [16.1 ; 18.8] s | ≤ 20 s | oui | médiane 12.74 s, max 18.84 s |
 | Coût par question | 0 € | — | mesuré | — | tout est local (ENF11) |
 
 ## Notation : juge IA vérifié par un humain (D27)
@@ -33,7 +33,7 @@ La section 7.3 demande 50 réponses notées à la main et un kappa d'au moins 0,
 
 ### Avancement de la notation
 
-Éléments notés : affirmation 120/120, citation 81/81, exactitude 38/38. Les affirmations sans citation sont notées « non » d'office et ne figurent pas dans ce compte. Une question ne compte dans la fidélité ou la précision des citations que si tous ses éléments sont notés. Pour mettre à jour : remplir la colonne « note » de `notation.csv`, puis lancer `rag eval --rapport rapports/eval/20261129-161948-test-v1`.
+Éléments notés : affirmation 121/121, citation 81/81, exactitude 38/38. Les affirmations sans citation sont notées « non » d'office et ne figurent pas dans ce compte. Une question ne compte dans la fidélité ou la précision des citations que si tous ses éléments sont notés. Pour mettre à jour : remplir la colonne « note » de `notation.csv`, puis lancer `rag eval --rapport rapports/eval/20261129-161948-test-v1`.
 
 ## Autres contrôles
 
@@ -41,7 +41,7 @@ La section 7.3 demande 50 réponses notées à la main et un kappa d'au moins 0,
 - Exactitude sur l'ensemble des questions avec référence (abstention ou erreur = fausse) : 0.82 [0.70 ; 0.93]
 - Réponses dans la langue de la question : 1.00 (38 / 38) ; réponses avec des phrases dans l'autre langue : 0
 - Citations invalides : 0.00 (0 / 81)
-- Phrases sans citation : 0.05 (6 / 126)
+- Phrases sans citation : 0.03 (4 / 125)
 
 ## Par type
 

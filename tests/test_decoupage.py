@@ -267,3 +267,31 @@ def test_meta_lisible(
     decouper_corpus(store, cfg, tok, "r")
     brut = (store.dossier / "passages" / cfg.identifiant / "meta.json").read_text(encoding="utf-8")
     assert json.loads(brut)["decoupage"]["sections_exclues"] == ["What's next"]
+
+
+def test_passage_resume_titre_et_description(
+    tmp_path: Path, config: Config, store: DocumentStore, tok: TokenizerTexte
+) -> None:
+    """D37 : un passage court « titre + premier paragraphe » en tête de chaque page."""
+    page = (
+        "---\ntitle: Overview\ndescription: >\n  Kubernetes is a portable, extensible, open source"
+        " platform for managing containerized workloads and services.\n---\n"
+        f"This page is an overview.\n\n## Why\n\n{mots(30, 'why')}\n"
+    )
+    _importer_md(tmp_path, config, store, "overview.md", page)
+    _importer_md(tmp_path, config, store, "liste.md", "---\ntitle: L\n---\n- un\n- deux\n")
+    sans, _ = _decouper(store, "overview.md", DecoupageConfig(taille=128, chevauchement=16), tok)
+    cfg = DecoupageConfig(taille=128, chevauchement=16, passage_resume=True)
+    avec, stats = _decouper(store, "overview.md", cfg, tok)
+
+    assert avec[0].texte == (
+        "Overview\n\nKubernetes is a portable, extensible, open source platform for managing "
+        "containerized workloads and services."
+    )
+    assert avec[0].titre_section == "(introduction)" and avec[0].passage_id.endswith("_c0000")
+    assert [p.texte for p in avec[1:]] == [p.texte for p in sans], "les autres passages inchangés"
+    assert len({p.passage_id for p in avec}) == len(avec)
+    assert stats.passages_resume == 1
+    _, stats_liste = _decouper(store, "liste.md", cfg, tok)
+    assert stats_liste.passages_resume == 0, "une liste en tête ne fait pas un résumé"
+    assert cfg.identifiant != DecoupageConfig(taille=128, chevauchement=16).identifiant

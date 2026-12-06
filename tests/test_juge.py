@@ -129,3 +129,37 @@ def test_recalcul_des_affirmations_depuis_le_texte_brut() -> None:
     recalculer_affirmations(details)
     assert details[0]["affirmations"][0]["cite"] == [4]
     assert details[1]["affirmations"] == []
+
+
+def test_notation_a_l_aveugle(tmp_path: Path) -> None:
+    from rag.evaluation.juge import ecrire_aveugle, lire_aveugle
+
+    (tmp_path / "juge.json").write_text(json.dumps({"juge": "J", "date": "d"}), encoding="utf-8")
+    (tmp_path / "notation.csv").write_text(
+        "question_id;type;element;ref;texte;note;commentaire\n"
+        "q1;un_passage;exactitude;;?;oui;ok\n"
+        "q1;un_passage;affirmation;1;a;non;ajout\n"
+        "q1;un_passage;citation;1;c;oui;ok\n",
+        encoding="utf-8",
+    )
+    lignes = [
+        {"question_id": "q1", "element": e, "ref": r, "texte": "t", "note_humaine": n}
+        for e, r, n in [
+            ("exactitude", "", "oui"),
+            ("affirmation", "1", "oui"),
+            ("citation", "1", ""),
+        ]
+    ]
+    ecrire_aveugle(tmp_path / "verification-aveugle.csv", lignes)
+    notes = {("q1", "exactitude", ""): True, ("q1", "affirmation", "1"): False}
+    assert lire_aveugle(tmp_path / "verification-aveugle.csv", notes) == [
+        (True, True),
+        (False, True),
+    ]
+    a = bilan_juge(tmp_path)
+    assert a is not None
+    v = a["verification_aveugle"]
+    assert v["elements"] == 2 and v["elements_a_noter"] == 3 and v["desaccords"] == 1
+    assert v["non_juge"] == 1 and v["non_humain"] == 0
+    texte = "\n".join(_section_juge(a))
+    assert "à l'aveugle" in texte and "Aucune vérification" not in texte

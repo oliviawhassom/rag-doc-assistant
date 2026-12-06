@@ -42,6 +42,7 @@ decoupage:
   sections_exclues:              # avec leurs sous-sections (D7)
     - "What's next"
   contexte_section: true         # chemin de section en tête du texte encodé (D5)
+  passage_resume: false          # D37 : passage « titre + premier paragraphe » par page
 
 embeddings:
   # Modèle petit et multilingue (D2, D4) ; bge-m3 dans configs/experiences/.

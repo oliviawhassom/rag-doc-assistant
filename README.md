@@ -39,32 +39,65 @@ question ──► embedding ──► 5 passages les plus proches ──► sco
 
 ## Résultats
 
-Évaluation sur 50 questions écrites à la main et gelées avant la mesure (40 avec réponse dans le corpus, 10 hors sujet), en français et en anglais. Intervalles de confiance à 95 % par bootstrap. Le rapport complet est dans [rapports/eval/](rapports/eval/).
+Évaluation sur 50 questions écrites à la main et gelées avant la mesure (40 avec réponse dans le corpus, 10 hors sujet ; 40 en anglais, 10 en français). Version 1.2, configuration `configs/default.yaml`. Le rapport complet est dans [rapports/eval/20261205-134149-test-v1-filtre](rapports/eval/20261205-134149-test-v1-filtre/rapport.md).
 
-| Mesure | Résultat | IC 95 % | Objectif |
-|---|---|---|---|
-| Bonne source parmi les 5 passages (Recall@5) | **0,88** | [0,78 ; 0,97] | ≥ 0,80 ✅ |
-| Rang de la bonne source (MRR) | **0,71** | [0,59 ; 0,83] | ≥ 0,60 ✅ |
-| Réponses exactes | **0,87** | [0,76 ; 0,97] | ≥ 0,70 ✅ |
-| Citations pertinentes | **0,94** | [0,88 ; 0,99] | ≥ 0,90 ✅ |
-| Phrases fidèles aux passages cités | **0,93** | [0,86 ; 0,98] | ≥ 0,90 ✅ |
-| Questions hors sujet refusées | **10 / 10** | | ≥ 0,80 ✅ |
-| Refus à tort | 2 / 40 | | ≤ 10 % ✅ |
-| Temps de réponse (p95, processeur seul) | **19,6 s** | | ≤ 20 s ✅ |
+| Mesure | Estimation | IC 95 % | Objectif | Lecture |
+|---|---|---|---|---|
+| Réponses exactes | **0,87** | [0,76 ; 0,97] | ≥ 0,70 | atteint : tout l'intervalle est au-dessus |
+| Bonne source parmi les 5 passages (Recall@5) | **0,88** | [0,78 ; 0,97] | ≥ 0,80 | estimation au-dessus, intervalle à cheval |
+| Rang de la bonne source (MRR) | **0,71** | [0,59 ; 0,83] | ≥ 0,60 | estimation au-dessus, intervalle à cheval |
+| Citations pertinentes | **0,94** | [0,88 ; 0,99] | ≥ 0,90 | estimation au-dessus, intervalle à cheval |
+| Phrases fidèles aux passages cités | **0,91** | [0,84 ; 0,97] | ≥ 0,90 | estimation au-dessus, intervalle à cheval |
+| Questions hors sujet refusées | **10 / 10** | [0,69 ; 1,00] | ≥ 0,80 | estimation au-dessus, intervalle à cheval |
+| Refus à tort | **2 / 40** | [0,00 ; 0,12] | ≤ 0,10 | estimation en dessous, intervalle à cheval |
+| Temps de réponse (p95) | **19,6 s** | [16,5 ; 21,3] s | ≤ 20 s | estimation en dessous, intervalle à cheval |
 
-Version 1.1 (configuration `configs/default.yaml`, 6 décembre 2026) : définition des pages gardée à l'import (D31), phrases sans citation retirées (D35). La v1 faisait 0,88 · 0,72 · 0,87 · 0,94 · 0,89 · 17,7 s ; le détail de chaque changement, mesuré avant / après, est dans le [journal des décisions](docs/decisions.md).
+Intervalles à 95 % par bootstrap sur les questions (1 000 tirages) ; pour 10 / 10, où le bootstrap ne donne aucune largeur, intervalle exact de Clopper-Pearson. **Avec 50 questions, seul l'objectif d'exactitude est atteint avec certitude** ; pour les autres, l'estimation respecte l'objectif mais l'intervalle contient aussi des valeurs qui ne le respectent pas : l'échantillon ne permet pas de trancher (D38).
 
-Exactitude, fidélité et citations ont été notées par un juge IA, avec une justification pour chaque note. Un humain a vérifié un échantillon de 8 questions tirées au hasard (D27) : accord sur 49 éléments sur 49. C'est une indication, pas une validation : l'échantillon est petit, presque toutes les notes sont « oui », et la note du juge était visible pendant la vérification.
+Temps de réponse mesuré sur l'ordinateur de développement (Windows, processeur seul, sans GPU) ; il varie d'une exécution à l'autre sur la même machine (17,7 s pour la v1, 20,6 s sur la calibration un autre soir). Il sera mesuré à nouveau sur le serveur de la démo.
+
+**Par langue** (questions avec réponse) :
+
+| | Questions | Recall@5 | MRR | Refus à tort |
+|---|---|---|---|---|
+| Anglais | 32 | 0,91 [0,81 ; 1,00] | 0,75 [0,61 ; 0,86] | 0 / 32 |
+| Français | 8 | 0,75 [0,38 ; 1,00] | 0,56 [0,31 ; 0,81] | 2 / 8 |
+
+**Évolution** (même jeu de test) :
+
+| | v1 (29 nov.) | v1.2 (6 déc.) |
+|---|---|---|
+| Fidélité | 0,90 [0,83 ; 0,95] (112 / 125), objectif **non** atteint (0,896) | 0,91 [0,84 ; 0,97] (112 / 123) |
+| Exactitude | 0,87 (33 / 38) | 0,87 (33 / 38) |
+| Temps de réponse (p95) | 17,7 s | 19,6 s |
+
+La hausse de fidélité est **mécanique** : le filtre de la v1.1 (D35) retire les phrases sans citation, et toutes ont la note « non » d'office. Les 112 phrases fidèles sont les mêmes ; seules 2 phrases non fidèles ont disparu. L'exactitude n'a pas baissé sur le test (mêmes 33 réponses exactes sur 38). Sur la calibration, en revanche, elle est passée de 0,91 à 0,87 : une réponse a perdu la seule phrase, non citée, qui corrigeait la prémisse fausse de la question.
+
+**Notation.** Exactitude, fidélité et citations ont été notées par un juge IA, avec une justification pour chaque note. Un humain a vérifié 8 questions tirées au hasard, en voyant la note du juge (D27) : accord sur 49 éléments sur 49. C'est une indication, pas une validation : l'échantillon est petit, presque toutes les notes sont « oui », et un kappa calculé sur si peu de « non » ne veut pas dire grand-chose. Une notation humaine **à l'aveugle** des 30 autres réponses est prévue (D38).
+
+### Utilisation du jeu de test
+
+Un jeu de test s'use à chaque fois qu'on le regarde. Voici, honnêtement, comment test-v1 a servi (détail dans le [journal des décisions](docs/decisions.md)) :
+
+- **Note de la v1** (29 novembre) : l'usage prévu, une seule exécution.
+- **Corrections de mesure** (D28, D32, D35, D36 point 1) : des erreurs de l'outil de mesure (phrases mal coupées, citations mal rattachées) ont été trouvées en relisant des réponses du test. Elles changent la mesure, pas l'assistant, et s'appliquent pareil à toutes les versions.
+- **Décisions prises sans le test** : D31 (retours d'utilisateurs), D33, D34, D37 (calibration et retours).
+- **Décisions où le test a pesé** :
+  - D35 : le résultat du filtre sur le test était connu avant que la règle de confirmation soit écrite ;
+  - D36 point 2 : il est parti de deux réponses du test (test-21, test-50) devenues illisibles après le filtre.
+
+Les chiffres de la v1.2 sur test-v1 peuvent donc être **un peu optimistes**. Une prochaine version sera notée sur un **nouveau jeu de test (test-v2)**, écrit et gelé avant toute mesure, et utilisé une seule fois.
 
 ## Limites connues
 
-- **Fidélité : atteinte grâce à un filtre (v1.1, D35).** Le petit modèle ajoute parfois une phrase juste mais sans citation, ou un détail absent de la source. Les phrases sans citation sont maintenant retirées de la réponse (fidélité 0,89 → 0,93). Contrepartie : une réponse peut perdre une phrase utile ou devenir moins fluide. Les prompts plus stricts essayés (D33, D34) avaient des effets de bord.
-- **Le français est moins bien servi** (Recall@5 de 0,75 contre 0,91 en anglais), car la documentation est en anglais. Les deux refus à tort sont des questions en français. Piste : un modèle d'embeddings plus fort en multilingue, ou une recherche hybride.
-- **Échantillon de vérification réduit** (8 questions, vérification non aveugle) : l'accord de 100 % entre le juge et l'humain est une indication, pas une validation. Le cahier des charges demande 50 réponses notées à l'aveugle.
+- **Fidélité juste au niveau de l'objectif**, et intervalle à cheval. Le petit modèle ajoute parfois une phrase juste mais sans citation, ou un détail absent de la source. Le filtre retire les phrases sans citation (D35, D36) ; contrepartie : une réponse peut perdre une phrase utile. Les prompts plus stricts essayés (D33, D34) avaient des effets de bord.
+- **Le français est moins bien servi** (Recall@5 de 0,75 sur 8 questions contre 0,91 sur 32 en anglais, voir le tableau par langue), car la documentation est en anglais. Les deux refus à tort sont des questions en français. Avec 8 questions, l'écart est net mais imprécis. Piste : un modèle d'embeddings plus fort en multilingue, ou une recherche hybride.
+- **Notation humaine réduite** (8 questions, non aveugle) : le cahier des charges demande des réponses notées à la main, à l'aveugle, et un kappa d'au moins 0,6.
+- **Jeu de test déjà utilisé plusieurs fois** (voir plus haut) : test-v2 à écrire.
 
 ## Démarche
 
-Le projet suit un cahier des charges (exigences EF/ENF), module par module. Chaque choix est daté et justifié dans le [journal des décisions](docs/decisions.md) (D1 à D35). Le choix du LLM, du seuil d'abstention et du prompt s'est fait sur un jeu de calibration séparé, jamais sur le jeu de test. Documentation par module : [ingestion](docs/01-ingestion.md), [découpage](docs/02-decoupage.md), [embeddings et index](docs/03-embeddings-index.md), [génération](docs/04-generation.md), [évaluation](docs/05-evaluation.md).
+Le projet suit un cahier des charges (exigences EF/ENF), module par module. Chaque choix est daté et justifié dans le [journal des décisions](docs/decisions.md) (D1 à D38). Le choix du LLM, du seuil d'abstention et du prompt de départ s'est fait sur un jeu de calibration séparé ; ce que le jeu de test a influencé ensuite est dit dans « Utilisation du jeu de test ». Documentation par module : [ingestion](docs/01-ingestion.md), [découpage](docs/02-decoupage.md), [embeddings et index](docs/03-embeddings-index.md), [génération](docs/04-generation.md), [évaluation](docs/05-evaluation.md).
 
 | Module | Exigences | État |
 |---|---|---|

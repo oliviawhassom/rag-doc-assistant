@@ -431,3 +431,37 @@ def test_fidelite_pas_a_zero_avant_la_notation() -> None:
     assert paires_par_metrique([d], 0.8, auto)["fidelite"] == []
     lue = {**auto, ("q1", "exactitude", ""): True}
     assert paires_par_metrique([d], 0.8, lue)["fidelite"] == [(0.0, 1.0)]
+
+
+def test_atteinte_tient_compte_de_l_intervalle() -> None:
+    from rag.evaluation.metriques import atteinte
+
+    assert atteinte("fidelite", 0.91, [0.84, 0.97]) == "estimation seulement"
+    assert atteinte("exactitude", 0.87, [0.76, 0.97]) == "oui"
+    assert atteinte("fidelite", 0.85, [0.80, 0.90]) == "**non**"
+    assert atteinte("latence_p95_s", 19.6, [16.5, 21.3]) == "estimation seulement"
+    assert atteinte("latence_p95_s", 15.0, [12.0, 18.0]) == "oui"
+    assert atteinte("fidelite", 0.91) == "oui"
+
+
+def test_intervalle_exact_quand_tout_reussit() -> None:
+    from rag.evaluation.metriques import _metrique
+
+    m = _metrique([(1.0, 1.0)] * 10, 42)
+    assert m["ic_methode"] == "exacte"
+    assert m["ic95"][0] == pytest.approx(0.025 ** (1 / 10), abs=1e-4)  # ≈ 0,69
+    assert m["ic95"][1] == 1.0
+    zero = _metrique([(0.0, 1.0)] * 10, 42)
+    assert zero["ic95"][0] == 0.0 and zero["ic95"][1] == pytest.approx(0.3085, abs=1e-4)
+    melange = _metrique([(1.0, 1.0)] * 9 + [(0.0, 1.0)], 42)
+    assert melange["ic_methode"] == "bootstrap"
+
+
+def test_intervalle_de_la_latence_p95() -> None:
+    from rag.evaluation.metriques import intervalle_p95
+
+    valeurs = [float(v) for v in range(1, 51)]
+    ic = intervalle_p95(valeurs, 42)
+    assert ic is not None and ic[0] <= 48.0 <= ic[1]
+    assert intervalle_p95(valeurs, 42) == ic
+    assert intervalle_p95([], 42) is None

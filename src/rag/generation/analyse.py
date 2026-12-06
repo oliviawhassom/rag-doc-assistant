@@ -142,6 +142,14 @@ _RETIRE = "\x00"
 MOTS_MINIMUM_FACTUELLE = 4  # en dessous (« `BestEffort` », « Burstable »), pas jugée
 
 
+_CITATIONS_EN_TETE = re.compile(r"^(?:\s*\[\d+(?:\s*[,;]\s*\d+)*\])+\s*")
+# Mots qui renvoient à la phrase précédente : une phrase qui commence ainsi perd son
+# sens si la précédente est retirée (D36).
+_ANAPHORE = re.compile(
+    r"^(?:This|That|These|Those|It|They|Its|Their|Such|Ce|Cela|Ceci|Ces|Cette|Il|Elle|Ils|Elles)\b"
+)
+
+
 def phrases_factuelles(texte: str) -> list[tuple[str, tuple[int, ...]]]:
     """Les phrases d'au moins ``MOTS_MINIMUM_FACTUELLE`` mots, avec les numéros
     qu'elles citent (D14). Ce sont les « affirmations » dont on juge la fidélité.
@@ -176,6 +184,16 @@ def phrases_factuelles(texte: str) -> list[tuple[str, tuple[int, ...]]]:
         else:
             recollees.append(phrase)
     fusionnees = recollees
+    # « … directly. [1][3] They explain … » : les citations placées en tête d'une phrase,
+    # juste après le point de la précédente, appartiennent à la précédente (D36).
+    deplacees: list[str] = []
+    for phrase in fusionnees:
+        tete = _CITATIONS_EN_TETE.match(phrase)
+        if deplacees and tete and phrase[tete.end() :].strip():
+            deplacees[-1] += " " + tete.group(0).strip()
+            phrase = phrase[tete.end() :].strip()
+        deplacees.append(phrase)
+    fusionnees = deplacees
     resultat = []
     for phrase in fusionnees:
         if len(_CITATION.sub(" ", phrase).split()) < MOTS_MINIMUM_FACTUELLE:
@@ -202,9 +220,20 @@ def retirer_phrases_sans_citation(texte: str) -> tuple[str, list[str]]:
     aucune citation ne resterait, le texte est rendu inchangé : la réponse n'est pas
     vidée, elle garde ses phrases signalées.
     """
+    phrases = phrases_factuelles(texte)
+    # De la fin vers le début : une phrase sans citation est gardée si la phrase qui la
+    # suit, et qui reste, commence par « This », « It », « Cela »… (D36) : sans elle,
+    # la suite ne veut plus rien dire. Elle reste alors signalée « sans citation ».
+    a_retirer: list[str] = []
+    suivante_gardee: str | None = None
+    for phrase, numeros in reversed(phrases):
+        if not numeros and not (suivante_gardee and _ANAPHORE.match(suivante_gardee)):
+            a_retirer.append(phrase)
+        else:
+            suivante_gardee = phrase
     retirees: list[str] = []
     resultat = texte
-    for phrase in phrases_sans_citation(texte):
+    for phrase in reversed(a_retirer):
         if phrase in resultat:
             resultat = resultat.replace(phrase, "", 1)
             retirees.append(phrase)

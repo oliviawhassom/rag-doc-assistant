@@ -675,3 +675,22 @@ Le filtre coûte parfois en lisibilité : une réponse peut commencer par « Thi
 | retours-v1 MRR | 0,62 | 0,62 | > 0,62 | **non** |
 
 **Décision : rejetée.** La condition sur `retours-v1`, qui est le but même de l'expérience, n'est pas remplie : retour-01 reste au rang 4 (premier passage : « Infrastructure » de `addons.md`), et le passage résumé de la page Overview ne passe pas devant. Le gain sur la calibration (+0,05 en Recall@5, +0,02 en MRR) n'était pas l'objectif de la règle ; l'adopter après coup reviendrait à changer la règle une fois le résultat connu. Il n'y a donc pas de mesure de bout en bout sur test-v1 pour D37 : la version 1.2 se limite à D36. Le code reste (désactivé par défaut, testé) ; une prochaine piste devra viser directement le classement de retour-01 (par exemple un réordonnancement des passages) avec sa propre règle fixée avant la mesure.
+
+## D38 — Relecture exigeante : intervalles, usage du jeu de test, notation à l'aveugle
+
+*6 décembre 2026 · section 7.2, 7.3, ENF01 · statut : **appliquée** (rapport et README) ; notation à l'aveugle **en attente***
+
+**Points relevés** avant la publication finale, par une relecture « ingénieur ou chercheur exigeant ».
+
+1. **Objectif atteint ou non : l'intervalle compte.** Le rapport disait « atteinte : oui » dès que l'estimation respectait la cible. Il distingue maintenant « oui » (tout l'intervalle respecte la cible) et « estimation seulement » (l'intervalle est à cheval). Sur test-v1 (v1.2), seule l'exactitude est « oui ». Relu ainsi, la v1 n'atteignait pas l'objectif de fidélité : 0,896, arrondi à 0,90.
+2. **Latence : un intervalle aussi.** Bootstrap du p95 sur les questions (même graine) : 19,6 s [16,5 ; 21,3]. Dans 31 % des tirages, le p95 dépasse 20 s.
+3. **10 / 10 n'a pas d'intervalle par bootstrap** : tous les tirages donnent 1,00. Pour une proportion à 0 ou n succès, l'intervalle est celui de Clopper-Pearson (rappel d'abstention : [0,69 ; 1,00]).
+4. **Usage du jeu de test, dit dans le README.** Les corrections de mesure (D28, D32, D35, D36 point 1) ont été trouvées en relisant des réponses du test. D35 (résultat connu avant la règle de confirmation) et D36 point 2 (parti de test-21 et test-50) ont été influencés par le test. Les chiffres de la v1.2 sur test-v1 peuvent donc être un peu optimistes. **La prochaine version sera notée sur un nouveau jeu, test-v2**, écrit et gelé avant toute mesure.
+5. **La hausse de fidélité de D35 est mécanique**, et le README le dit : 112 / 125 → 112 / 123, les mêmes phrases fidèles, 2 phrases « non » retirées. L'exactitude du test est inchangée (33 / 38) ; celle de la calibration a baissé (0,91 → 0,87, cal-30).
+6. **Français en chiffres** : tableau par langue avec effectifs et intervalles (Recall@5 0,75 [0,38 ; 1,00] sur 8 questions, contre 0,91 [0,81 ; 1,00] sur 32).
+7. **Notation à l'aveugle.** `scripts/preparer_verification.py --aveugle` tire des questions hors de l'échantillon déjà vu, et écrit `verification-aveugle.csv` sans la note du juge. L'humain note lui-même ; `rag eval --rapport` compare alors ses notes à celles du juge (accord, kappa, nombre de « non » de chacun). Sur la v1.2 : les 30 réponses qui n'ont pas été vérifiées (191 éléments). Avec les 8 déjà vues, toutes les 38 réponses données auront été relues par un humain.
+
+**Règle, fixée avant la notation à l'aveugle.** Le juge est jugé fiable sur ce jeu si le kappa est d'au moins 0,6 (section 7.3). Sinon, les chiffres publiés deviennent ceux de l'humain sur les éléments qu'il a notés, et le README le dit. Dans les deux cas, les désaccords sont listés.
+
+8. **Latence sur le serveur** : à mesurer une fois la démo en ligne, avec le matériel indiqué à côté du chiffre.
+

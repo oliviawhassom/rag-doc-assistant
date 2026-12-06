@@ -179,6 +179,38 @@ def intervalle(paires: Paires, graine: int, replications: int = REPLICATIONS) ->
     ]
 
 
+def _intervalle_extreme(k: float, n: int) -> list[float] | None:
+    """Intervalle exact (Clopper-Pearson) pour 0 / n ou n / n succès.
+
+    Quand toutes les questions réussissent (ou échouent), chaque rééchantillonnage donne la
+    même valeur et le bootstrap rend un intervalle de largeur nulle, faussement rassurant
+    (10 / 10 → [1,00 ; 1,00]). La borne exacte se calcule alors directement.
+    """
+    if n <= 0:
+        return None
+    borne = (0.025) ** (1 / n)
+    return [round(borne, 4), 1.0] if k == n else [0.0, round(1 - borne, 4)]
+
+
+def intervalle_p95(
+    valeurs: list[float], graine: int, replications: int = REPLICATIONS
+) -> list[float] | None:
+    """Intervalle à 95 % de la latence p95, par bootstrap des questions."""
+    if not valeurs:
+        return None
+    hasard = random.Random(graine)
+    tirages = []
+    for _ in range(replications):
+        p = _p95([valeurs[hasard.randrange(len(valeurs))] for _ in valeurs])
+        if p is not None:
+            tirages.append(p)
+    tirages.sort()
+    return [
+        round(tirages[int(0.025 * (len(tirages) - 1))], 2),
+        round(tirages[int(0.975 * (len(tirages) - 1))], 2),
+    ]
+
+
 def _p95(valeurs: list[float]) -> float | None:
     if not valeurs:
         return None
@@ -188,9 +220,16 @@ def _p95(valeurs: list[float]) -> float | None:
 
 def _metrique(paires: Paires, graine: int) -> dict[str, Any]:
     valeur = _rapport(paires)
+    ic = intervalle(paires, graine)
+    methode = "bootstrap"
+    binaire = bool(paires) and all(d == 1 and n in (0, 1) for n, d in paires)
+    if binaire and valeur in (0.0, 1.0):
+        ic = _intervalle_extreme(sum(n for n, _ in paires), len(paires))
+        methode = "exacte"
     return {
         "valeur": round(valeur, 4) if valeur is not None else None,
-        "ic95": intervalle(paires, graine),
+        "ic95": ic,
+        "ic_methode": methode,
         "numerateur": round(sum(n for n, _ in paires), 4),
         "denominateur": round(sum(d for _, d in paires), 4),
     }
@@ -295,6 +334,7 @@ def calculer(
     m["latence_mediane_s"] = round(statistics.median(latences), 2) if latences else None
     p95 = _p95(latences)
     m["latence_p95_s"] = round(p95, 2) if p95 is not None else None
+    m["latence_p95_ic95"] = intervalle_p95(latences, graine)
     m["latence_max_s"] = round(max(latences), 2) if latences else None
     m["cout_par_question"] = 0.0  # tout est local (ENF11) : aucun appel payant
     statuts = [statut_au_seuil(d, seuil) for d in details]
@@ -345,12 +385,22 @@ def courbe(
     return points
 
 
-def atteinte(nom: str, valeur: float | None) -> str:
+def atteinte(nom: str, valeur: float | None, ic95: list[float] | None = None) -> str:
+    """« oui » si tout l'intervalle respecte la cible, « estimation seulement » si la valeur
+    la respecte mais pas tout l'intervalle (l'échantillon ne permet pas de trancher)."""
     if nom not in CIBLES or valeur is None:
         return "—"
     sens, cible = CIBLES[nom]
-    ok = valeur >= cible if sens == ">=" else valeur <= cible
-    return "oui" if ok else "**non**"
+
+    def respecte(v: float) -> bool:
+        return v >= cible if sens == ">=" else v <= cible
+
+    if not respecte(valeur):
+        return "**non**"
+    if ic95 is None:
+        return "oui"
+    pire = ic95[0] if sens == ">=" else ic95[1]
+    return "oui" if respecte(pire) else "estimation seulement"
 
 
 def avancement_notation(

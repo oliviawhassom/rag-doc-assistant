@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import bisect
 import logging
+import re
 import statistics
 from collections import Counter
 from dataclasses import dataclass, field
@@ -30,6 +31,7 @@ from pathlib import PurePosixPath
 from typing import Any
 
 from rag.chunking.sections import (
+    INTRODUCTION,
     chemins_ambigus,
     decouper_sections,
     normaliser_titre,
@@ -57,6 +59,7 @@ class StatsDecoupage:
     documents_sans_titres: int = 0
     documents_rabattus: list[str] = field(default_factory=list)
     chemins_ambigus: list[str] = field(default_factory=list)
+    passages_resume: int = 0
     tokens: list[int] = field(default_factory=list)
 
     @property
@@ -81,6 +84,7 @@ class StatsDecoupage:
             "documents_rabattus_taille_fixe": self.documents_rabattus,
             "chemins_ambigus": self.chemins_ambigus,
             "passages": self.passages,
+            "passages_resume": self.passages_resume,
             "tokens_min": min(self.tokens, default=0),
             "tokens_mediane": statistics.median(self.tokens) if self.tokens else 0,
             "tokens_max": max(self.tokens, default=0),
@@ -90,6 +94,28 @@ class StatsDecoupage:
 
 def _est_markdown(doc: Document) -> bool:
     return PurePosixPath(doc.nom_fichier).suffix.lower() in _EXTENSIONS_MARKDOWN
+
+
+_TETE = re.compile(r"\A#[ \t]+([^\n]+)\n\n([^\n].*?)(?:\n\n|\Z)", re.S)
+MOTS_MINIMUM_RESUME = 8
+
+
+def _resume(texte: str) -> str | None:
+    """« Titre » et premier paragraphe d'une page, si c'est bien de la prose (D37).
+
+    Après le nettoyage (D31), c'est la description du front matter quand la page en a
+    une, sinon la première phrase d'introduction. Une liste, un tableau, du code ou un
+    titre en tête ne font pas un résumé.
+    """
+    m = _TETE.match(texte.lstrip())
+    if m is None:
+        return None
+    titre, paragraphe = m.group(1).strip(), " ".join(m.group(2).split())
+    if paragraphe.startswith(("#", "-", "*", "|", "`", "<", ">", "1.")):
+        return None
+    if len(paragraphe.split()) < MOTS_MINIMUM_RESUME:
+        return None
+    return f"{titre}\n\n{paragraphe}"
 
 
 def decouper_document(
@@ -147,6 +173,23 @@ def decouper_document(
             intervalles.append((d, f, None))
 
     passages: list[Passage] = []
+    resume = _resume(texte) if cfg.passage_resume and _est_markdown(doc) else None
+    if resume is not None:
+        nb_tokens = tok.compter(resume)
+        stats.tokens.append(nb_tokens)
+        passages.append(
+            Passage(
+                passage_id=f"{doc.document_id}_c0000",
+                document_id=doc.document_id,
+                page_debut=pages[0].page,
+                page_fin=pages[0].page,
+                titre_section=INTRODUCTION,
+                texte=resume,
+                nb_tokens=nb_tokens,
+                config_decoupage=cfg.identifiant,
+            )
+        )
+        stats.passages_resume += 1
     for debut, fin, chemin in intervalles:
         contenu = texte[debut:fin].strip()
         if not contenu:

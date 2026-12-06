@@ -7,27 +7,27 @@
 - Recherche : intfloat/multilingual-e5-small@614241f622 · découpage taille_fixe-256-32-2c3c46d0
 - Chauffe (non comptée) : 14.91 s, dont chargement du modèle 0.01 s
 
-Intervalles à 95 % : bootstrap sur les questions, 1 000 rééchantillonnages (section 7.3). Cibles de la section 7.2 ; latence : ENF01 révisé à 20 s sur processeur (D22).
+Intervalles à 95 % : bootstrap sur les questions, 1 000 rééchantillonnages (section 7.3) ; « (exact) » : toutes les questions réussissent ou échouent, le bootstrap ne donnerait aucune largeur, l'intervalle est celui de Clopper-Pearson. Cibles de la section 7.2 ; latence : ENF01 révisé à 20 s sur processeur (D22). Atteinte : « oui » si tout l'intervalle respecte la cible, « estimation seulement » si la valeur la respecte mais pas tout l'intervalle (D38).
 
 ## Résultats
 
 | Métrique | Valeur | IC 95 % | Cible | Atteinte | Détail |
 |---|---|---|---|---|---|
-| Recall@5 | 0.88 | [0.78 ; 0.97] | ≥ 0.8 | oui | 35 / 40 |
-| MRR | 0.71 | [0.59 ; 0.83] | ≥ 0.6 | oui | 28.42 / 40 |
+| Recall@5 | 0.88 | [0.78 ; 0.97] | ≥ 0.8 | estimation seulement | 35 / 40 |
+| MRR | 0.71 | [0.59 ; 0.83] | ≥ 0.6 | estimation seulement | 28.42 / 40 |
 | Exactitude (réponses données) | 0.87 | [0.76 ; 0.97] | ≥ 0.7 | oui | 33 / 38 |
-| Fidélité | 0.91 | [0.84 ; 0.97] | ≥ 0.9 | oui | 112 / 123 |
-| Précision des citations | 0.94 | [0.88 ; 0.99] | ≥ 0.9 | oui | 76 / 81 |
-| Rappel d'abstention | 1.00 | [1.00 ; 1.00] | ≥ 0.8 | oui | 10 / 10 |
-| Abstentions à tort | 0.05 | [0.00 ; 0.12] | ≤ 0.1 | oui | 2 / 40 |
-| Latence p95 (erreurs comprises) | 19.60 s | — | ≤ 20 s | oui | médiane 13.05 s, max 21.26 s |
+| Fidélité | 0.91 | [0.84 ; 0.97] | ≥ 0.9 | estimation seulement | 112 / 123 |
+| Précision des citations | 0.94 | [0.88 ; 0.99] | ≥ 0.9 | estimation seulement | 76 / 81 |
+| Rappel d'abstention | 1.00 | [0.69 ; 1.00] (exact) | ≥ 0.8 | estimation seulement | 10 / 10 |
+| Abstentions à tort | 0.05 | [0.00 ; 0.12] | ≤ 0.1 | estimation seulement | 2 / 40 |
+| Latence p95 (erreurs comprises) | 19.60 s | [16.5 ; 21.3] s | ≤ 20 s | estimation seulement | médiane 13.05 s, max 21.26 s |
 | Coût par question | 0 € | — | mesuré | — | tout est local (ENF11) |
 
 ## Notation : juge IA vérifié par un humain (D27)
 
 Exactitude, fidélité et précision des citations : notes proposées par **Claude (Anthropic, modèle claude-opus-5-5), dans la conversation du projet** le 2026-12-05, chacune avec une justification (colonne « commentaire » de `notation.csv`). Méthode : notes de la v1 reprises pour les 46 réponses identiques (même texte, élément par élément) ; les 4 réponses qui ont changé (test-12, 17, 20, 29) notées de la même façon : chaque réponse lue avec le texte complet des passages cités. Une phrase sans citation vaut « non » d'office.
 
-Aucune vérification humaine n'est encore faite : ces trois chiffres sont ceux du juge seul.
+Notation humaine à l'aveugle en attente (D38) : 30 questions (191 éléments), colonne « note_humaine » de `verification-aveugle.csv` à remplir.
 
 ### Avancement de la notation
 

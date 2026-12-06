@@ -55,13 +55,13 @@
       "denominateur": 24.0
     },
     "fidelite": {
-      "valeur": 0.8226,
+      "valeur": 0.8361,
       "ic95": [
-        0.7143,
-        0.9194
+        0.7255,
+        0.9322
       ],
       "numerateur": 51.0,
-      "denominateur": 62.0
+      "denominateur": 61.0
     },
     "precision_citations": {
       "valeur": 0.9714,
@@ -91,13 +91,13 @@
       "denominateur": 35.0
     },
     "phrases_sans_citation": {
-      "valeur": 0.1452,
+      "valeur": 0.1311,
       "ic95": [
-        0.0492,
-        0.2623
+        0.0357,
+        0.25
       ],
-      "numerateur": 9.0,
-      "denominateur": 62.0
+      "numerateur": 8.0,
+      "denominateur": 61.0
     },
     "latence_mediane_s": 15.24,
     "latence_p95_s": 21.54,
@@ -273,13 +273,13 @@
           "denominateur": 6.0
         },
         "fidelite": {
-          "valeur": 0.8,
+          "valeur": 0.8421,
           "ic95": [
-            0.6111,
-            0.95
+            0.6364,
+            1.0
           ],
           "numerateur": 16.0,
-          "denominateur": 20.0
+          "denominateur": 19.0
         },
         "precision_citations": {
           "valeur": 1.0,
@@ -309,13 +309,13 @@
           "denominateur": 14.0
         },
         "phrases_sans_citation": {
-          "valeur": 0.15,
+          "valeur": 0.1053,
           "ic95": [
             0.0,
-            0.3529
+            0.3333
           ],
-          "numerateur": 3.0,
-          "denominateur": 20.0
+          "numerateur": 2.0,
+          "denominateur": 19.0
         },
         "latence_mediane_s": 17.6,
         "latence_p95_s": 20.14,
@@ -575,13 +575,13 @@
           "denominateur": 19.0
         },
         "fidelite": {
-          "valeur": 0.8511,
+          "valeur": 0.8696,
           "ic95": [
-            0.7391,
-            0.9524
+            0.7619,
+            0.963
           ],
           "numerateur": 40.0,
-          "denominateur": 47.0
+          "denominateur": 46.0
         },
         "precision_citations": {
           "valeur": 0.9667,
@@ -611,13 +611,13 @@
           "denominateur": 30.0
         },
         "phrases_sans_citation": {
-          "valeur": 0.1064,
+          "valeur": 0.087,
           "ic95": [
-            0.0204,
-            0.2222
+            0.0,
+            0.2
           ],
-          "numerateur": 5.0,
-          "denominateur": 47.0
+          "numerateur": 4.0,
+          "denominateur": 46.0
         },
         "latence_mediane_s": 15.24,
         "latence_p95_s": 19.34,

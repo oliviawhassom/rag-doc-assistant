@@ -77,6 +77,9 @@ class DecoupageConfig(_StrictModel):
     sections_exclues: tuple[str, ...] = ("What's next",)
     # Préfixer le texte encodé de chaque passage par son chemin de section (D2).
     contexte_section: bool = True
+    # D37 : ajouter, pour chaque page Markdown, un passage court « titre + premier
+    # paragraphe » (souvent la description du front matter, D31), en plus des autres.
+    passage_resume: bool = False
 
     @model_validator(mode="after")
     def _chevauchement_coherent(self) -> DecoupageConfig:
@@ -94,9 +97,12 @@ class DecoupageConfig(_StrictModel):
         Lisible (stratégie, taille, chevauchement) et suffixée d'une empreinte de
         toute la section : deux réglages différents ne partagent jamais de passages.
         """
-        empreinte = hashlib.sha256(
-            json.dumps(self.model_dump(mode="json"), sort_keys=True).encode()
-        ).hexdigest()[:8]
+        contenu = self.model_dump(mode="json")
+        # Une option ajoutée après coup n'entre dans l'empreinte que si elle est activée :
+        # les passages déjà produits gardent leur identifiant (D37).
+        if not contenu["passage_resume"]:
+            del contenu["passage_resume"]
+        empreinte = hashlib.sha256(json.dumps(contenu, sort_keys=True).encode()).hexdigest()[:8]
         return f"{self.strategie}-{self.taille}-{self.chevauchement}-{empreinte}"
 
 

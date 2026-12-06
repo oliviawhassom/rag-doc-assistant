@@ -16,7 +16,7 @@ Intervalles à 95 % : bootstrap sur les questions, 1 000 rééchantillonnages (s
 | Recall@5 | 0.83 | [0.67 ; 0.96] | ≥ 0.8 | oui | 20 / 24 |
 | MRR | 0.67 | [0.50 ; 0.82] | ≥ 0.6 | oui | 16.12 / 24 |
 | Exactitude (réponses données) | 0.91 | [0.78 ; 1.00] | ≥ 0.7 | oui | 21 / 23 |
-| Fidélité | 0.80 | [0.71 ; 0.89] | ≥ 0.9 | **non** | 61 / 76 |
+| Fidélité | 0.82 | [0.73 ; 0.91] | ≥ 0.9 | **non** | 61 / 74 |
 | Précision des citations | 0.98 | [0.94 ; 1.00] | ≥ 0.9 | oui | 46 / 47 |
 | Rappel d'abstention | 1.00 | [1.00 ; 1.00] | ≥ 0.8 | oui | 6 / 6 |
 | Abstentions à tort | 0.04 | [0.00 ; 0.12] | ≤ 0.1 | oui | 1 / 24 |
@@ -39,7 +39,7 @@ Aucune vérification humaine n'est encore faite : ces trois chiffres sont ceux d
 - Exactitude sur l'ensemble des questions avec référence (abstention ou erreur = fausse) : 0.88 [0.71 ; 1.00]
 - Réponses dans la langue de la question : 1.00 (23 / 23) ; réponses avec des phrases dans l'autre langue : 0
 - Citations invalides : 0.00 (0 / 47)
-- Phrases sans citation : 0.08 (6 / 76)
+- Phrases sans citation : 0.05 (4 / 74)
 
 ## Par type
 
