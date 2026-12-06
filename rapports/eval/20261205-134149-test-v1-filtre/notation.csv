@@ -111,8 +111,10 @@ test-20;un_passage;affirmation;3;For pods that provide a machine-level function,
 test-20;un_passage;citation;2;[2] replicationcontroller.md › (introduction);oui;Section exacte
 test-20;un_passage;citation;5;[5] replicationcontroller.md › Alternatives to ReplicationController > Deployment (Recommended);oui;Section « Deployment (Recommended) » : contient la phrase
 test-20;un_passage;citation;3;[3] replicationcontroller.md › Alternatives to ReplicationController > DaemonSet;oui;Contient la phrase
-test-21;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Garde l'essentiel (les conteneurs redémarrent sans perdre la configuration réseau), mais « This » ne renvoie plus à rien : réponse moins lisible
-test-21;un_passage;affirmation;1;This allows worker containers to crash or restart without losing networking configuration [1].;oui;Phrase du passage
+test-21;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Héberger les namespaces et la configuration réseau, pour que les conteneurs redémarrent sans la perdre.
+test-21;un_passage;affirmation;1;The pause container hosts other containers within a Kubernetes Pod.;non;sans citation (non d'office)
+test-21;un_passage;affirmation;2;It provides necessary processes to maintain cgroups and namespaces so they continue existing.;non;sans citation (non d'office)
+test-21;un_passage;affirmation;3;This allows worker containers to crash or restart without losing networking configuration [1].;oui;Phrase du passage
 test-21;un_passage;citation;1;[1] intro.md › Pause container;oui;Section exacte
 test-22;un_passage;exactitude;;réponse équivalente à la référence ?;oui;Degré de déséquilibre permis, supérieur à zéro, différence avec le minimum global.
 test-22;un_passage;affirmation;1;In a `topologySpreadConstraints` entry, `maxSkew` describes the degree to which Pods may be unevenly distributed across the cluster [1].;oui;Phrase du passage
@@ -234,7 +236,8 @@ test-49;ambigue;affirmation;2;Confidential data should be stored in a Secret ins
 test-49;ambigue;affirmation;3;Secrets stored within etcd are encrypted at rest, but this applies to the Secret API, not ConfigMaps [5].;non;La liste de contrôle dit que les Secrets « devraient » être chiffrés, pas qu'ils le sont
 test-49;ambigue;citation;1;[1] configmap.md › (introduction);oui;Section exacte
 test-49;ambigue;citation;5;[5] security-checklist.md › Secrets;oui;Parle bien du chiffrement des Secrets au repos
-test-50;ambigue;exactitude;;réponse équivalente à la référence ?;non;"Question piège : la prémisse n'est pas corrigée ; la réponse commence maintenant par des citations orphelines"
-test-50;ambigue;affirmation;1;[1][3] They explain that Pods are ephemeral and can be replaced by new ones, but they do not specify the duration of this process. [1];oui;Les passages disent que les Pods sont éphémères et peuvent être remplacés
+test-50;ambigue;exactitude;;réponse équivalente à la référence ?;non;"Question piège : la réponse ne corrige pas la prémisse (un Pod créé directement n'est pas recréé) ; elle dit seulement que la durée n'est pas indiquée."
+test-50;ambigue;affirmation;1;The provided passages do not contain information about the time it takes for Kubernetes to recreate a Pod after you delete one directly. [1][3];oui;Les passages cités parlent des Pods éphémères et remplacés, sans durée : l'affirmation est juste (citations rattachées à la phrase, D36)
+test-50;ambigue;affirmation;2;They explain that Pods are ephemeral and can be replaced by new ones, but they do not specify the duration of this process. [1];oui;Les passages disent que les Pods sont éphémères et peuvent être remplacés
 test-50;ambigue;citation;1;[1] pod-lifecycle.md › Pod lifetime > Pods and fault recovery;oui;Contient « replaced by a new, near-identical Pod »
 test-50;ambigue;citation;3;[3] pods/_index.md › Working with Pods;oui;Contient « ephemeral, disposable entities »

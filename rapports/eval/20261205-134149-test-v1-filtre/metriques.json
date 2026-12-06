@@ -55,13 +55,13 @@
       "denominateur": 40.0
     },
     "fidelite": {
-      "valeur": 0.925,
+      "valeur": 0.9106,
       "ic95": [
-        0.8596,
-        0.9754
+        0.8448,
+        0.9677
       ],
-      "numerateur": 111.0,
-      "denominateur": 120.0
+      "numerateur": 112.0,
+      "denominateur": 123.0
     },
     "precision_citations": {
       "valeur": 0.9383,
@@ -91,13 +91,13 @@
       "denominateur": 81.0
     },
     "phrases_sans_citation": {
-      "valeur": 0.0,
+      "valeur": 0.0163,
       "ic95": [
         0.0,
-        0.0
+        0.0513
       ],
-      "numerateur": 0.0,
-      "denominateur": 120.0
+      "numerateur": 2.0,
+      "denominateur": 123.0
     },
     "latence_mediane_s": 13.05,
     "latence_p95_s": 19.6,
@@ -165,13 +165,13 @@
           "denominateur": 5.0
         },
         "fidelite": {
-          "valeur": 0.7143,
+          "valeur": 0.7333,
           "ic95": [
-            0.5294,
-            0.9167
+            0.5333,
+            0.9286
           ],
-          "numerateur": 10.0,
-          "denominateur": 14.0
+          "numerateur": 11.0,
+          "denominateur": 15.0
         },
         "precision_citations": {
           "valeur": 0.7273,
@@ -207,7 +207,7 @@
             0.0
           ],
           "numerateur": 0.0,
-          "denominateur": 14.0
+          "denominateur": 15.0
         },
         "latence_mediane_s": 15.41,
         "latence_p95_s": 16.35,
@@ -462,13 +462,13 @@
           "denominateur": 25.0
         },
         "fidelite": {
-          "valeur": 0.9333,
+          "valeur": 0.9091,
           "ic95": [
-            0.8533,
-            0.9873
+            0.8205,
+            0.9747
           ],
           "numerateur": 70.0,
-          "denominateur": 75.0
+          "denominateur": 77.0
         },
         "precision_citations": {
           "valeur": 0.9535,
@@ -498,13 +498,13 @@
           "denominateur": 43.0
         },
         "phrases_sans_citation": {
-          "valeur": 0.0,
+          "valeur": 0.026,
           "ic95": [
             0.0,
-            0.0
+            0.0833
           ],
-          "numerateur": 0.0,
-          "denominateur": 75.0
+          "numerateur": 2.0,
+          "denominateur": 77.0
         },
         "latence_mediane_s": 12.54,
         "latence_p95_s": 18.75,
@@ -575,13 +575,13 @@
           "denominateur": 32.0
         },
         "fidelite": {
-          "valeur": 0.9307,
+          "valeur": 0.9135,
           "ic95": [
-            0.8727,
-            0.9798
+            0.85,
+            0.9706
           ],
-          "numerateur": 94.0,
-          "denominateur": 101.0
+          "numerateur": 95.0,
+          "denominateur": 104.0
         },
         "precision_citations": {
           "valeur": 0.9286,
@@ -611,13 +611,13 @@
           "denominateur": 70.0
         },
         "phrases_sans_citation": {
-          "valeur": 0.0,
+          "valeur": 0.0192,
           "ic95": [
             0.0,
-            0.0
+            0.0606
           ],
-          "numerateur": 0.0,
-          "denominateur": 101.0
+          "numerateur": 2.0,
+          "denominateur": 104.0
         },
         "latence_mediane_s": 13.79,
         "latence_p95_s": 18.75,
@@ -803,10 +803,10 @@
   ],
   "notation": {
     "exactitude_a_noter": 38,
-    "affirmation_a_noter": 120,
+    "affirmation_a_noter": 121,
     "citation_a_noter": 81,
     "exactitude_notes": 38,
-    "affirmation_notes": 120,
+    "affirmation_notes": 121,
     "citation_notes": 81
   },
   "juge": {

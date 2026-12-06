@@ -642,3 +642,36 @@ Le filtre coûte parfois en lisibilité : une réponse peut commencer par « Thi
 **Résultats de la v1.1 sur test-v1** (p2 + filtre, rejeu de l'évaluation du 5 décembre) : Recall@5 0,88 · MRR 0,71 · exactitude 0,87 [0,76 ; 0,97] · **fidélité 0,93 [0,86 ; 0,98]**, objectif de 0,90 atteint · précision des citations 0,94 · abstentions à tort 0,05 · rappel d'abstention 1,00 · latence p95 19,6 s. Le jeu de test ne sert plus à régler la v1.1.
 
 **Correction d'affichage.** Avant toute notation, `rag eval` affichait « fidélité 0.00 » pour cette exécution : les réponses dont toutes les phrases sont sans citation étaient comptées d'office. Une réponse à une question avec référence n'est maintenant comptée qu'une fois son exactitude notée.
+
+## D36 — Lisibilité des réponses filtrées
+
+*6 décembre 2026 · EF16 · statut : **appliquée***
+
+**Constat** (D35). Le filtre laissait parfois une réponse bancale : « This allows worker containers to crash… » sans la phrase à laquelle « This » renvoie (test-21), ou une réponse qui commence par des citations orphelines « [1][3] They explain… » (test-50).
+
+**Décisions.**
+
+1. **Citations en tête de phrase.** « … directly. [1][3] They explain … » : les citations placées juste après le point appartiennent à la phrase précédente. Le découpage en phrases les y rattache. C'est aussi une correction de mesure : la première phrase de test-50 est citée, sa note passe à « oui » (fidélité de test-v1 sans filtre : 0,89 → **0,90**).
+2. **Phrases de contexte gardées.** Une phrase sans citation n'est pas retirée si la phrase gardée qui la suit commence par un mot qui y renvoie (This, That, These, It, They, Such, Ce, Cela, Il, Elle…). Elle reste alors signalée « sans citation » et notée « non ».
+
+**Effet sur test-v1** (v1.1, rejeu) : la fidélité avec filtre passe de 0,93 à **0,91** [0,84 ; 0,97] (112 / 123), toujours au-dessus de l'objectif ; exactitude inchangée (0,87). Deux réponses sont encore filtrées (test-13, test-49) au lieu de quatre, et aucune ne commence plus par un renvoi dans le vide. Sur la calibration : p2 + filtre 0,87 (inchangée), p3 + filtre 0,93 (inchangée).
+
+## D37 — Un passage « résumé » par page (version 1.2, recherche)
+
+*6 décembre 2026 · EF09, section 7 · statut : **rejetée** (option laissée désactivée)*
+
+**Constat** (D31). À « What is Kubernetes and what problem does it solve? », la page qui définit Kubernetes n'arrive qu'au rang 4 : sa définition est noyée dans un passage de 256 tokens qui parle aussi de l'étymologie et de l'histoire du projet, et `addons.md` (KubeVirt) passe devant.
+
+**Expérience.** Avec `decoupage.passage_resume: true`, chaque page Markdown reçoit en plus un passage court : son titre et son premier paragraphe (la description du front matter quand elle existe, D31), s'il s'agit bien de prose (pas une liste, un tableau, du code) d'au moins 8 mots. Section « (introduction) », identifiant `…_c0000` ; les autres passages sont inchangés. L'option n'entre dans l'empreinte du découpage que si elle est activée : les passages et l'index de la v1.1 gardent leur identifiant (`taille_fixe-256-32-2c3c46d0`). Configuration `configs/experiences/passage-resume.yaml` (découpage `taille_fixe-256-32-79945be1`).
+
+**Règle de décision, fixée avant la mesure** (Recall@k seulement, sans LLM). Le passage résumé est adopté si, par rapport à la v1.1 : sur `calibration-v1`, Recall@5 ne baisse pas (≥ 0,83) et MRR ne baisse pas de plus de 0,02 (≥ 0,65) ; sur `retours-v1`, MRR augmente (> 0,62). Il sera ensuite mesuré une fois, de bout en bout, sur test-v1 (version 1.2).
+
+**Résultat** (6 décembre 2026, rapports `rapports/rappel/`, découpage `taille_fixe-256-32-79945be1`).
+
+| | v1.1 | passage résumé | condition | |
+|---|---|---|---|---|
+| calibration-v1 Recall@5 | 0,83 | 0,88 | ≥ 0,83 | oui |
+| calibration-v1 MRR | 0,67 | 0,69 | ≥ 0,65 | oui |
+| retours-v1 MRR | 0,62 | 0,62 | > 0,62 | **non** |
+
+**Décision : rejetée.** La condition sur `retours-v1`, qui est le but même de l'expérience, n'est pas remplie : retour-01 reste au rang 4 (premier passage : « Infrastructure » de `addons.md`), et le passage résumé de la page Overview ne passe pas devant. Le gain sur la calibration (+0,05 en Recall@5, +0,02 en MRR) n'était pas l'objectif de la règle ; l'adopter après coup reviendrait à changer la règle une fois le résultat connu. Il n'y a donc pas de mesure de bout en bout sur test-v1 pour D37 : la version 1.2 se limite à D36. Le code reste (désactivé par défaut, testé) ; une prochaine piste devra viser directement le classement de retour-01 (par exemple un réordonnancement des passages) avec sa propre règle fixée avant la mesure.

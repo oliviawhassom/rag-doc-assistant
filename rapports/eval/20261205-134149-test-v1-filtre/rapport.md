@@ -16,7 +16,7 @@ Intervalles à 95 % : bootstrap sur les questions, 1 000 rééchantillonnages (s
 | Recall@5 | 0.88 | [0.78 ; 0.97] | ≥ 0.8 | oui | 35 / 40 |
 | MRR | 0.71 | [0.59 ; 0.83] | ≥ 0.6 | oui | 28.42 / 40 |
 | Exactitude (réponses données) | 0.87 | [0.76 ; 0.97] | ≥ 0.7 | oui | 33 / 38 |
-| Fidélité | 0.93 | [0.86 ; 0.98] | ≥ 0.9 | oui | 111 / 120 |
+| Fidélité | 0.91 | [0.84 ; 0.97] | ≥ 0.9 | oui | 112 / 123 |
 | Précision des citations | 0.94 | [0.88 ; 0.99] | ≥ 0.9 | oui | 76 / 81 |
 | Rappel d'abstention | 1.00 | [1.00 ; 1.00] | ≥ 0.8 | oui | 10 / 10 |
 | Abstentions à tort | 0.05 | [0.00 ; 0.12] | ≤ 0.1 | oui | 2 / 40 |
@@ -31,7 +31,7 @@ Aucune vérification humaine n'est encore faite : ces trois chiffres sont ceux d
 
 ### Avancement de la notation
 
-Éléments notés : affirmation 120/120, citation 81/81, exactitude 38/38. Les affirmations sans citation sont notées « non » d'office et ne figurent pas dans ce compte. Une question ne compte dans la fidélité ou la précision des citations que si tous ses éléments sont notés. Pour mettre à jour : remplir la colonne « note » de `notation.csv`, puis lancer `rag eval --rapport rapports/eval/20261205-134149-test-v1-filtre`.
+Éléments notés : affirmation 121/121, citation 81/81, exactitude 38/38. Les affirmations sans citation sont notées « non » d'office et ne figurent pas dans ce compte. Une question ne compte dans la fidélité ou la précision des citations que si tous ses éléments sont notés. Pour mettre à jour : remplir la colonne « note » de `notation.csv`, puis lancer `rag eval --rapport rapports/eval/20261205-134149-test-v1-filtre`.
 
 ## Autres contrôles
 
@@ -39,7 +39,7 @@ Aucune vérification humaine n'est encore faite : ces trois chiffres sont ceux d
 - Exactitude sur l'ensemble des questions avec référence (abstention ou erreur = fausse) : 0.82 [0.70 ; 0.93]
 - Réponses dans la langue de la question : 1.00 (38 / 38) ; réponses avec des phrases dans l'autre langue : 0
 - Citations invalides : 0.00 (0 / 81)
-- Phrases sans citation : 0.00 (0 / 120)
+- Phrases sans citation : 0.02 (2 / 123)
 
 ## Par type
 

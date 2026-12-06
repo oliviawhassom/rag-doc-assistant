@@ -239,7 +239,7 @@ test-49;ambigue;affirmation;4;Secrets stored within etcd are encrypted at rest, 
 test-49;ambigue;citation;1;[1] configmap.md › (introduction);oui;Section exacte
 test-49;ambigue;citation;5;[5] security-checklist.md › Secrets;oui;Parle bien du chiffrement des Secrets au repos
 test-50;ambigue;exactitude;;réponse équivalente à la référence ?;non;"Question piège : la réponse ne corrige pas la prémisse (un Pod créé directement n'est pas recréé) ; elle dit seulement que la durée n'est pas indiquée."
-test-50;ambigue;affirmation;1;The provided passages do not contain information about the time it takes for Kubernetes to recreate a Pod after you delete one directly.;non;sans citation (non d'office)
-test-50;ambigue;affirmation;2;[1][3] They explain that Pods are ephemeral and can be replaced by new ones, but they do not specify the duration of this process. [1];oui;Les passages disent que les Pods sont éphémères et peuvent être remplacés
+test-50;ambigue;affirmation;1;The provided passages do not contain information about the time it takes for Kubernetes to recreate a Pod after you delete one directly. [1][3];oui;Les passages cités parlent des Pods éphémères et remplacés, sans durée : l'affirmation est juste (citations rattachées à la phrase, D36)
+test-50;ambigue;affirmation;2;They explain that Pods are ephemeral and can be replaced by new ones, but they do not specify the duration of this process. [1];oui;Les passages disent que les Pods sont éphémères et peuvent être remplacés
 test-50;ambigue;citation;1;[1] pod-lifecycle.md › Pod lifetime > Pods and fault recovery;oui;Contient « replaced by a new, near-identical Pod »
 test-50;ambigue;citation;3;[3] pods/_index.md › Working with Pods;oui;Contient « ephemeral, disposable entities »

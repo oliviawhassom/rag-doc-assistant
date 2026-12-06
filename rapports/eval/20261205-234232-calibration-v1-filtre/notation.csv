@@ -86,7 +86,7 @@ cal-15;un_passage;citation;4;[4] network-policies.md › The two sorts of pod is
 cal-15;un_passage;citation;2;[2] network-policies.md › The two sorts of pod isolation;oui;Le passage contient l'information citée
 cal-16;multi_passages;exactitude;;réponse équivalente à la référence ?;non;Ne dit plus combien de Jobs terminés sont gardés (3 réussis, 1 en échec)
 cal-16;multi_passages;affirmation;1;A CronJob creates a Job object approximately once per execution time of its schedule [3].;oui;Dit par le passage cité
-cal-16;multi_passages;affirmation;2;The behavior regarding missed schedules depends on the `startingDeadlineSeconds` setting and the `concurrencyPolicy` [2][5].;oui;Dit par les passages cités
+cal-16;multi_passages;affirmation;2;The behavior regarding missed schedules depends on the `startingDeadlineSeconds` setting and the `concurrencyPolicy` [2][5].;oui;Dit par le passage cité
 cal-16;multi_passages;citation;3;[3] cron-jobs.md › CronJob limitations > Job creation;oui;Le passage contient l'information citée
 cal-16;multi_passages;citation;2;[2] cron-jobs.md › CronJob limitations > Job creation;oui;Le passage contient l'information citée
 cal-16;multi_passages;citation;5;[5] cron-jobs.md › CronJob limitations > Job creation;oui;Le passage contient l'information citée
