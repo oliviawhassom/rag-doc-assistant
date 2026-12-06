@@ -27,7 +27,9 @@ Intervalles à 95 % : bootstrap sur les questions, 1 000 rééchantillonnages (s
 
 Exactitude, fidélité et précision des citations : notes proposées par **Claude (Anthropic, modèle claude-opus-5-5), dans la conversation du projet** le 2026-12-05, chacune avec une justification (colonne « commentaire » de `notation.csv`). Méthode : notes de la v1 reprises pour les 46 réponses identiques (même texte, élément par élément) ; les 4 réponses qui ont changé (test-12, 17, 20, 29) notées de la même façon : chaque réponse lue avec le texte complet des passages cités. Une phrase sans citation vaut « non » d'office.
 
-Notation humaine à l'aveugle en attente (D38) : 30 questions (191 éléments), colonne « note_humaine » de `verification-aveugle.csv` à remplir.
+Notation humaine **à l'aveugle** (D38) sur 30 autres questions : 191 / 191 éléments notés sans voir la note du juge, accord **97%**, 6 désaccord(s), kappa de Cohen **0.83** ; « non » donnés : 18 par le juge, 22 par l'humain.
+
+Presque toutes les notes sont « oui » : le kappa dépend alors de très peu d'éléments, et les désaccords sur les « non » comptent plus que l'accord global.
 
 ### Avancement de la notation
 

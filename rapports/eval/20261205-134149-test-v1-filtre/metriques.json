@@ -965,9 +965,10 @@
       "date": "2026-12-06"
     },
     "verification_aveugle": {
-      "elements": 0,
-      "accord": null,
-      "kappa": null,
+      "elements": 191,
+      "accord": 0.9686,
+      "kappa": 0.8327,
+      "desaccords": 6,
       "questions": [
         "test-01",
         "test-03",
@@ -1001,8 +1002,8 @@
         "test-50"
       ],
       "elements_a_noter": 191,
-      "non_juge": 0,
-      "non_humain": 0
+      "non_juge": 18,
+      "non_humain": 22
     }
   }
 }

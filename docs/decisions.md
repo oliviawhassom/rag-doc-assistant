@@ -678,7 +678,7 @@ Le filtre coûte parfois en lisibilité : une réponse peut commencer par « Thi
 
 ## D38 — Relecture exigeante : intervalles, usage du jeu de test, notation à l'aveugle
 
-*6 décembre 2026 · section 7.2, 7.3, ENF01 · statut : **appliquée** (rapport et README) ; notation à l'aveugle **en attente***
+*6 décembre 2026 · section 7.2, 7.3, ENF01 · statut : **appliquée** (rapport, README, notation à l'aveugle faite)*
 
 **Points relevés** avant la publication finale, par une relecture « ingénieur ou chercheur exigeant ».
 
@@ -693,4 +693,31 @@ Le filtre coûte parfois en lisibilité : une réponse peut commencer par « Thi
 **Règle, fixée avant la notation à l'aveugle.** Le juge est jugé fiable sur ce jeu si le kappa est d'au moins 0,6 (section 7.3). Sinon, les chiffres publiés deviennent ceux de l'humain sur les éléments qu'il a notés, et le README le dit. Dans les deux cas, les désaccords sont listés.
 
 8. **Latence sur le serveur** : à mesurer une fois la démo en ligne, avec le matériel indiqué à côté du chiffre.
+
+**Résultat de la notation à l'aveugle** (6 décembre 2026, `verification-aveugle.csv`, 30 questions, 191 éléments, une annotatrice).
+
+| | |
+|---|---|
+| Accord | 185 / 191 (97 %) |
+| Kappa de Cohen | **0,83** (règle : ≥ 0,6) |
+| « non » donnés | juge 18, humain 22 |
+
+**Décision, selon la règle : le juge est jugé fiable**, les chiffres publiés restent les siens.
+
+**Les 6 désaccords.**
+
+| Élément | Juge | Humain | Raison donnée par l'humain |
+|---|---|---|---|
+| test-14 phrase 1 | non | oui | l'usage du compte `default` est dit, implicitement, dans le passage |
+| test-22 phrase 3 | oui | non | « global minimum » absent du passage cité |
+| test-22 phrase 4 | oui | non | définition transformée en « différence entre zones », condition DoNotSchedule oubliée |
+| test-24 phrase 4 | oui | non | « clés et valeurs en chaînes » n'est dit que pour les annotations, pas les labels |
+| test-48 phrase 2 | oui | non | non soutenue par le passage cité |
+| test-49 citation [5] | oui | non | le passage dit que les Secrets *devraient* être chiffrés, la phrase dit qu'ils le sont |
+
+**Lecture.** 5 désaccords sur 6 vont dans le même sens : le juge accepte un détail ajouté ou mal attribué. Il est un peu indulgent sur la fidélité. Notes humaines sur toutes les réponses (30 à l'aveugle, 8 vérifiées, où l'accord était total) : fidélité **0,89** [0,82 ; 0,95] (109 / 123), sous l'objectif ; précision des citations 0,93 [0,86 ; 0,99] (75 / 81) ; exactitude inchangée, 0,87. Le README donne les deux chiffres côte à côte.
+
+**Cas limites où l'humain a hésité et mis « oui »** : test-11 phrase 2 (« running » ajouté), test-14 phrase 1, test-03 citation [1] (le passage soutient le cœur de la phrase, pas l'ajout), test-49 exactitude (essentiel juste malgré la phrase 3), test-50 phrases 1 et 2 (affirmations sur ce que les passages ne contiennent pas).
+
+**Matériel de la mesure de latence** : AMD Ryzen AI 7 350 (8 cœurs), 32 Go de mémoire, Windows, processeur seul.
 
