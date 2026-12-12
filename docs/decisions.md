@@ -721,3 +721,39 @@ Le filtre coûte parfois en lisibilité : une réponse peut commencer par « Thi
 
 **Matériel de la mesure de latence** : AMD Ryzen AI 7 350 (8 cœurs), 32 Go de mémoire, Windows, processeur seul.
 
+
+## D39 — Jeux de test v2 : test-v2 et test-v2-fr
+
+*9 décembre 2026, gelés le 12 décembre 2026 · section 7 (jeu de test), D2, D25, D38 · statut : **gelés***
+
+**Pourquoi.** test-v1 a servi plusieurs fois et a influencé D35 et D36 (D38) : ses chiffres ne sont plus une note indépendante. La prochaine version sera notée sur des questions jamais vues.
+
+**Contenu.**
+
+- `data/jeux/test-v2.jsonl` : 50 questions, **même répartition que test-v1** (25 `un_passage`, 10 `multi_passages`, 10 `sans_reponse`, 5 `ambigue` ; 10 en français), pour que les deux notes se comparent.
+- `data/jeux/test-v2-fr.jsonl` : **20 questions en français**, mêmes proportions (10 / 4 / 4 / 2). Le français est la limite connue (Recall@5 de 0,75 sur seulement 8 questions, intervalle [0,38 ; 1,00]). Avec les 10 de test-v2, il y aura 30 questions françaises, dont 24 avec réponse : l'intervalle se resserre. Le jeu est séparé pour que test-v2 reste comparable à test-v1.
+
+**Écriture.**
+
+- **Par Claude, à partir du corpus seul.** Aucune question n'a été posée à l'assistant, et aucune ne le sera avant le gel. Limite à dire : l'auteur des questions connaît les faiblesses du système (français, questions à plusieurs passages). La répartition fixée à l'avance et la relecture humaine limitent le risque de choisir des questions trop faciles ou trop dures.
+- **Thèmes neufs.** Les sources viennent surtout de pages qu'aucun jeu ne touchait : cgroups, Konnectivity, arrêt des nœuds, swap, journaux et métriques système, kubeconfig, noms, PID, Eviction API, scheduling gates, performance du scheduler, StatefulSet, VPA et HPA, volumes éphémères, snapshots, clonage, double pile, Gateway API, politiques de trafic, routage topologique, ClusterIP, RBAC, agrégation d'API, autoscaling des nœuds, gang scheduling, CPU manager, Windows.
+- **Aucune source partagée** avec test-v1, retours-v1, ni entre test-v2 et test-v2-fr ; aucune section ne sert deux fois. Avec la calibration, une seule source de rechange est commune : « Taint based Evictions » (t2fr-02, pourquoi les Pods d'un DaemonSet restent sur un nœud NotReady), principale de cal-20. Un test le vérifie.
+- **Sources de rechange** ajoutées quand une autre section dit la même chose : propriétaires entre namespaces (`garbage-collection.md`), IngressClass par défaut (`ingress.md`), canary (`replicationcontroller.md`), Pods statiques et Secrets (`secret.md`, `pods/_index.md`), unité « m » (`manage-resources-containers.md`), ReplicaSet et Deployment.
+- **Absences vérifiées** dans les 1 836 sections du corpus pour les 14 questions `sans_reponse` : Alertmanager, Kompose, Kafka, Strimzi, Linkerd, JVM, etcdctl, Let's Encrypt, Fargate, GitLab, Airflow, Rancher, UFW, Hubble, MongoDB : aucune mention. Quasi-pièges : Slack (canal d'aide seulement), Java (versions compatibles cgroup v2, rien sur la mémoire), cert-manager (exemple de webhook), mTLS (pour etcd, pas entre services), Cilium (plugin réseau, pas Hubble), docker-compose (absent ; « compose » seulement au sens de « composer »).
+- **Questions `ambigue`** : une prémisse fausse à corriger, comme dans test-v1 — ajouter une scheduling gate après création, l'API server qui « vérifie toujours » le certificat du kubelet, cgroup v1 « recommandé », un Secret dans un Pod statique, 400m d'ephemeral-storage « = 400 Mo », kubectl « compatible avec toutes les versions », la mise à jour progressive d'un ReplicaSet.
+
+**Fiches de relecture** : `data/jeux/test-v2-relecture.md` et `data/jeux/test-v2-fr-relecture.md`, écrites par `scripts/fiche_relecture.py` (texte complet de chaque section, sans lancer l'assistant).
+
+**Relecture et gel (12 décembre 2026).**
+
+- **Réponses de référence** : revérifiées par Claude, phrase par phrase, contre le texte complet de leurs sources ; aucune correction.
+- **Questions** : relecture courte par Olivia des 34 questions en français ou ambiguës (clarté, formulation naturelle), validées sans modification. Les 36 autres questions anglaises n'ont pas eu de relecture humaine séparée : c'est une limite, plus faible que pour test-v1.
+- **Empreintes SHA-256**, vérifiées par `test_jeux_de_test_v2_geles` :
+  - `test-v2.jsonl` : `a22f957f8188ba12d6b4a4dceef87e2086a12283c25897f14bb0161104b1119c`
+  - `test-v2-fr.jsonl` : `1f07cf89efc2ce39d0e61f63eb184d87d7e622db1e9be3bf0d51e33e2520429b`
+
+**Règles d'usage, fixées avant le gel.**
+
+1. **Gel** après relecture : les empreintes SHA-256 des deux fichiers entrent dans les tests ; toute correction ensuite crée test-v3.
+2. **Une seule exécution de bout en bout par version notée**, avec la configuration déjà choisie sur la calibration. Aucune décision ne se prend en lisant ses réponses ; une erreur de l'outil de mesure trouvée en les lisant est corrigée pour toutes les versions et signalée.
+3. **Première note** : la v1.2 actuelle (`configs/default.yaml`), pour avoir un chiffre non biaisé de la version publiée. Notation par le juge, puis notation humaine à l'aveugle d'un échantillon, comme D38.

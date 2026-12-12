@@ -134,6 +134,20 @@ def test_jeu_de_test_gele() -> None:
     assert jeu.empreinte == EMPREINTE_TEST_V1, "test-v1 est gelé : créer test-v2 pour le corriger"
 
 
+# Empreintes de test-v2 et test-v2-fr, gelés ensemble le 12 décembre 2026 (D39). Même règle :
+# une correction crée test-v3, on ne met jamais ces valeurs à jour.
+EMPREINTES_TEST_V2 = {
+    "test-v2": "a22f957f8188ba12d6b4a4dceef87e2086a12283c25897f14bb0161104b1119c",
+    "test-v2-fr": "1f07cf89efc2ce39d0e61f63eb184d87d7e622db1e9be3bf0d51e33e2520429b",
+}
+
+
+def test_jeux_de_test_v2_geles() -> None:
+    for nom, empreinte in EMPREINTES_TEST_V2.items():
+        jeu = charger_jeu(RACINE / "data" / "jeux" / f"{nom}.jsonl")
+        assert jeu.empreinte == empreinte, f"{nom} est gelé : créer test-v3 pour le corriger"
+
+
 def test_jeu_de_test_du_depot() -> None:
     """Jeu de test (D25) : 50 questions, répartition de la section 7, 20 % de français,
     et aucune source principale (la première de chaque question) partagée avec le jeu
@@ -302,3 +316,40 @@ def test_avec_le_vrai_moteur_de_recherche(tmp_path: Path) -> None:
     r = evaluer(jeu, lambda q, k: [(x.passage, x.score) for x in moteur.rechercher(q, k)], [1, 3])
     assert r["details"][0]["rang"] == 1
     assert r["global"]["recall@1"] == 1.0
+
+
+def test_jeux_de_test_v2_du_depot() -> None:
+    """test-v2 (D39) : même répartition que test-v1 ; test-v2-fr : 20 questions en français,
+    mêmes proportions. Aucune source, principale ou de rechange, partagée avec test-v1,
+    retours-v1 ou entre les deux jeux ; avec la calibration, une seule source de rechange
+    est commune (« Taint based Evictions », qui dit aussi pourquoi les Pods d'un DaemonSet
+    restent sur un nœud NotReady)."""
+    data = RACINE / "data" / "jeux"
+    v2 = charger_jeu(data / "test-v2.jsonl")
+    fr = charger_jeu(data / "test-v2-fr.jsonl")
+
+    def repartition(jeu: Any) -> list[int]:
+        types = [q.type for q in jeu.questions]
+        return [types.count(t) for t in ("un_passage", "multi_passages", "sans_reponse", "ambigue")]
+
+    assert len(v2.questions) == 50 and repartition(v2) == [25, 10, 10, 5]
+    assert sum(q.langue == "fr" for q in v2.questions) == 10
+    assert len(fr.questions) == 20 and repartition(fr) == [10, 4, 4, 2]
+    assert all(q.langue == "fr" for q in fr.questions)
+    assert all(q.question_id.startswith("t2-") for q in v2.questions)
+    assert all(q.question_id.startswith("t2fr-") for q in fr.questions)
+
+    def toutes(jeu: Any) -> list[SourceReference]:
+        return [s for q in jeu.questions for s in q.sources_reference]
+
+    nouvelles = toutes(v2) + toutes(fr)
+    assert len(nouvelles) == len(set(nouvelles)), "une section sert deux fois dans test-v2"
+    for ancien in ("test-v1", "retours-v1"):
+        assert set(nouvelles).isdisjoint(toutes(charger_jeu(data / f"{ancien}.jsonl")))
+    calibration = charger_jeu(data / "calibration-v1.jsonl")
+    communes = set(nouvelles) & set(toutes(calibration))
+    assert {s.titre_section for s in communes} == {"Taint based Evictions"}
+    principales = {q.sources_reference[0] for q in calibration.questions if q.sources_reference}
+    assert principales.isdisjoint(
+        q.sources_reference[0] for q in (*v2.questions, *fr.questions) if q.sources_reference
+    )

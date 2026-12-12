@@ -91,18 +91,18 @@ Un jeu de test s'use à chaque fois qu'on le regarde. Voici, honnêtement, comme
   - D35 : le résultat du filtre sur le test était connu avant que la règle de confirmation soit écrite ;
   - D36 point 2 : il est parti de deux réponses du test (test-21, test-50) devenues illisibles après le filtre.
 
-Les chiffres de la v1.2 sur test-v1 peuvent donc être **un peu optimistes**. Une prochaine version sera notée sur un **nouveau jeu de test (test-v2)**, écrit et gelé avant toute mesure, et utilisé une seule fois.
+Les chiffres de la v1.2 sur test-v1 peuvent donc être **un peu optimistes**. Un **nouveau jeu de test, test-v2** (50 questions, même répartition), et un jeu de **20 questions en français** ont été écrits puis **gelés le 12 décembre 2026**, avant toute mesure (D39). Ils ne serviront qu'une fois par version.
 
 ## Limites connues
 
 - **Fidélité au niveau de l'objectif, pas au-dessus** : 0,91 selon le juge, 0,89 selon la notation humaine, intervalles à cheval sur 0,90. Le petit modèle ajoute parfois une phrase juste mais sans citation, ou un détail absent de la source. Le filtre retire les phrases sans citation (D35, D36) ; contrepartie : une réponse peut perdre une phrase utile. Les prompts plus stricts essayés (D33, D34) avaient des effets de bord.
 - **Le français est moins bien servi** (Recall@5 de 0,75 sur 8 questions contre 0,91 sur 32 en anglais, voir le tableau par langue), car la documentation est en anglais. Les deux refus à tort sont des questions en français. Avec 8 questions, l'écart est net mais imprécis. Piste : un modèle d'embeddings plus fort en multilingue, ou une recherche hybride.
 - **Notation humaine faite par une seule personne** : 30 réponses à l'aveugle, 8 en voyant la note du juge. Un second annotateur dirait si les cas limites sont tranchés de façon stable.
-- **Jeu de test déjà utilisé plusieurs fois** (voir plus haut) : test-v2 à écrire.
+- **Jeu de test déjà utilisé plusieurs fois** (voir plus haut) : test-v2 et test-v2-fr gelés, première mesure à venir (D39).
 
 ## Démarche
 
-Le projet suit un cahier des charges (exigences EF/ENF), module par module. Chaque choix est daté et justifié dans le [journal des décisions](docs/decisions.md) (D1 à D38). Le choix du LLM, du seuil d'abstention et du prompt de départ s'est fait sur un jeu de calibration séparé ; ce que le jeu de test a influencé ensuite est dit dans « Utilisation du jeu de test ». Documentation par module : [ingestion](docs/01-ingestion.md), [découpage](docs/02-decoupage.md), [embeddings et index](docs/03-embeddings-index.md), [génération](docs/04-generation.md), [évaluation](docs/05-evaluation.md).
+Le projet suit un cahier des charges (exigences EF/ENF), module par module. Chaque choix est daté et justifié dans le [journal des décisions](docs/decisions.md) (D1 à D39). Le choix du LLM, du seuil d'abstention et du prompt de départ s'est fait sur un jeu de calibration séparé ; ce que le jeu de test a influencé ensuite est dit dans « Utilisation du jeu de test ». Documentation par module : [ingestion](docs/01-ingestion.md), [découpage](docs/02-decoupage.md), [embeddings et index](docs/03-embeddings-index.md), [génération](docs/04-generation.md), [évaluation](docs/05-evaluation.md).
 
 | Module | Exigences | État |
 |---|---|---|
